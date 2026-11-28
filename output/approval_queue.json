@@ -967,6 +967,11 @@
       "content_id": "draft_risk-reward_afternoon_20261128_171135",
       "status": "pending_approval",
       "processed": false
+    },
+    {
+      "content_id": "draft_trading-journal_evening_20261128_203505",
+      "status": "pending_approval",
+      "processed": false
     }
   ],
   "telegram_sent": [
@@ -1082,6 +1087,7 @@
     "draft_trading-journal_evening_20261104_200202",
     "draft_trading-journal_evening_20261112_202727",
     "draft_trading-journal_evening_20261120_204406",
+    "draft_trading-journal_evening_20261128_203505",
     "draft_trading-journal_morning_20261025_092636",
     "draft_trading-journal_morning_20261102_125328",
     "draft_trading-journal_morning_20261110_130153",
@@ -1155,6 +1161,7 @@
     "draft_risk-per-trade_afternoon_20261127_182753": 673,
     "draft_overtrading_evening_20261127_213821": 676,
     "draft_false-breakouts_morning_20261128_134033": 679,
-    "draft_risk-reward_afternoon_20261128_171135": 680
+    "draft_risk-reward_afternoon_20261128_171135": 680,
+    "draft_trading-journal_evening_20261128_203505": 681
   }
 }
