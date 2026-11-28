@@ -22048,6 +22048,43 @@
           "sent_at": "2026-11-27T21:39:27.061982+00:00"
         }
       }
+    },
+    "draft_false-breakouts_morning_20261128_134033": {
+      "content_type": "educational_reel",
+      "content_id": "draft_false-breakouts_morning_20261128_134033",
+      "metadata_path": "output/draft_false-breakouts_morning_20261128_134033.json",
+      "status": "pending_approval",
+      "approval_status": "pending",
+      "approval_mode": "human_review",
+      "safety_screened_at": "2026-11-28T13:41:55.904842+00:00",
+      "created_at": "2026-11-28T13:40:33.879638+00:00",
+      "human_approval_required": true,
+      "signal": {
+        "signal_id": "draft_false-breakouts_morning_20261128_134033",
+        "symbol": "EDUCATIONAL_REEL",
+        "as_of": "2026-11-28T13:40:33.879638+00:00",
+        "title": "False Breakouts: Read the Reaction, Not Just the Wick"
+      },
+      "copy": {
+        "telegram_html": "A candle poking beyond a level does not prove a breakout will hold.\n\nPrice can move beyond a visible level and then return to the prior range. Traders often call this a false breakout, but the label is clearer after observing the reaction. Look at the close, follow-through, surrounding structure, and your invalidation criteria. No single candle can guarantee continuation.\n\nEducational content only; not financial advice.\n\n#BullseyeTheory #TradingEducation #TechnicalAnalysis #RiskManagement"
+      },
+      "card_path": "output/media/draft_false-breakouts_morning_20261128_134033.mp4",
+      "fact_check": {
+        "status": "needs_human_review",
+        "safety_screened_at": "2026-11-28T13:41:55.904842+00:00",
+        "notes": [
+          "Automated safety/format screen passed; this is not a fact-check or publishing approval.",
+          "Owner must review the exact script, caption, hashtags and matching video before publication."
+        ]
+      },
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "started_at": "2026-11-28T13:41:56.010970+00:00",
+          "message_id": 679,
+          "sent_at": "2026-11-28T13:41:56.752353+00:00"
+        }
+      }
     }
   },
   "runs": [
