@@ -14,7 +14,8 @@ import os
 import re
 import sys
 import tempfile
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
@@ -37,6 +38,8 @@ MARKET_TERMS = (
 )
 MAX_AGE_HOURS = 72
 MAX_ITEMS_PER_RUN = 2
+MAX_ITEMS_PER_DAY = 7
+IST = ZoneInfo('Asia/Kolkata')
 
 
 def _text(parent: ET.Element, names: tuple[str, ...]) -> str:
@@ -97,9 +100,24 @@ def parse_feed(xml_bytes: bytes, source: str, allowed_hosts: set[str],
         output.append({
             "id": key, "source": source, "title": re.sub(r"\s+", " ", title).strip()[:220],
             "url": link, "published_at": published.isoformat(),
-            "published_label": published.strftime("%d %b %Y, %H:%M UTC"),
+            "published_label": published.astimezone(IST).strftime("%d %b %Y, %I:%M %p IST"),
         })
     return sorted(output, key=lambda item: item["published_at"], reverse=True)
+
+
+def select_candidates(fresh: list[dict], state: dict, now: datetime | None = None) -> list[dict]:
+    """Enforce a daily ceiling of seven official alerts, counting ambiguous sends."""
+    today = (now or datetime.now(timezone.utc)).astimezone(IST).date()
+    used = 0
+    for record in state.get("items", {}).values():
+        if record.get("status") not in {"published", "unknown", "sending"}:
+            continue
+        stamp = record.get("published_at_utc") or record.get("started_at")
+        parsed = _parse_date(str(stamp or ""))
+        if parsed and parsed.astimezone(IST).date() == today:
+            used += 1
+    remaining = max(0, MAX_ITEMS_PER_DAY - used)
+    return fresh[:min(MAX_ITEMS_PER_RUN, remaining)]
 
 
 def fetch_items(now: datetime | None = None) -> list[dict]:
@@ -181,11 +199,11 @@ def main() -> int:
             record["status"] = "unknown"
             record["note"] = "Previous run ended during delivery; do not auto-retry."
     fresh = [item for item in items if item["id"] not in state["items"]]
-    selected = fresh[:MAX_ITEMS_PER_RUN]
-    print(f"Official feed items={len(items)} new={len(fresh)} selected={len(selected)} dry_run={dry_run}")
+    selected = select_candidates(fresh, state)
+    print(f"Official feed items={len(items)} new={len(fresh)} selected={len(selected)} daily_cap={MAX_ITEMS_PER_DAY} dry_run={dry_run}")
     if not selected:
         save_state(state)
-        print("No new eligible official-source item; no post sent.")
+        print("No eligible new official-source item or the daily publishing cap has been reached; no post sent.")
         return 0
 
     if dry_run:
