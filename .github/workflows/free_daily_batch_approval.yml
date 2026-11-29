@@ -1,0 +1,56 @@
+name: Bullseye Daily Free Reel Batch Approval
+
+on:
+  schedule:
+    # One combined owner-approval request at 12:00 PM Asia/Kolkata (06:30 UTC).
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      confirm_send:
+        description: 'Set true only to send today’s one combined approval request now'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-state
+  cancel-in-progress: false
+
+jobs:
+  send-daily-batch:
+    if: \${{ github.event_name == 'schedule' || inputs.confirm_send == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout latest approval queue
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+
+      - name: Send one combined approval request (no public publishing)
+        env:
+          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/send_daily_educational_batch.py
+
+      - name: Persist batch message ID and duplicate guard
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/daily_approval_batches.json
+          if git diff --cached --quiet; then
+            echo "No daily approval batch state to commit."
+          else
+            git commit -m "content: record daily Reel approval batch"
+            git pull --rebase --autostash origin main
+            git push
+          fi
