@@ -1,4 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
+from PIL import Image
+from agents.premium_brief_card import render_official_brief
 from datetime import datetime, timezone, timedelta
 
 from scripts.premium_official_brief import parse_feed, build_context
@@ -40,6 +44,23 @@ class PremiumOfficialBriefTests(unittest.TestCase):
         item = {"source": "SEBI", "title": "New governance framework circular"}
         self.assertIn("effective dates", build_context(item))
         self.assertNotIn("buy", build_context(item).lower())
+
+    def test_atom_feed_supported(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>SEBI circular on securities market</title><link href="https://www.sebi.gov.in/legal/circular.html"/><updated>2026-11-29T10:00:00Z</updated></entry></feed>"""
+        items = parse_feed(xml, "SEBI", {"sebi.gov.in"}, now)
+        self.assertEqual(len(items), 1)
+
+    def test_original_card_dimensions(self):
+        item = {
+            "source": "SEBI", "title": "Official securities market update",
+            "context": "Check the official source for scope and effective dates.",
+            "published_label": "29 Nov 2026, 10:00 UTC",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = render_official_brief(item, Path(tmp) / "brief.png")
+            with Image.open(path) as image:
+                self.assertEqual(image.size, (1080, 1350))
 
 
 if __name__ == "__main__":
