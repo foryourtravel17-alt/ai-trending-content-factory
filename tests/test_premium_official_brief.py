@@ -102,6 +102,20 @@ class PremiumOfficialBriefTests(unittest.TestCase):
             self.assertIn(urlparse(url).hostname, hosts)
             self.assertTrue(url.startswith("https://"))
 
+    def test_nse_main_site_links_are_allowed(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>Exchange circular</title><link>https://www.nseindia.com/circulars/example</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        items = parse_feed(xml, "NSE Circulars", {"nsearchives.nseindia.com", "archives.nseindia.com", "www.nseindia.com", "nseindia.com"}, now)
+        self.assertEqual(len(items), 1)
+
+    def test_same_official_link_has_same_dedupe_key_across_categories(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        link = "https://nsearchives.nseindia.com/corporate/filing.pdf"
+        xml = f"""<rss><channel><item><title>ABC Limited filing</title><link>{link}</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>""".encode()
+        first = parse_feed(xml, "NSE Announcements", {"nsearchives.nseindia.com"}, now)[0]
+        second = parse_feed(xml, "NSE Financial Results", {"nsearchives.nseindia.com"}, now)[0]
+        self.assertEqual(first["id"], second["id"])
+
 
 if __name__ == "__main__":
     unittest.main()
