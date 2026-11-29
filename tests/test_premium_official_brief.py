@@ -1,0 +1,46 @@
+import unittest
+from datetime import datetime, timezone, timedelta
+
+from scripts.premium_official_brief import parse_feed, build_context
+
+
+class PremiumOfficialBriefTests(unittest.TestCase):
+    def test_parse_sebi_rss_item(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>SEBI issues market governance circular</title><link>https://www.sebi.gov.in/legal/circular.html</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        items = parse_feed(xml, "SEBI", {"sebi.gov.in", "www.sebi.gov.in"}, now)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source"], "SEBI")
+
+    def test_reject_untrusted_host(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>Market circular</title><link>https://example.com/fake</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        self.assertEqual(parse_feed(xml, "SEBI", {"sebi.gov.in"}, now), [])
+
+    def test_reject_stale_item(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        old = now - timedelta(days=5)
+        date = old.strftime("%a, %d %b %Y %H:%M:%S GMT")
+        xml = f"""<rss><channel><item><title>Market circular</title><link>https://www.sebi.gov.in/legal/circular.html</link><pubDate>{date}</pubDate></item></channel></rss>""".encode()
+        self.assertEqual(parse_feed(xml, "SEBI", {"sebi.gov.in"}, now), [])
+
+    def test_rbi_irrelevant_item_filtered(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>RBI tender for office furniture</title><link>https://rbi.org.in/tender</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        self.assertEqual(parse_feed(xml, "RBI", {"rbi.org.in"}, now), [])
+
+    def test_rbi_market_item_kept(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>RBI monetary policy notification</title><link>https://rbi.org.in/notification</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        items = parse_feed(xml, "RBI", {"rbi.org.in"}, now)
+        self.assertEqual(len(items), 1)
+        self.assertIn("central-bank", build_context(items[0]))
+
+    def test_sebi_regulatory_context_is_cautious(self):
+        item = {"source": "SEBI", "title": "New governance framework circular"}
+        self.assertIn("effective dates", build_context(item))
+        self.assertNotIn("buy", build_context(item).lower())
+
+
+if __name__ == "__main__":
+    unittest.main()
