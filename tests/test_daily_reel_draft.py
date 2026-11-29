@@ -15,9 +15,9 @@ from scripts.daily_reel_draft import (
 
 class DailyReelDraftTests(unittest.TestCase):
     def test_auto_slot_matches_three_configured_utc_windows(self):
-        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 4, 47, tzinfo=timezone.utc), "auto"), "morning")
-        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 8, 47, tzinfo=timezone.utc), "auto"), "afternoon")
-        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 12, 47, tzinfo=timezone.utc), "auto"), "evening")
+        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 1, 45, tzinfo=timezone.utc), "auto"), "morning")
+        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 3, 30, tzinfo=timezone.utc), "auto"), "afternoon")
+        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 5, 0, tzinfo=timezone.utc), "auto"), "evening")
 
     def test_manual_slot_override_is_respected_even_when_cron_fires_late(self):
         delayed_morning_run = datetime(2026, 10, 23, 7, 5, tzinfo=timezone.utc)
@@ -27,7 +27,7 @@ class DailyReelDraftTests(unittest.TestCase):
                 self.assertEqual(resolve_slot(delayed_morning_run, slot), slot)
 
     def test_delayed_auto_run_stays_in_most_recent_cron_slot(self):
-        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 7, 5, tzinfo=timezone.utc), "auto"), "morning")
+        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 2, 5, tzinfo=timezone.utc), "auto"), "morning")
 
     def test_auto_fallback_chooses_next_slot_before_first_cron_window(self):
         self.assertEqual(resolve_slot(datetime(2026, 10, 23, 3, 0, tzinfo=timezone.utc), "auto"), "morning")
@@ -66,16 +66,15 @@ class DailyReelDraftTests(unittest.TestCase):
 
     def test_workflow_runs_three_times_and_requires_human_approval(self):
         workflow = Path(".github/workflows/educational_reel_draft.yml").read_text(encoding="utf-8")
-        self.assertIn("cron: '47 4 * * *'", workflow)
-        self.assertIn("cron: '47 8 * * *'", workflow)
-        self.assertIn("cron: '47 12 * * *'", workflow)
+        self.assertIn("cron: '45 1 * * *'", workflow)
+        self.assertIn("cron: '30 3 * * *'", workflow)
+        self.assertIn("cron: '0 5 * * *'", workflow)
         self.assertIn("SLOT_INPUT:", workflow)
-        self.assertIn("github.event.schedule == '47 4 * * *' && 'morning'", workflow)
-        self.assertIn("github.event.schedule == '47 8 * * *' && 'afternoon'", workflow)
-        self.assertIn("github.event.schedule == '47 12 * * *' && 'evening'", workflow)
-        self.assertIn("Send private Telegram approval request (no public publishing)", workflow)
-        self.assertIn("run: python -m src.telegram_send", workflow)
-        self.assertIn("Register Reel for owner approval", workflow)
+        self.assertIn("github.event.schedule == '45 1 * * *' && 'morning'", workflow)
+        self.assertIn("github.event.schedule == '30 3 * * *' && 'afternoon'", workflow)
+        self.assertIn("github.event.schedule == '0 5 * * *' && 'evening'", workflow)
+        self.assertIn("Register Reel in the daily owner-approval batch", workflow)
+        self.assertNotIn("run: python -m src.telegram_send", workflow)
         self.assertNotIn("run: python scripts/publish_approved_educational_reels.py", workflow)
         self.assertNotIn("EDUCATIONAL_APPROVED_IDS: ${{ steps.queue.outputs.content_id }}", workflow)
         self.assertNotIn("Bullseye Daily Educational Reel Auto-Publish", workflow)

@@ -95,6 +95,85 @@ class PollerRetryTests(unittest.TestCase):
     def offset(self):
         return json.loads((self.root / "output" / "telegram_state.json").read_text())["update_offset"]
 
+    def seed_batch(self, content_ids=("draft_batch_a", "draft_batch_b")):
+        created_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
+        signals = {}
+        queue_items = []
+        for content_id in content_ids:
+            signals[content_id] = {
+                "content_id": content_id,
+                "content_type": "educational_reel",
+                "status": "pending_approval",
+                "approval_status": "pending",
+                "human_approval_required": True,
+                "approval": {"required": True, "status": "pending", "mode": "human_review"},
+                "created_at": created_at,
+                "fact_check": {"status": "needs_human_review"},
+                "publishing": {},
+            }
+            metadata = {
+                "content_id": content_id,
+                "status": "pending_approval",
+                "created_at": created_at,
+                "human_approval_required": True,
+                "approval": {"required": True, "status": "pending", "mode": "human_review"},
+                "safety_check": {"passed": True},
+                "video_content_id": content_id,
+                "topic": {"title": f"Batch item {content_id}"},
+                "script": {"hook": "Review this educational draft"},
+                "fact_check": {"status": "needs_human_review"},
+            }
+            (self.root / "output" / f"{content_id}.json").write_text(json.dumps(metadata), encoding="utf-8")
+            queue_items.append({"content_id": content_id, "status": "pending_approval", "processed": False})
+        (self.root / "data" / "state.json").write_text(json.dumps({"signals": signals, "runs": []}), encoding="utf-8")
+        (self.root / "output" / "approval_queue.json").write_text(
+            json.dumps({"items": queue_items, "telegram_sent": []}), encoding="utf-8")
+        (self.root / "output" / "daily_approval_batches.json").write_text(
+            json.dumps({"version": 1, "batches": {"20261129": {
+                "batch_id": "20261129", "local_date": "2026-11-29", "status": "sent",
+                "content_ids": list(content_ids), "message_id": 987,
+            }}}), encoding="utf-8")
+
+    def test_one_batch_approval_approves_every_exact_reel_once(self):
+        self.seed_batch()
+        calls = self.run_update("reel_batch_approve:20261129")
+        self.assertIn("editMessageReplyMarkup", [method for method, _ in calls])
+        state = json.loads((self.root / "data" / "state.json").read_text())
+        for content_id in ("draft_batch_a", "draft_batch_b"):
+            self.assertEqual(state["signals"][content_id]["approval_status"], "approved")
+            self.assertEqual(state["signals"][content_id]["fact_check"]["status"], "approved")
+            metadata = json.loads((self.root / "output" / f"{content_id}.json").read_text())
+            self.assertEqual(metadata["status"], "approved_for_publishing")
+        batch_file = json.loads((self.root / "output" / "daily_approval_batches.json").read_text())
+        self.assertEqual(batch_file["batches"]["20261129"]["status"], "approved")
+        output = (self.root / "gh_output.txt").read_text()
+        self.assertIn("educational_approved_ids=draft_batch_a,draft_batch_b", output)
+        self.assertEqual(self.offset(), 501)
+
+    def test_one_batch_rejection_rejects_every_exact_reel(self):
+        self.seed_batch()
+        self.run_update("reel_batch_reject:20261129")
+        state = json.loads((self.root / "data" / "state.json").read_text())
+        for content_id in ("draft_batch_a", "draft_batch_b"):
+            self.assertEqual(state["signals"][content_id]["approval_status"], "rejected")
+            metadata = json.loads((self.root / "output" / f"{content_id}.json").read_text())
+            self.assertEqual(metadata["status"], "rejected")
+        batch_file = json.loads((self.root / "output" / "daily_approval_batches.json").read_text())
+        self.assertEqual(batch_file["batches"]["20261129"]["status"], "rejected")
+        self.assertNotIn("educational_approved_ids=draft_batch_a", (self.root / "gh_output.txt").read_text())
+
+    def test_batch_missing_one_metadata_file_is_all_or_none_and_retryable(self):
+        self.seed_batch()
+        (self.root / "output" / "draft_batch_b.json").unlink()
+        calls = self.run_update("reel_batch_approve:20261129")
+        self.assertNotIn("editMessageReplyMarkup", [method for method, _ in calls])
+        self.assertEqual(self.offset(), 500)
+        state = json.loads((self.root / "data" / "state.json").read_text())
+        self.assertEqual(state["signals"]["draft_batch_a"]["approval_status"], "pending")
+        self.assertEqual(state["signals"]["draft_batch_b"]["approval_status"], "pending")
+        poller_state = json.loads((self.root / "output" / "telegram_state.json").read_text())
+        self.assertEqual(poller_state["callback_retries"]["500"], 1)
+
     def test_missing_metadata_keeps_callback_retryable(self):
         self.seed(metadata=False)
         methods = [method for method, _ in self.run_update()]

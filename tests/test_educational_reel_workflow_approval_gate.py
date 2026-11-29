@@ -14,8 +14,8 @@ TEST_CHANNEL = ROOT / ".github" / "workflows" / "test_telegram_channel.yml"
 class EducationalReelWorkflowApprovalGateTests(unittest.TestCase):
     def test_generation_workflow_requests_human_approval_instead_of_publishing(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("Send private Telegram approval request (no public publishing)", workflow)
-        self.assertIn("run: python -m src.telegram_send", workflow)
+        self.assertIn("Register Reel in the daily owner-approval batch", workflow)
+        self.assertNotIn("run: python -m src.telegram_send", workflow)
         self.assertNotIn("run: python scripts/publish_approved_educational_reels.py", workflow)
         self.assertNotIn("Publish eligible educational Reel to Instagram and Telegram automatically", workflow)
 

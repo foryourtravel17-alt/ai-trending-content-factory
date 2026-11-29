@@ -7,6 +7,7 @@ candidates=(
   data/approved_market_feed.json
   output/telegram_state.json
   output/approval_queue.json
+  output/daily_approval_batches.json
   output/content_*.json
   output/draft_*.json
   output/media/*.publish.json

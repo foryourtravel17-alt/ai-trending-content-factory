@@ -14,10 +14,10 @@ on:
           - afternoon
           - evening
   schedule:
-    # Three draft-only slots in India time: 10:17 AM, 2:17 PM, 6:17 PM.
-    - cron: '47 4 * * *'
-    - cron: '47 8 * * *'
-    - cron: '47 12 * * *'
+    # Three draft-only slots before the single 12:00 PM IST approval batch.
+    - cron: '45 1 * * *'  # 07:15 IST
+    - cron: '30 3 * * *'  # 09:00 IST
+    - cron: '0 5 * * *'   # 10:30 IST
 
 permissions:
   contents: write
@@ -42,7 +42,7 @@ jobs:
       - name: Create fresh rotating educational script
         id: draft
         env:
-          SLOT_INPUT: ${{ inputs.slot || (github.event.schedule == '47 4 * * *' && 'morning') || (github.event.schedule == '47 8 * * *' && 'afternoon') || (github.event.schedule == '47 12 * * *' && 'evening') || 'auto' }}
+          SLOT_INPUT: ${{ inputs.slot || (github.event.schedule == '45 1 * * *' && 'morning') || (github.event.schedule == '30 3 * * *' && 'afternoon') || (github.event.schedule == '0 5 * * *' && 'evening') || 'auto' }}
         run: python scripts/daily_reel_draft.py
 
       - name: Install free rendering tools
@@ -101,18 +101,12 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/upload_educational_reel.py
 
-      - name: Register Reel for owner approval
+      - name: Register Reel in the daily owner-approval batch
         id: queue
         if: steps.draft.outputs.skip != 'true'
         run: python scripts/queue_educational_draft.py
 
-      - name: Send private Telegram approval request (no public publishing)
-        if: steps.draft.outputs.skip != 'true'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m src.telegram_send
-
+      # Approval is sent once by free_daily_batch_approval.yml at 12:00 IST.
       - name: Persist publishing state and exact Reel metadata
         if: always() && steps.draft.outcome == 'success' && steps.draft.outputs.skip != 'true'
         run: |

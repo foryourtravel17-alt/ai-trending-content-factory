@@ -6,13 +6,14 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 API = f"https://api.telegram.org/bot{TOKEN}"
 STATE_FILE = Path("output/telegram_state.json")
 QUEUE_FILE = Path("output/approval_queue.json")
+BATCH_FILE = Path("output/daily_approval_batches.json")
 MARKET_STATE_FILE = Path("data/state.json")
 OUTPUT_DIR = Path("output")
 SAFE_ID = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")
@@ -220,6 +221,99 @@ def write_output(values):
             handle.write(f"{key}={value}\n")
 
 
+
+def apply_educational_batch_decision(batch_id, action, now, reviewed_by, market_state, queue_by_id):
+    """Apply one all-or-none owner decision to the exact daily Reel batch."""
+    if action not in ("market_approve", "market_reject") or not str(batch_id).isdigit() or len(str(batch_id)) != 8:
+        return {"answer": "Invalid approval batch. No decision was saved.", "retryable": False, "approved_ids": []}
+    manifest = load_json(BATCH_FILE, {"version": 1, "batches": {}})
+    batches = manifest.get("batches") if isinstance(manifest, dict) else None
+    batch = batches.get(batch_id) if isinstance(batches, dict) else None
+    if not isinstance(batch, dict):
+        return {"answer": "This approval batch is unavailable. No decision was saved.", "retryable": True, "approved_ids": []}
+    status = str(batch.get("status", "")).lower()
+    if status in {"approved", "rejected"}:
+        return {"answer": "This batch was already decided. The earlier decision was preserved.", "retryable": False, "approved_ids": []}
+    if status != "sent":
+        return {"answer": "The approval batch is not confirmed as delivered yet. No decision was saved.", "retryable": True, "approved_ids": []}
+    content_ids = batch.get("content_ids")
+    if not isinstance(content_ids, list) or not content_ids or len(content_ids) > 8:
+        return {"answer": "The approval batch manifest is invalid. No decision was saved.", "retryable": False, "approved_ids": []}
+    ids = list(dict.fromkeys(str(value) for value in content_ids))
+    if len(ids) != len(content_ids) or any(not value or any(ch not in SAFE_ID for ch in value) for value in ids):
+        return {"answer": "The approval batch contains an invalid content ID. No decision was saved.", "retryable": False, "approved_ids": []}
+
+    metadata_snapshots = {}
+    for content_id in ids:
+        record = market_state.get("signals", {}).get(content_id)
+        metadata_path = OUTPUT_DIR / f"{content_id}.json"
+        metadata = load_json(metadata_path, None)
+        if (
+            not isinstance(record, dict)
+            or record.get("content_type") != "educational_reel"
+            or record.get("status") != "pending_approval"
+            or record.get("approval_status") != "pending"
+            or record.get("human_approval_required") is not True
+            or not isinstance(metadata, dict)
+            or metadata.get("content_id") != content_id
+            or metadata.get("status") != "pending_approval"
+            or metadata.get("human_approval_required") is not True
+            or not isinstance(metadata.get("approval"), dict)
+            or metadata["approval"].get("required") is not True
+            or metadata["approval"].get("status") != "pending"
+            or not isinstance(metadata.get("safety_check"), dict)
+            or metadata["safety_check"].get("passed") is not True
+            or metadata.get("video_content_id") != content_id
+        ):
+            return {"answer": "At least one Reel is missing, mismatched, already decided, or failed safety checks. No batch decision was saved.", "retryable": True, "approved_ids": []}
+        created_at = metadata.get("created_at") or record.get("created_at")
+        try:
+            created = datetime.fromisoformat(str(created_at).replace("Z", "+00:00"))
+            if created.tzinfo is None:
+                created = created.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return {"answer": "A Reel in this batch has an invalid timestamp. No decision was saved.", "retryable": True, "approved_ids": []}
+        age = datetime.now(timezone.utc) - created.astimezone(timezone.utc)
+        if age < timedelta(0) or age > timedelta(hours=48):
+            return {"answer": "At least one Reel in this batch is stale. No decision was saved; generate a fresh batch.", "retryable": False, "approved_ids": []}
+        metadata_snapshots[metadata_path] = metadata
+
+    import copy
+    signal_snapshot = copy.deepcopy(market_state["signals"])
+    queue_snapshot = copy.deepcopy(queue_by_id)
+    approved_ids = []
+    try:
+        for content_id in ids:
+            record = market_state["signals"][content_id]
+            if not apply_market_decision(record, action, now, reviewed_by):
+                raise RuntimeError("A batch record changed after preflight.")
+            if not sync_educational_metadata(content_id, action, now, reviewed_by):
+                raise RuntimeError("A Reel metadata file could not be updated.")
+            if content_id in queue_by_id:
+                queue_by_id[content_id]["status"] = "approved" if action == "market_approve" else "rejected"
+                queue_by_id[content_id]["processed"] = True
+                queue_by_id[content_id]["decided_at"] = now
+            if action == "market_approve":
+                approved_ids.append(content_id)
+    except Exception as exc:
+        market_state["signals"] = signal_snapshot
+        queue_by_id.clear()
+        queue_by_id.update(queue_snapshot)
+        for metadata_path, metadata in metadata_snapshots.items():
+            save_json(metadata_path, metadata)
+        return {"answer": f"Batch decision failed ({type(exc).__name__}). No partial batch was accepted; retry is available.", "retryable": True, "approved_ids": []}
+
+    batch["status"] = "approved" if action == "market_approve" else "rejected"
+    batch["decision_at"] = now
+    batch["reviewed_by"] = reviewed_by
+    batch["decision_count"] = len(ids)
+    save_json(BATCH_FILE, manifest)
+    save_json(MARKET_STATE_FILE, market_state)
+    if action == "market_approve":
+        return {"answer": f"Approved all {len(ids)} Reel(s). Freshness, media-integrity, duplicate and publishing checks will now run.", "retryable": False, "approved_ids": approved_ids}
+    return {"answer": f"Rejected all {len(ids)} Reel(s). None will be published.", "retryable": False, "approved_ids": []}
+
+
 def main():
     state = load_json(STATE_FILE, {"update_offset": 0})
     queue = load_json(QUEUE_FILE, {"items": [], "telegram_sent": []})
@@ -281,7 +375,18 @@ def main():
                 callback_id = str(callback.get("id", ""))
                 reviewer = _reviewer_label(callback)
 
-                if data.startswith(("market_approve:", "market_reject:", "a:", "r:")):
+                if data.startswith(("reel_batch_approve:", "reel_batch_reject:")):
+                    action_name, batch_id = data.split(":", 1)
+                    action = "market_approve" if action_name == "reel_batch_approve" else "market_reject"
+                    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    outcome = apply_educational_batch_decision(batch_id, action, now, reviewer, market_state, queue_by_id)
+                    answer = outcome["answer"]
+                    retryable = outcome["retryable"]
+                    for content_id in outcome["approved_ids"]:
+                        if content_id not in educational_approved_ids:
+                            educational_approved_ids.append(content_id)
+                    print(f"Daily educational Reel batch {batch_id}: {answer}")
+                elif data.startswith(("market_approve:", "market_reject:", "a:", "r:")):
                     action, signal_id = data.split(":", 1)
                     action = {"a": "market_approve", "r": "market_reject"}.get(action, action)
                     record = market_state["signals"].get(signal_id)
@@ -305,75 +410,63 @@ def main():
                         if not changed:
                             answer = "Already decided. The earlier decision was preserved."
                             print(f"Duplicate/conflicting callback ignored: {signal_id}")
-                        else:
-                            if record.get("content_type") == "educational_reel":
-                                synced = sync_educational_metadata(signal_id, action, now, reviewer)
-                                if not synced:
-                                    # Fail closed; this should be prevented by preflight above.
-                                    record["status"] = "pending_approval"
-                                    record["approval_status"] = "pending"
-                                    record["approval"] = {"required": True, "status": "pending", "mode": "human_review"}
-                                    answer = "Draft metadata could not be updated. No decision was committed."
-                                    print(f"Metadata write failed for educational draft: {signal_id}")
-                                    record["fact_check"] = {"status": "needs_human_review"}
-                                    retryable = True
-                                    changed = False
-                                else:
-                                    if signal_id in queue_by_id:
-                                        queue_by_id[signal_id]["status"] = "approved" if action == "market_approve" else "rejected"
-                                        queue_by_id[signal_id]["processed"] = True
-                                        queue_by_id[signal_id]["decided_at"] = now
-                                    if action == "market_approve" and signal_id not in educational_approved_ids:
-                                        educational_approved_ids.append(signal_id)
-                                    answer = (
-                                        "Approval recorded. Reel is queued for the publishing eligibility checks."
-                                        if action == "market_approve"
-                                        else "Rejected — no public post."
-                                    )
-                                    save_json(MARKET_STATE_FILE, market_state)
-                                    print(f"Educational Reel decision recorded: {signal_id} ({record['approval_status']}).")
+                        elif record.get("content_type") == "educational_reel":
+                            synced = sync_educational_metadata(signal_id, action, now, reviewer)
+                            if not synced:
+                                record["status"] = "pending_approval"
+                                record["approval_status"] = "pending"
+                                record["approval"] = {"required": True, "status": "pending", "mode": "human_review"}
+                                record["fact_check"] = {"status": "needs_human_review"}
+                                answer = "Draft metadata could not be updated. No decision was committed."
+                                print(f"Metadata write failed for educational draft: {signal_id}")
+                                retryable = True
                             else:
-                                if action == "market_approve" and signal_id not in market_approved_ids:
-                                    market_approved_ids.append(signal_id)
+                                if signal_id in queue_by_id:
+                                    queue_by_id[signal_id]["status"] = "approved" if action == "market_approve" else "rejected"
+                                    queue_by_id[signal_id]["processed"] = True
+                                    queue_by_id[signal_id]["decided_at"] = now
+                                if action == "market_approve" and signal_id not in educational_approved_ids:
+                                    educational_approved_ids.append(signal_id)
                                 answer = (
-                                    "Approved — publishing eligibility checks will run."
-                                    if action == "market_approve" else "Rejected — no public post."
+                                    "Approval recorded. Reel is queued for the publishing eligibility checks."
+                                    if action == "market_approve"
+                                    else "Rejected — no public post."
                                 )
                                 save_json(MARKET_STATE_FILE, market_state)
-                                print(f"Market scenario decision recorded: {signal_id} ({record['approval_status']}).")
-
-                    try:
-                        api("answerCallbackQuery", {
-                            "callback_query_id": callback_id, "text": answer, "show_alert": "false",
-                        })
-                    except Exception as exc:
-                        print(f"Callback acknowledgement skipped: {type(exc).__name__}")
-                    # Persisted decisions deserve a durable chat message; callback toasts expire.
-                    if not retryable and answer:
-                        send_decision_confirmation(callback, answer)
-                    strip_buttons = not retryable
-                    message = callback.get("message") or {}
-                    chat_id = (message.get("chat") or {}).get("id")
-                    message_id = message.get("message_id")
-                    if strip_buttons and chat_id and message_id:
-                        try:
-                            api("editMessageReplyMarkup", {
-                                "chat_id": chat_id, "message_id": message_id,
-                                "reply_markup": json.dumps({"inline_keyboard": []}),
-                            })
-                        except Exception as exc:
-                            print(f"Button removal skipped: {type(exc).__name__}")
-
+                                print(f"Educational Reel decision recorded: {signal_id} ({record['approval_status']}).")
+                        else:
+                            if action == "market_approve" and signal_id not in market_approved_ids:
+                                market_approved_ids.append(signal_id)
+                            answer = (
+                                "Approved — publishing eligibility checks will run."
+                                if action == "market_approve" else "Rejected — no public post."
+                            )
+                            save_json(MARKET_STATE_FILE, market_state)
+                            print(f"Market scenario decision recorded: {signal_id} ({record['approval_status']}).")
                 else:
+                    answer = "Unsupported approval button. No decision was saved."
                     print("Ignoring unsupported Telegram callback type; no decision was saved.")
+
+                try:
+                    api("answerCallbackQuery", {
+                        "callback_query_id": callback_id, "text": answer, "show_alert": "false",
+                    })
+                except Exception as exc:
+                    print(f"Callback acknowledgement skipped: {type(exc).__name__}")
+                if not retryable:
+                    send_decision_confirmation(callback, answer)
+                strip_buttons = not retryable
+                message = callback.get("message") or {}
+                chat_id = (message.get("chat") or {}).get("id")
+                message_id = message.get("message_id")
+                if strip_buttons and chat_id and message_id:
                     try:
-                        api("answerCallbackQuery", {
-                            "callback_query_id": callback_id,
-                            "text": "Unsupported approval button. No decision was saved.",
-                            "show_alert": "false",
+                        api("editMessageReplyMarkup", {
+                            "chat_id": chat_id, "message_id": message_id,
+                            "reply_markup": json.dumps({"inline_keyboard": []}),
                         })
                     except Exception as exc:
-                        print(f"Callback acknowledgement skipped: {type(exc).__name__}")
+                        print(f"Button removal skipped: {type(exc).__name__}")
 
             attempts = int(retries.get(str(update_id), 0))
             consume = not retryable
