@@ -19,7 +19,7 @@ class PremiumOfficialBriefTests(unittest.TestCase):
     def test_reject_untrusted_host(self):
         now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
         xml = b"""<rss><channel><item><title>Market circular</title><link>https://example.com/fake</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
-        self.assertEqual(parse_feed(xml, "SEBI", {"sebi.gov.in"}, now), [])
+        self.assertEqual(parse_feed(xml, "SEBI", {"sebi.gov.in", "www.sebi.gov.in"}, now), [])
 
     def test_reject_stale_item(self):
         now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
