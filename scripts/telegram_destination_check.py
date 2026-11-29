@@ -91,7 +91,7 @@ def telegram_api(
 
     raise RuntimeError(f"Telegram {method} read-only request failed")
 
-def check_destination(token: str, chat_id: str) -> int:
+def check_destination(token: str, chat_id: str, require_private: bool = False) -> int:
     print("READ-ONLY TELEGRAM DESTINATION CHECK — no messages will be sent.")
 
     # Resolve and display bot identity first, even if the private destination lookup fails.
@@ -122,6 +122,11 @@ def check_destination(token: str, chat_id: str) -> int:
             "or points to a different destination.",
             file=sys.stderr,
         )
+        print("No message was sent.", file=sys.stderr)
+        return 1
+
+    if require_private and chat.get("username"):
+        print("CHECK FAILED: Premium destination has a public username; a private channel/group is required.", file=sys.stderr)
         print("No message was sent.", file=sys.stderr)
         return 1
 
@@ -195,7 +200,8 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
-    return check_destination(token, chat_id)
+    require_private = os.getenv("REQUIRE_PRIVATE_PREMIUM_DESTINATION", "false").strip().lower() in {"1", "true", "yes"}
+    return check_destination(token, chat_id, require_private=require_private)
 
 
 if __name__ == "__main__":
