@@ -49,7 +49,7 @@ jobs:
       - name: Validate script and tests
         run: |
           python -m py_compile agents/premium_brief_card.py scripts/premium_official_brief.py
-          python -m unittest tests.test_premium_official_brief -v
+          python -m unittest discover -s tests -p 'test_premium_official_brief.py' -v
 
       - name: Verify Premium Telegram destination before scheduled publishing
         if: env.DRY_RUN == 'false'
