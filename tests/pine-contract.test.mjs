@@ -19,6 +19,9 @@ test('Pine rule constants stay locked to the shared Bullseye contract', () => {
     /const int cooldownBars = 12/
   ]) assert.match(pine, rule);
   assert.doesNotMatch(pine, /input\.(?:int|float)\(/);
+  assert.match(pine, /Reset Wilder ATR at the same 500-bar window boundary/);
+  assert.match(pine, /atrSeedCount == atrLength/);
+  assert.doesNotMatch(pine, /ta\.atr\(atrLength\)/);
 });
 
 test('Pine signals and alerts remain confirmed-bar only', () => {
