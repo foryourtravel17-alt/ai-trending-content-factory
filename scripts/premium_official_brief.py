@@ -95,7 +95,7 @@ def parse_feed(xml_bytes: bytes, source: str, allowed_hosts: set[str],
             continue
         key = hashlib.sha256(f"{source}|{link}".encode("utf-8")).hexdigest()
         output.append({
-            "id": key, "source": source, "title": re.sub(r"\\s+", " ", title).strip()[:220],
+            "id": key, "source": source, "title": re.sub(r"\s+", " ", title).strip()[:220],
             "url": link, "published_at": published.isoformat(),
             "published_label": published.strftime("%d %b %Y, %H:%M UTC"),
         })
