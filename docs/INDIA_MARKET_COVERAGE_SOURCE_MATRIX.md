@@ -52,7 +52,13 @@ Technical documentation describes NSE/BSE cash and derivatives segments and 15-m
 Official reference:
 - https://developers.symphonyfintech.in/doc/apimarketdata/
 
-### 7. NSE official corporate RSS — research-alert source
+### 7. Public company/regulator information
+SEBI's equity cash-market resource page links to official NSE/BSE reports for security-wise price-volume, historical highs/lows, bulk/block deals and market statistics. These are useful discovery points for primary-source research. Public visibility does not grant automated scraping or market-data redistribution rights; use only documented feeds or approved access.
+
+Official reference:
+- https://www.sebi.gov.in/curation/equity_cash_market.html
+
+### 6. NSE official corporate RSS — research-alert source
 
 NSE's official RSS directory lists feeds for corporate announcements, annual reports, board meetings, corporate actions, financial results, integrated filings, insider trading, shareholding patterns, circulars and other filing categories. The directory describes RSS as a syndication format for headlines and says subscribers can receive updates without repeatedly visiting the site.
 
@@ -69,12 +75,6 @@ The workflow consumes only RSS headlines, official links and publication timesta
 
 Official RSS directory:
 - https://www.nseindia.in/static/rss-feed
-
-### 6. Public company/regulator information
-SEBI's equity cash-market resource page links to official NSE/BSE reports for security-wise price-volume, historical highs/lows, bulk/block deals and market statistics. These are useful discovery points for primary-source research. Public visibility does not grant automated scraping or market-data redistribution rights; use only documented feeds or approved access.
-
-Official reference:
-- https://www.sebi.gov.in/curation/equity_cash_market.html
 
 ## SEBI educational price-data rule — effective 1 July 2026
 
