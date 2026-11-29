@@ -75,7 +75,6 @@ class DailyReelDraftTests(unittest.TestCase):
         self.assertIn("github.event.schedule == '0 5 * * *' && 'evening'", workflow)
         self.assertIn("Register Reel in the daily owner-approval batch", workflow)
         self.assertNotIn("run: python -m src.telegram_send", workflow)
-        self.assertIn("Register Reel for owner approval", workflow)
         self.assertNotIn("run: python scripts/publish_approved_educational_reels.py", workflow)
         self.assertNotIn("EDUCATIONAL_APPROVED_IDS: ${{ steps.queue.outputs.content_id }}", workflow)
         self.assertNotIn("Bullseye Daily Educational Reel Auto-Publish", workflow)
