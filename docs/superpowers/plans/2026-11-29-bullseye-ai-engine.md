@@ -12,10 +12,11 @@
 - Keep provider configuration outside the analyst.
 - Use finite timeout and output limits.
 - Do not automatically retry potentially billable requests.
+- Preserve the existing Venice default; require explicit Muapi URL and model.
 
 ## Phase 2 — Configuration and security
 - Default `LLM_ENABLED` to false.
-- Require explicit enablement, server-side key, and model ID.
+- Require explicit enablement, server-side key, and a valid model.
 - Keep credentials out of source, frontend, and logs.
 - Use mocked credentials in CI.
 
@@ -35,6 +36,7 @@
 - Mock successful and failed provider responses.
 - Test disabled mode and missing credentials.
 - Test invalid JSON and deterministic fallback.
+- Test legacy provider-default compatibility and explicit Muapi model selection.
 - Run the full existing unittest suite and workflow YAML checks.
 - Ensure tests cannot publish content or invoke live AI.
 
@@ -45,8 +47,8 @@
 
 ## Phase 7 — Review and release
 - Review the diff for unrelated changes and secrets.
-- Open a draft PR with test evidence.
-- Do not merge, deploy, or activate paid API use without separate approval.
+- Open a reviewed PR with test evidence.
+- Do not deploy or activate paid API use without separate authorization.
 - Leave repository privacy changes for the owner's final step.
 
 ## Rollback

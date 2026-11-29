@@ -18,6 +18,13 @@ def llm_settings() -> dict:
     """Return bounded, server-side LLM settings; disabled unless explicitly enabled."""
     enabled_value = os.getenv("LLM_ENABLED", "false").strip().lower()
     enabled = enabled_value in {"true", "1", "yes", "on"}
+    # Preserve the existing Venice default for deployments that already use
+    # LLM_API_KEY without setting a provider URL. Muapi must be selected
+    # explicitly, so an old credential is never sent to a different provider.
+    base_url = first_nonempty(
+        "LLM_BASE", "LLM_BASE_URL",
+        default="https://api.venice.ai/api/v1",
+    ).rstrip("/")
     try:
         timeout = float(os.getenv("LLM_TIMEOUT", "20"))
     except (TypeError, ValueError):
@@ -28,11 +35,15 @@ def llm_settings() -> dict:
     except (TypeError, ValueError):
         max_output_tokens = 350
     max_output_tokens = min(max(max_output_tokens, 1), 2048)
+    # Keep the previous model default only for the previous default provider.
+    # A non-default provider such as Muapi must have an explicitly selected
+    # model ID; this prevents accidentally sending an incompatible model name.
+    default_model = "llama-3.3-70b" if "venice.ai" in base_url.lower() else ""
     return {
         "enabled": enabled,
-        "base_url": first_nonempty("LLM_BASE", "LLM_BASE_URL", default="https://api.muapi.ai/v1").rstrip("/"),
+        "base_url": base_url,
         "api_key": first_nonempty("LLM_API_KEY"),
-        "model": first_nonempty("LLM_MODEL", default="qwen-3-8-27b-abliterated"),
+        "model": first_nonempty("LLM_MODEL", default=default_model),
         "timeout": timeout,
         "max_output_tokens": max_output_tokens,
     }
