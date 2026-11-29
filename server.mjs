@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { pivots, cluster, detectBreakout, cooldownAllows, recordSignal, isSupportedTimeframe } from './lib/levels.mjs';
 
@@ -9,6 +10,9 @@ const PORT = Number(process.env.PORT || 3000);
 const CACHE_TTL_MS = 60_000;
 const cache = new Map();
 const telegramSent = new Set();
+const processStartedAt = Date.now();
+const cryptoUniverse = JSON.parse(await readFile(path.join(ROOT, 'config/crypto-watchlist.json'), 'utf8'));
+const supportedCryptoSymbols = new Set(cryptoUniverse.symbols);
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
@@ -55,7 +59,7 @@ function evaluate(candles, symbol, timeframe) {
         if (signal && cooldownAllows(zone.id, i, state, 12)) {
           recordSignal(zone.id, i, state);
           if (i === candles.length - 1) {
-            latestSignal = { ...signal, symbol, timeframe, time: c.time, barIndex: i };
+            latestSignal = { ...signal, symbol, timeframe, time: c.time, closeTime: c.closeTime, barIndex: i };
           }
           // Match Pine's one-alert-per-closed-bar behavior: first seed-ordered zone wins.
           break;
@@ -68,11 +72,12 @@ function evaluate(candles, symbol, timeframe) {
 }
 
 async function notifyTelegram(signal) {
+  if (process.env.BULLSEYE_TELEGRAM_PUBLISH_ENABLED !== 'true') return 'disabled';
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId || !signal) return;
+  if (!token || !chatId || !signal) return 'not_configured';
   const key = [signal.symbol, signal.timeframe, signal.time, signal.zoneId, signal.direction].join(':');
-  if (telegramSent.has(key)) return;
+  if (telegramSent.has(key)) return 'duplicate_suppressed';
   telegramSent.add(key);
   const text = [
     `Bullseye Levels — ${signal.direction}`,
@@ -92,19 +97,30 @@ async function notifyTelegram(signal) {
     if (!response.ok) throw new Error(`Telegram HTTP ${response.status}`);
     const result = await response.json();
     if (!result.ok) throw new Error('Telegram rejected the message');
+    return 'sent';
   } catch (error) {
     telegramSent.delete(key);
     console.error('Telegram alert failed:', error.message);
+    return 'failed';
   }
 }
 
-async function indicatorHandler(symbol, timeframe) {
-  if (!/^[A-Z0-9]{3,20}$/.test(symbol) || !isSupportedTimeframe(timeframe)) {
-    return { statusCode: 400, body: { status: 'NO_TRADE', reason: 'Unsupported symbol or timeframe. Use Binance symbols and 15m/1h only.' } };
+async function maybePublish(signal) {
+  if (!signal) return 'no_signal';
+  if (!Number.isFinite(signal.closeTime) || signal.closeTime <= processStartedAt) return 'pre_start_signal_suppressed';
+  return notifyTelegram(signal);
+}
+
+async function indicatorHandler(symbol, timeframe, { publish = false } = {}) {
+  if (!supportedCryptoSymbols.has(symbol) || !isSupportedTimeframe(timeframe)) {
+    return { statusCode: 400, body: { status: 'NO_TRADE', reason: 'Unsupported symbol or timeframe. Use a configured crypto pair and 15m/1h only.' } };
   }
   const key = `${symbol}:${timeframe}`;
   const cached = cache.get(key);
-  if (cached && Date.now() - cached.createdAt < CACHE_TTL_MS) return { statusCode: 200, body: cached.body, cached: true };
+  if (cached && Date.now() - cached.createdAt < CACHE_TTL_MS) {
+    const body = publish ? { ...cached.body, publishStatus: await maybePublish(cached.body.signal) } : cached.body;
+    return { statusCode: 200, body, cached: true };
+  }
 
   const url = new URL('https://api.binance.com/api/v3/klines');
   url.searchParams.set('symbol', symbol);
@@ -132,7 +148,7 @@ async function indicatorHandler(symbol, timeframe) {
     signal
   };
   cache.set(key, { createdAt: Date.now(), body });
-  if (signal) await notifyTelegram(signal);
+  if (publish) body.publishStatus = await maybePublish(signal);
   return { statusCode: 200, body, cached: false };
 }
 
@@ -140,7 +156,34 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    if (req.method === 'POST' && url.pathname === '/internal/publish/indicator') {
+      const configuredToken = process.env.BULLSEYE_PUBLISH_TOKEN;
+      const supplied = req.headers.authorization?.startsWith('Bearer ')
+        ? req.headers.authorization.slice(7)
+        : '';
+      if (!configuredToken || !supplied) return send(res, 401, { error: 'Publishing is not configured or authorized.' });
+      const expected = Buffer.from(configuredToken);
+      const actual = Buffer.from(supplied);
+      if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) {
+        return send(res, 401, { error: 'Publishing is not authorized.' });
+      }
+      const chunks = [];
+      let size = 0;
+      for await (const chunk of req) {
+        size += chunk.length;
+        if (size > 4096) return send(res, 413, { error: 'Request body too large.' });
+        chunks.push(chunk);
+      }
+      let payload;
+      try { payload = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+      catch { return send(res, 400, { error: 'Expected a valid JSON request body.' }); }
+      const result = await indicatorHandler(String(payload.symbol || '').toUpperCase(), payload.timeframe, { publish: true });
+      return send(res, result.statusCode, result.body);
+    }
     if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
+    if (url.pathname === '/api/crypto/watchlist') {
+      return send(res, 200, cryptoUniverse);
+    }
     if (url.pathname === '/api/india/watchlist' || url.pathname === '/api/india/status') {
       const registry = JSON.parse(await readFile(path.join(ROOT, 'config/india-watchlist.json'), 'utf8'));
       return send(res, 200, {
