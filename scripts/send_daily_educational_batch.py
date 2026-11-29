@@ -154,6 +154,8 @@ def send_daily_batch(now: datetime | None = None) -> int:
     manifest = load_json(BATCH_FILE, {"version": 1, "batches": {}})
     if not isinstance(manifest, dict) or not isinstance(manifest.get("batches"), dict):
         raise RuntimeError("Daily approval batch manifest has an unsupported format.")
+    # Ensure the workflow can safely commit an empty-day manifest too.
+    save_json(BATCH_FILE, manifest)
 
     local_now = now.astimezone(LOCAL_TZ)
     local_date = local_now.date().isoformat()
