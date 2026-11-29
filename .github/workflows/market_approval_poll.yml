@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - .github/workflows/market_approval_poll.yml
+      - .github/workflows/free_daily_batch_approval.yml
       - .github/workflows/deployment_readiness.yml
       - .github/workflows/telegram_approval.yml
       - src/telegram_process.py
       - src/telegram_reel_publish.py
       - src/telegram_send.py
+      - scripts/send_daily_educational_batch.py
       - scripts/queue_educational_draft.py
       - scripts/export_public_market_feed.py
       - scripts/preflight_publish_guard.py
@@ -31,6 +33,7 @@ on:
       - tests/test_agents_publisher_approval.py
       - tests/test_workflow_safety.py
       - tests/test_daily_reel_draft.py
+      - tests/test_daily_educational_batch.py
   workflow_run:
     workflows: ["Autonomous Market Content Factory"]
     types: [completed]
