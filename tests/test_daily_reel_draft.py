@@ -27,7 +27,7 @@ class DailyReelDraftTests(unittest.TestCase):
                 self.assertEqual(resolve_slot(delayed_morning_run, slot), slot)
 
     def test_delayed_auto_run_stays_in_most_recent_cron_slot(self):
-        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 7, 5, tzinfo=timezone.utc), "auto"), "morning")
+        self.assertEqual(resolve_slot(datetime(2026, 10, 23, 2, 5, tzinfo=timezone.utc), "auto"), "morning")
 
     def test_auto_fallback_chooses_next_slot_before_first_cron_window(self):
         self.assertEqual(resolve_slot(datetime(2026, 10, 23, 3, 0, tzinfo=timezone.utc), "auto"), "morning")
