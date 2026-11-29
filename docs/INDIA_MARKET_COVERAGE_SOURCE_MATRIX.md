@@ -1,0 +1,76 @@
+# India Market Coverage — Source and Rollout Matrix
+
+Updated: 29 November 2026
+
+## Product coverage
+
+Bullseye Theory Premium should be India-market-wide. Coverage is enabled per instrument/segment only when a documented source and the required use rights are available.
+
+| Segment | Intended coverage | Data/content needed | Current position |
+|---|---|---|---|
+| NSE cash equities | Broad liquid universe, not just NIFTY 50 | OHLC, volume, breadth, corporate filings | Commercial redistribution needs source agreement |
+| BSE cash equities | Broad listed universe | OHLC, volume, corporate filings | BSE data products are tariffed for equity display |
+| Indices | NIFTY family, SENSEX and sector indices | Index OHLC, constituents, breadth | Index data has separate exchange/vendor rights |
+| Equity derivatives | Stock/index futures and options | OHLC, OI, volume, expiry/contract master | Needs F&O segment rights; no broker personal-use API |
+| Commodities | BSE commodity derivatives, MCX, NCDEX where available | OHLC, volume, contract metadata | BSE tariff says commodity derivatives currently free of charge; Telegram redistribution still needs written confirmation |
+| Currency | Exchange-traded currency derivatives | OHLC, contract metadata | Separate segment permissions required |
+| Company intelligence | Results, announcements, corporate actions, shareholding, board meetings, bulk/block deals | Primary filings and verified summaries | Can be developed as a research-first stream from official documents with permitted access methods |
+| Macro context | RBI, SEBI, government releases and official statistics | Policy releases, macro series, event calendar | Use primary-source citations; distinguish macro facts from market prices |
+
+## Candidate assessment
+
+### 1. NSE Data / authorised vendors
+NSE offers real-time, snapshot and delayed data products and publishes an authorised real-time vendor list. NSE's data policy requires a relevant agreement describing how the subscriber receives, handles, disseminates and redistributes data; commercial data is priced and redistribution is restricted to what the agreement allows. Being on the vendor list is not the same as granting Bullseye a redistribution right.
+
+Official references:
+- https://www.nse.in/static/market-data/real-time-data-subscription
+- https://betanseapi.nseindia.com/static/market-data/nse-data-policy
+- https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List_of_Authoized_Vendors.pdf
+
+### 2. BSE Information Products
+BSE's February 2025 tariff sheet describes real-time, intraday snapshot/delayed, EOD and historical products. It lists equity/index display products with substantial fees, including 15-minute delayed options. The sheet notes commodity derivatives are currently free of charge, but does not by itself confirm a paid Telegram channel's redistribution rights. Request written confirmation of the exact medium, audience, delay, derived-chart and attribution conditions.
+
+Official reference:
+- https://www.bseindia.com/downloads1/Information_Products_Pricing_Sheet.pdf
+
+### 3. TejHQ
+Current terms (updated 26 November 2026) say personal use is free, commercial use requires Pro at ₹4,999/month, raw data redistribution is prohibited, and TejHQ has no NSE/BSE exchange data licence or written exchange clarification. It says derived research/charts that do not allow dataset reconstruction may be published under its terms, but exchange terms still apply. Therefore it is not a qualifying free Premium feed and is not approved without further written rights confirmation.
+
+Official reference:
+- https://tejhq.dev/data-terms
+
+### 4. Upstox API
+The API usage policy says market data is for private use and prohibits showing it to users of a website/app/platform, including paid or educational platforms. Not eligible for Premium publishing.
+
+Official reference:
+- https://upstox.com/developer/api-documentation/api-usage-policy/
+
+### 5. Symphony XTS market-data API
+Technical documentation describes NSE/BSE cash and derivatives segments and 15-minute/60-minute OHLC. Access requires broker API registration, approval and credentials. The API documentation does not establish the paid Telegram redistribution permission needed by Bullseye. Treat as technically capable but rights-unverified.
+
+Official reference:
+- https://developers.symphonyfintech.in/doc/apimarketdata/
+
+### 6. Public company/regulator information
+SEBI's equity cash-market resource page links to official NSE/BSE reports for security-wise price-volume, historical highs/lows, bulk/block deals and market statistics. These are useful discovery points for primary-source research. Public visibility does not grant automated scraping or market-data redistribution rights; use only documented feeds or approved access.
+
+Official reference:
+- https://www.sebi.gov.in/curation/equity_cash_market.html
+
+## Immediate implementation decision
+
+1. Keep the provider-neutral market-data contract as the single gate for all exchanges and instruments.
+2. Do not enable Yahoo Finance, NSE website scraping, broker personal-use APIs or any source whose paid-channel rights are unproven.
+3. Build the Premium editorial queue around official company filings, results, corporate actions, macro releases and original educational explainers. Each post must retain primary-source links and an as-of time.
+4. Build/test original chart rendering with synthetic fixtures marked DEMO only. Synthetic fixtures must never reach Telegram.
+5. Keep numerical market-data publishing disabled until a provider agreement explicitly covers automated access, storage, commercial use, derived charts and the private/paid Telegram medium.
+6. No vendor signup, paid plan, exchange licence or purchase without the owner's explicit approval.
+
+## Editorial trust standard
+
+- Every market-related claim links to its primary source.
+- Every number has an as-of timestamp and a clear unit.
+- Clearly label reported facts, calculations, analysis and illustrative scenarios.
+- No fake live prices, unverified FII/DII flows, OI, PCR, max pain, India VIX or signals.
+- No "guaranteed", "sure-shot" or easy-money claims.
+- Publish fewer posts rather than padding the 7–8 post target with unsupported claims.
