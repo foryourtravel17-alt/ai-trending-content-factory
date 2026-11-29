@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   send-daily-batch:
-    if: \${{ github.event_name == 'schedule' || inputs.confirm_send == true }}
+    if: ${{ github.event_name == 'schedule' || inputs.confirm_send == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -37,8 +37,8 @@ jobs:
 
       - name: Send one combined approval request (no public publishing)
         env:
-          TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/send_daily_educational_batch.py
 
       - name: Persist batch message ID and duplicate guard
