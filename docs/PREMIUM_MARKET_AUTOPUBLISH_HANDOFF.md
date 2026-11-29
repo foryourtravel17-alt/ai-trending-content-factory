@@ -63,6 +63,17 @@ Build Bullseye Theory Premium as a separate Telegram destination and policy from
 - Schedule up to 7–8 content slots over the Indian trading day only when useful, verified material exists. A closing report must wait until official closing information is available.
 - Use a separate concurrency group and Premium state file so Free approval/polling cannot consume Premium state.
 
+### Stage E — official-source research alerts (implemented in the current branch)
+
+- Separate workflow: `.github/workflows/premium_official_briefs.yml`.
+- Official RSS sources: SEBI press releases/circulars/orders and RBI press releases.
+- Runs at 09:30, 12:00, 14:30 and 17:30 IST, Monday–Friday; at most two new alerts per run (up to eight only when eligible items exist).
+- Uses RSS headline, official link and publication timestamp; no full article scraping, no market-price data and no fabricated price interpretation.
+- Renders original 1080×1350 Bullseye cards and publishes only to `PREMIUM_TELEGRAM_CHAT_ID`.
+- Separate deduplication/delivery state; ambiguous sends are marked unknown and never automatically retried.
+- Existing daily evergreen lesson remains separate. Free channel approvals are unchanged.
+- This provides official-source research alerts, not the requested numerical market feed or full deep-research OHLC reports.
+
 ## Explicit non-goals
 
 - Do not disable Free owner approval.
