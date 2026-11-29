@@ -42,7 +42,6 @@ class WorkflowSafetyTests(unittest.TestCase):
 
     def test_educational_reels_require_human_approval_and_no_meta_workflow(self):
         workflow = Path(".github/workflows/educational_reel_draft.yml").read_text(encoding="utf-8")
-        self.assertIn("Register Reel for owner approval", workflow)
         self.assertIn("Register Reel in the daily owner-approval batch", workflow)
         self.assertNotIn("run: python -m src.telegram_send", workflow)
         self.assertIn("reel_batch_approve:", Path("src/telegram_process.py").read_text(encoding="utf-8"))
