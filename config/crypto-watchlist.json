@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "provider": "Binance Spot public klines API",
+  "status": "CRYPTO_ONLY",
+  "symbols": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "ADAUSDT", "BTCUSDC"]
+}
