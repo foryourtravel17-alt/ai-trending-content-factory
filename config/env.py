@@ -5,6 +5,7 @@ import hashlib
 import json
 from datetime import datetime, timezone, timedelta
 
+
 def first_nonempty(*names: str, default: str = "") -> str:
     for name in names:
         value = os.getenv(name, "").strip()
@@ -12,10 +13,36 @@ def first_nonempty(*names: str, default: str = "") -> str:
             return value
     return default
 
+
+def llm_settings() -> dict:
+    """Return bounded, server-side LLM settings; disabled unless explicitly enabled."""
+    enabled_value = os.getenv("LLM_ENABLED", "false").strip().lower()
+    enabled = enabled_value in {"true", "1", "yes", "on"}
+    try:
+        timeout = float(os.getenv("LLM_TIMEOUT", "20"))
+    except (TypeError, ValueError):
+        timeout = 20.0
+    timeout = min(max(timeout, 1.0), 120.0)
+    try:
+        max_output_tokens = int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "350"))
+    except (TypeError, ValueError):
+        max_output_tokens = 350
+    max_output_tokens = min(max(max_output_tokens, 1), 2048)
+    return {
+        "enabled": enabled,
+        "base_url": first_nonempty("LLM_BASE", "LLM_BASE_URL", default="https://api.muapi.ai/v1").rstrip("/"),
+        "api_key": first_nonempty("LLM_API_KEY"),
+        "model": first_nonempty("LLM_MODEL", default="qwen-3-8-27b-abliterated"),
+        "timeout": timeout,
+        "max_output_tokens": max_output_tokens,
+    }
+
+
 def human_approval_required() -> bool:
     """Fail closed: unset or ambiguous values require human approval."""
     value = os.getenv("HUMAN_APPROVAL", "").strip().lower()
     return value not in {"false", "0", "no", "off"}
+
 
 def approval_hash(content: dict) -> str:
     basis = {
@@ -27,7 +54,6 @@ def approval_hash(content: dict) -> str:
         "body": (content.get("script") or {}).get("body"),
     }
     return hashlib.sha256(json.dumps(basis, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
-
 
 
 def is_content_fresh(created_at: str, max_age_hours: int = 24, now: datetime | None = None) -> bool:
