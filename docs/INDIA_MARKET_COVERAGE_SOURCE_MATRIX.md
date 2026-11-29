@@ -62,7 +62,7 @@ Official reference:
 
 NSE's official RSS directory lists feeds for corporate announcements, annual reports, board meetings, corporate actions, financial results, integrated filings, insider trading, shareholding patterns, circulars and other filing categories. The directory describes RSS as a syndication format for headlines and says subscribers can receive updates without repeatedly visiting the site.
 
-Bullseye's Premium alert workflow now watches these categories:
+Bullseye's Premium code has these categories configured as future candidates, but the workflow skips all NSE feeds by default:
 - Corporate announcements: https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml
 - Financial results: https://nsearchives.nseindia.com/content/RSS/Financial_Results.xml
 - Board meetings: https://nsearchives.nseindia.com/content/RSS/Board_Meetings.xml
@@ -71,10 +71,11 @@ Bullseye's Premium alert workflow now watches these categories:
 - Shareholding patterns: https://nsearchives.nseindia.com/content/RSS/Shareholding_Pattern.xml
 - Annual reports: https://nsearchives.nseindia.com/content/RSS/Annual_Reports.xml
 
-The workflow consumes only RSS headlines, official links and publication timestamps, then adds original contextual framing. It does not download the linked filings/PDFs or copy full source summaries. NSE's RSS directory documents syndication, but that is not a licence for market-price data and is not a substitute for written clarification if a paid commercial redistribution question arises. Keep alerts headline/link-only and disable a feed if applicable NSE terms or written clarification do not permit this use.
+The NSE RSS directory documents syndication and automatic headline updates. However, NSE's current Terms of Use prohibit systematic or automated data collection on/in relation to its website and prohibit reproducing, transmitting, storing, disseminating or distributing website content without prior written permission. The RSS page does not override these terms or grant a paid-channel commercial licence. The workflow therefore does not fetch NSE feeds unless `NSE_RSS_PREMIUM_REUSE_APPROVED=true` is deliberately set after written permission from NSE. Do not set that flag until the permission explicitly covers automated RSS fetching, headline/link display in a paid/private Telegram channel, derived editorial commentary, retention and attribution. No full filings/PDFs should be copied.
 
 Official RSS directory:
 - https://www.nseindia.in/static/rss-feed
+- https://www.nse.in/static/nse-terms-of-use
 
 ## SEBI educational price-data rule — effective 1 July 2026
 
