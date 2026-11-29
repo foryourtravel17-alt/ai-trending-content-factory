@@ -55,3 +55,7 @@ TrueData is the first vendor to request a written quote and a written permission
 - Publishing requires `POST /internal/publish/indicator`, a private `BULLSEYE_PUBLISH_TOKEN`, and `BULLSEYE_TELEGRAM_PUBLISH_ENABLED=true` plus Telegram credentials. The endpoint uses a constant-time bearer-token comparison and a 4 KB request-body cap.
 - Historical signals whose candle closed before the current process started are suppressed, preventing a routine server restart from replaying the last historical alert. In-process duplicate sends are suppressed. For exactly-once delivery across process restarts, add a durable idempotency store before production use.
 - Do not enable Telegram publishing until the data source and delivery rights for the intended audience are documented.
+
+## Parity test limitation
+
+The Node.js CI suite verifies the shared deterministic calculations and static Pine contract, but it does not execute the TradingView Pine runtime. Live chart bar availability can differ by one forming candle during market hours. Final parity sign-off therefore requires exporting the same 500 completed candles and comparing the Node.js and Pine outputs on those exact candles in TradingView.
