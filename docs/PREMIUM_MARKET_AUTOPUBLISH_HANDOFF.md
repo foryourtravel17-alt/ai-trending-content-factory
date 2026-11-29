@@ -67,7 +67,7 @@ Build Bullseye Theory Premium as a separate Telegram destination and policy from
 
 - Separate workflow: `.github/workflows/premium_official_briefs.yml`.
 - Official RSS sources: SEBI press releases/circulars/orders and RBI press releases.
-- Runs at 09:30, 12:00, 14:30 and 17:30 IST, Monday–Friday; at most two new alerts per run (up to eight only when eligible items exist).
+- Runs at 09:30, 12:00, 14:30 and 17:30 IST, Monday–Friday; at most two new alerts per run (up to seven per IST day only when eligible items exist).
 - Uses RSS headline, official link and publication timestamp; no full article scraping, no market-price data and no fabricated price interpretation.
 - Renders original 1080×1350 Bullseye cards and publishes only to `PREMIUM_TELEGRAM_CHAT_ID`.
 - Separate deduplication/delivery state; ambiguous sends are marked unknown and never automatically retried.
