@@ -32,6 +32,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
       REQUIRE_PRIVATE_PREMIUM_DESTINATION: "true"
+      NSE_RSS_PREMIUM_REUSE_APPROVED: "false"
       LOG_LEVEL: INFO
     steps:
       - name: Checkout

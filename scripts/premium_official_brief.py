@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Publish concise, original editorial alerts from official SEBI/RBI RSS feeds.
+"""Publish original research alerts from official SEBI, RBI and NSE RSS feeds.
 
 Only RSS headlines, source links and publication timestamps are consumed. The
-script does not scrape exchange pages or fetch/redistribute market-price data.
+script does not scrape filing pages or fetch/redistribute market-price data.
 """
 from __future__ import annotations
 
@@ -26,10 +26,24 @@ from agents.premium_brief_card import render_official_brief
 
 LOG = logging.getLogger("premium_official_brief")
 STATE_PATH = Path(os.getenv("PREMIUM_BRIEF_STATE", "data/premium_official_brief_state.json"))
+NSE_HOSTS = {"nsearchives.nseindia.com", "archives.nseindia.com", "www.nseindia.com", "nseindia.com"}
 FEEDS = (
     ("SEBI", "https://www.sebi.gov.in/sebirss.xml", {"sebi.gov.in", "www.sebi.gov.in"}),
     ("RBI", "https://rbi.org.in/pressreleases_rss.xml", {"rbi.org.in", "www.rbi.org.in"}),
+    ("NSE Announcements", "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml", NSE_HOSTS),
+    ("NSE Financial Results", "https://nsearchives.nseindia.com/content/RSS/Financial_Results.xml", NSE_HOSTS),
+    ("NSE Board Meetings", "https://nsearchives.nseindia.com/content/RSS/Board_Meetings.xml", NSE_HOSTS),
+    ("NSE Corporate Actions", "https://nsearchives.nseindia.com/content/RSS/Corporate_action.xml", NSE_HOSTS),
+    ("NSE Circulars", "https://nsearchives.nseindia.com/content/RSS/Circulars.xml", NSE_HOSTS),
+    ("NSE Shareholding Patterns", "https://nsearchives.nseindia.com/content/RSS/Shareholding_Pattern.xml", NSE_HOSTS),
+    ("NSE Annual Reports", "https://nsearchives.nseindia.com/content/RSS/Annual_Reports.xml", NSE_HOSTS),
 )
+SOURCE_PRIORITY = {
+    "NSE Financial Results": 8, "NSE Corporate Actions": 7,
+    "NSE Circulars": 7, "NSE Shareholding Patterns": 6,
+    "NSE Board Meetings": 5, "NSE Annual Reports": 4,
+    "SEBI": 4, "RBI": 4, "NSE Announcements": 2,
+}
 MARKET_TERMS = (
     "market", "securities", "stock", "exchange", "invest", "investor", "capital",
     "bank", "monetary", "inflation", "repo", "liquidity", "forex", "foreign exchange",
@@ -96,7 +110,7 @@ def parse_feed(xml_bytes: bytes, source: str, allowed_hosts: set[str],
             continue
         if source == "RBI" and not any(term in title.lower() for term in MARKET_TERMS):
             continue
-        key = hashlib.sha256(f"{source}|{link}".encode("utf-8")).hexdigest()
+        key = hashlib.sha256(link.encode("utf-8")).hexdigest()
         output.append({
             "id": key, "source": source, "title": re.sub(r"\s+", " ", title).strip()[:220],
             "url": link, "published_at": published.isoformat(),
@@ -123,16 +137,55 @@ def select_candidates(fresh: list[dict], state: dict, now: datetime | None = Non
 def fetch_items(now: datetime | None = None) -> list[dict]:
     all_items: list[dict] = []
     headers = {"User-Agent": "BullseyeTheoryOfficialBrief/1.0 (+https://github.com/foryourtravel17-alt/ai-trending-content-factory)"}
+    successful_feeds = 0
+    nse_permission = os.getenv("NSE_RSS_PREMIUM_REUSE_APPROVED", "false").strip().lower() in {"1", "true", "yes"}
     for source, url, hosts in FEEDS:
-        response = requests.get(url, headers=headers, timeout=20)
-        response.raise_for_status()
-        all_items.extend(parse_feed(response.content, source, hosts, now=now))
+        if source.startswith("NSE ") and not nse_permission:
+            LOG.info("Feed %s skipped: written NSE permission for automated/paid-channel use is not recorded", source)
+            continue
+        try:
+            response = requests.get(url, headers=headers, timeout=20)
+            response.raise_for_status()
+            feed_items = parse_feed(response.content, source, hosts, now=now)
+            successful_feeds += 1
+            all_items.extend(feed_items)
+            LOG.info("Feed %s: %d eligible items", source, len(feed_items))
+        except (requests.RequestException, ET.ParseError, ValueError) as exc:
+            LOG.warning("Feed %s unavailable (%s); continuing with other official feeds", source, type(exc).__name__)
+    if successful_feeds == 0:
+        raise RuntimeError("All official research feeds failed; no publishing permitted")
     unique = {item["id"]: item for item in all_items}
-    return sorted(unique.values(), key=lambda item: item["published_at"], reverse=True)
+    return sorted(
+        unique.values(),
+        key=lambda item: (SOURCE_PRIORITY.get(item["source"], 0), item["published_at"]),
+        reverse=True,
+    )
 
 
 def build_context(item: dict) -> str:
     title = item["title"].lower()
+    if item["source"].startswith("NSE "):
+        if item["source"] == "NSE Financial Results":
+            return ("Company-reported financial results: review revenue, profitability, margins, cash flow, "
+                    "debt and management commentary against prior periods. This headline alone is not a valuation "
+                    "or buy/sell conclusion.")
+        if item["source"] == "NSE Corporate Actions":
+            return ("Company-reported corporate action: verify the board approval, record date, ex-date, "
+                    "ratio and eligibility conditions in the primary filing. No price outcome is assumed.")
+        if item["source"] == "NSE Shareholding Patterns":
+            return ("Company-reported shareholding disclosure: compare promoter, public and institutional "
+                    "holdings with prior quarters and check the filing's reporting period. No directional signal is inferred.")
+        if item["source"] == "NSE Board Meetings":
+            return ("Board-meeting notice: distinguish the announced agenda from any decision not yet taken. "
+                    "Wait for the outcome filing before drawing conclusions.")
+        if item["source"] == "NSE Circulars":
+            return ("Official exchange circular: check the affected segment, entities, implementation date "
+                    "and operational requirements in the original notice.")
+        if item["source"] == "NSE Annual Reports":
+            return ("Company annual-report filing: examine audited statements, notes, auditor observations, "
+                    "risk disclosures and governance details; do not infer performance from the filing title.")
+        return ("Official NSE corporate filing alert. Open the primary disclosure, verify the reporting period "
+                "and distinguish company-reported facts from Bullseye analysis.")
     if item["source"] == "RBI":
         if any(word in title for word in ("repo", "monetary policy", "liquidity", "inflation", "rate")):
             return ("This is an official central-bank update. Check the release for the exact policy scope, "
