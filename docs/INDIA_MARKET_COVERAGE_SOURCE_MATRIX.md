@@ -58,6 +58,15 @@ SEBI's equity cash-market resource page links to official NSE/BSE reports for se
 Official reference:
 - https://www.sebi.gov.in/curation/equity_cash_market.html
 
+## SEBI educational price-data rule — effective 1 July 2026
+
+SEBI Circular HO/47/17/12(11)2025-MRD-POD3/I/11107/2026 (8 May 2026) sets a 30-day lag for both sharing and using market price data for investor-education/awareness activities. The educational sharing route is conditioned on **no monetary incentive to participants**, an appropriate legal agreement between the market infrastructure institution/intermediary and the recipient, and due diligence/audit-trail provisions. A solely educational entity must not use price data from the preceding 30 days to identify/display a security in a way that indicates a future price, advice or recommendation. The narrow one-day exception is for NISM's simulation lab only.
+
+A paid/private Telegram membership must **not** assume it qualifies for the no-monetary-incentive educational exception. A 30-day delay alone does not solve this. Obtain written legal/compliance confirmation and any required exchange agreement before using delayed exchange prices in the paid product.
+
+Official circular:
+- https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1778242522289.pdf
+
 ## Immediate implementation decision
 
 1. Keep the provider-neutral market-data contract as the single gate for all exchanges and instruments.
