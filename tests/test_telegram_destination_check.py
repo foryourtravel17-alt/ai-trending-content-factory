@@ -104,6 +104,15 @@ class TelegramDestinationCheckTests(unittest.TestCase):
             with patch("builtins.print"):
                 self.assertEqual(check_destination("redacted-token", "-100123"), 1)
 
+    def test_private_destination_rejects_public_username_when_required(self):
+        responses = {
+            "getMe": {"result": {"id": 123, "username": "bullseye_test_bot"}},
+            "getChat": {"result": {"id": -100123, "type": "channel", "title": "Premium", "username": "public_premium"}},
+        }
+        with patch("scripts.telegram_destination_check.telegram_api", side_effect=lambda token, method, params=None: responses[method]):
+            with patch("builtins.print"):
+                self.assertEqual(check_destination("redacted-token", "-100123", require_private=True), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
