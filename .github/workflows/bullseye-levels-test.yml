@@ -10,6 +10,7 @@ on:
       - 'lib/market-data.mjs'
       - 'tests/levels.test.mjs'
       - 'tests/market-data.test.mjs'
+      - 'tests/pine-contract.test.mjs'
       - 'config/india-watchlist.json'
       - 'docs/INDIA_MARKET_DATA_ADAPTER.md'
       - 'server.mjs'
