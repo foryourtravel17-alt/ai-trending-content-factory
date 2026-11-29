@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from config.env import llm_settings
@@ -36,6 +37,11 @@ class LLMSettingsTests(unittest.TestCase):
         }, clear=True):
             settings = llm_settings()
         self.assertEqual(settings["model"], "test-model")
+
+    def test_market_workflow_defaults_llm_off(self):
+        workflow = Path(".github/workflows/market_content.yml").read_text(encoding="utf-8")
+        self.assertIn('LLM_ENABLED: "false"', workflow)
+        self.assertNotIn("vars.LLM_ENABLED", workflow)
 
 
 if __name__ == "__main__":

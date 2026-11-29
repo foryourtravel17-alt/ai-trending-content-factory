@@ -15,8 +15,9 @@ Keep AI disabled for normal operation:
 LLM_ENABLED=false
 ```
 
-No provider request is made in this mode. The deterministic analyst remains
-available.
+The GitHub market workflow hard-codes `LLM_ENABLED=false`; adding an API key,
+model configuration, or repository variable cannot turn paid inference on. The
+deterministic analyst remains available.
 
 The previous Venice provider remains the default for backward compatibility.
 To select Muapi in a separately approved, funded live test, configure all of
@@ -31,22 +32,35 @@ LLM_TIMEOUT=20
 LLM_MAX_OUTPUT_TOKENS=350
 ```
 
-Muapi's model ID must be selected explicitly from its current catalog. No
-provider is contacted if the feature is disabled, the key is absent, or the
-selected provider has no configured model.
+Muapi's model ID must be selected explicitly from its current text-model
+catalog. No provider is contacted if the feature is disabled, the key is absent,
+the selected provider has no configured model, or its URL is not HTTPS.
+
+## Sandbox clarification
+
+Muapi documents sandbox test keys as returning mock responses for supported
+sandbox/generation workflows. Its OpenAI-compatible chat-completions API is
+documented separately; the public docs do not clearly guarantee that a sandbox
+test key returns mock completions on `/v1/chat/completions`. Therefore this
+project's CI uses mocked HTTP responses and does not claim a live Muapi chat
+sandbox test. See:
+- https://muapi.ai/docs/openai-compatible
+- https://muapi.ai/docs/api-reference
+- https://muapi.ai/docs/authentication
 
 Do not add real credentials to source files, client-side code, screenshots, or
 logs. Verify current model availability, pricing, and account limits directly
-with the provider before any live use. This repository does not assume a free
-Muapi quota.
+with the provider before any live use. No top-up or paid API call is part of
+this zero-investment implementation.
 
 ## Behaviour and safeguards
 
 - The LLM is called only when `LLM_ENABLED=true`, a key is configured, and a
   model is selected.
-- The default is disabled, even if a key happens to exist.
-- The adapter makes one bounded request and does not automatically retry,
-  avoiding duplicate billable calls.
+- The default is disabled in both application configuration and the scheduled
+  GitHub workflow, even if a key happens to exist.
+- The adapter requires HTTPS and makes one bounded request without automatic
+  retries, avoiding duplicate billable calls.
 - Provider errors and malformed model output return the deterministic analyst
   fallback.
 - Model output is limited to explanatory copy: `view`, `hook`, and `caveat`.

@@ -53,6 +53,13 @@ class LLMProviderTests(unittest.TestCase):
         post.assert_not_called()
 
     @patch("agents.llm_provider.requests.post")
+    def test_http_base_url_is_rejected_before_sending_credentials(self, post):
+        with self.settings(LLM_BASE="http://api.muapi.ai/v1"):
+            with self.assertRaisesRegex(LLMProviderError, "HTTPS"):
+                chat_completion([{"role": "user", "content": "test"}])
+        post.assert_not_called()
+
+    @patch("agents.llm_provider.requests.post")
     def test_http_failure_is_sanitized(self, post):
         import requests
         post.side_effect = requests.Timeout("private provider detail")

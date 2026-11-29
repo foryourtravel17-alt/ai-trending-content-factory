@@ -30,7 +30,8 @@ jobs:
       HUMAN_APPROVAL: "true"
       # Generate local card PNGs for Telegram-only delivery; no public image host is required.
       GENERATE_ONLY: "true"
-      LLM_ENABLED: ${{ vars.LLM_ENABLED || 'true' }}
+      # Hard-off zero-investment gate: credentials/variables cannot enable billable LLM calls.
+      LLM_ENABLED: "false"
       LLM_BASE: ${{ vars.LLM_BASE || secrets.LLM_BASE || 'https://api.venice.ai/api/v1' }}
       LLM_MODEL: ${{ vars.LLM_MODEL || secrets.LLM_MODEL || 'llama-3.3-70b' }}
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
