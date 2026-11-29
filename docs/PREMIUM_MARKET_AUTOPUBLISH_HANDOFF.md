@@ -24,6 +24,8 @@ Build Bullseye Theory Premium as a separate Telegram destination and policy from
 ## Source coverage and eligibility
 
 - NSE: cash, indices and F&O data are available through NSE Data and authorised vendors, but commercial use/redistribution is governed by agreements. An authorised-vendor listing alone does not grant Bullseye redistribution rights.
+- **SEBI 2026 price-data rule:** Circular HO/47/17/12(11)2025-MRD-POD3/I/11107/2026 (effective 1 July 2026) prescribes a 30-day lag for sharing and use of price data for educational/awareness activities, conditions that route on no monetary incentive to participants, requires an appropriate legal agreement and audit trail, and limits use of the preceding 30 days' prices by solely educational entities. A paid/private membership must not assume it qualifies; a 30-day lag alone is not approval. Written legal/compliance confirmation is required before any such feed is enabled.
+
 - BSE: its published tariff lists equity/index products as paid for multiple display categories. The tariff contains a note that BSE commodity-derivatives data is currently free of charge, but BSE's current data portal requires registration/KYC, data-plan selection, pricing/agreement steps and payment. It is only an enquiry candidate; no free paid-Telegram redistribution route is verified.
 - TejHQ: useful EOD NSE/BSE research coverage, but its current terms say personal use is free, commercial use requires Pro (₹4,999/month), raw data redistribution is prohibited, and TejHQ has no exchange data licence or written exchange clarification. Not an approved Premium source.
 - Upstox: its API usage policy expressly prohibits showing its market data to users, including educational platforms. Not an approved Premium source.
