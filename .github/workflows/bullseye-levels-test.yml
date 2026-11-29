@@ -26,6 +26,7 @@ on:
       - 'tests/market-data.test.mjs'
       - 'tests/pine-contract.test.mjs'
       - 'tests/market-universe.test.mjs'
+      - 'tests/server-safety.test.mjs'
       - 'config/crypto-watchlist.json'
       - 'config/india-watchlist.json'
       - 'docs/INDIA_MARKET_DATA_ADAPTER.md'
