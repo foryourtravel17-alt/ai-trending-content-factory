@@ -13,6 +13,7 @@
 | market_publish_retry.yml | Manual dispatch with exact RETRY confirmation | No new approval — retries one previously approved Telegram post after freshness/duplicate preflight. |
 | market_stall_watchdog.yml | Weekday schedule | No — stalled-run alert only. |
 | premium_daily_autopublish.yml | Daily schedule; manual dispatch with publish_now=true | No public post — explicit private-channel exception auto-sends an evergreen lesson to the configured Premium Telegram destination. |
+| premium_official_briefs.yml | Four weekday schedules; manual dispatch defaults to dry-run | No public post — scheduled runs auto-send eligible official-source alerts only to the private Premium Telegram destination after a read-only destination check. |
 | premium_telegram_education.yml | Manual dispatch | No — preview and optional read-only destination check. |
 | ritu-daily.yml | Daily schedule; manual dispatch | No — generates and commits a content queue; no public publishing step in this workflow. |
 | telegram-approval-recovery.yml | Manual dispatch; one-time push on workflow addition | No — sends only pending private educational Reel approval requests; it never publishes. |
