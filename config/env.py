@@ -18,6 +18,8 @@ def llm_settings() -> dict:
     """Return bounded, server-side LLM settings; disabled unless explicitly enabled."""
     enabled_value = os.getenv("LLM_ENABLED", "false").strip().lower()
     enabled = enabled_value in {"true", "1", "yes", "on"}
+    free_only_value = os.getenv("LLM_FREE_ONLY", "false").strip().lower()
+    free_only = free_only_value in {"true", "1", "yes", "on"}
     # Preserve the existing Venice default for deployments that already use
     # LLM_API_KEY without setting a provider URL. Muapi must be selected
     # explicitly, so an old credential is never sent to a different provider.
@@ -36,11 +38,11 @@ def llm_settings() -> dict:
         max_output_tokens = 350
     max_output_tokens = min(max(max_output_tokens, 1), 2048)
     # Keep the previous model default only for the previous default provider.
-    # A non-default provider such as Muapi must have an explicitly selected
-    # model ID; this prevents accidentally sending an incompatible model name.
+    # A non-default provider must have an explicitly selected model ID.
     default_model = "llama-3.3-70b" if "venice.ai" in base_url.lower() else ""
     return {
         "enabled": enabled,
+        "free_only": free_only,
         "base_url": base_url,
         "api_key": first_nonempty("LLM_API_KEY"),
         "model": first_nonempty("LLM_MODEL", default=default_model),

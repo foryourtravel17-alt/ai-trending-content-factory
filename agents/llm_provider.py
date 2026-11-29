@@ -15,6 +15,9 @@ from config.env import llm_settings
 
 log = logging.getLogger(__name__)
 
+FREE_ONLY_BASE = "https://openrouter.ai/api/v1"
+FREE_ONLY_MODELS = {"google/gemma-4-26b-a4b-it:free"}
+
 
 class LLMProviderError(RuntimeError):
     """A safe, provider-neutral LLM request or response error."""
@@ -28,7 +31,7 @@ def chat_completion(
     """Return assistant message content from an OpenAI-compatible endpoint.
 
     This function deliberately performs one request only: automatic retries
-    could create duplicate billable requests with some providers.
+    could create duplicate requests and bypass provider rate limits.
     """
     settings = llm_settings()
     if not settings["enabled"]:
@@ -39,6 +42,12 @@ def chat_completion(
         raise LLMProviderError("LLM model is not configured")
     if not settings["base_url"].lower().startswith("https://"):
         raise LLMProviderError("LLM provider URL must use HTTPS")
+
+    if settings["free_only"]:
+        if settings["base_url"].lower().rstrip("/") != FREE_ONLY_BASE:
+            raise LLMProviderError("Free-only mode requires the approved OpenRouter endpoint")
+        if settings["model"] not in FREE_ONLY_MODELS:
+            raise LLMProviderError("Free-only mode requires an allowlisted zero-price model")
 
     payload: dict[str, Any] = {
         "model": settings["model"],

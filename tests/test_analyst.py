@@ -37,6 +37,17 @@ class AnalystTests(unittest.TestCase):
                 result = analyze(sample_signal())
         self.assertEqual(result, answer)
 
+    def test_ai_context_excludes_trade_levels(self):
+        answer = {"view": "Market structure remains constructive.", "hook": "Structure first.", "caveat": "Scenario can fail."}
+        with patch.dict("os.environ", {"LLM_ENABLED": "true", "LLM_API_KEY": "test", "LLM_MODEL": "test-model"}, clear=True):
+            with patch("agents.analyst.chat_completion", return_value=json.dumps(answer)) as provider:
+                analyze(sample_signal())
+        messages = provider.call_args.args[0]
+        user_payload = json.loads(messages[1]["content"])
+        self.assertEqual(set(user_payload), {"region", "label", "direction", "ema20", "ema50", "rsi14", "language"})
+        for field in ("entry", "stop_loss", "tp1", "tp2"):
+            self.assertNotIn(field, user_payload)
+
     def test_invalid_ai_json_falls_back(self):
         with patch.dict("os.environ", {"LLM_ENABLED": "true", "LLM_API_KEY": "test", "LLM_MODEL": "test-model"}, clear=True):
             with patch("agents.analyst.chat_completion", return_value="not-json"):

@@ -76,11 +76,18 @@ def analyze(signal: dict) -> dict:
         "mixed with common English trading terms. For English, write natural English. "
         "The hook must be a short simple English line understood by both Indian and global audiences."
     )
+    # Send only the minimum explanatory context. Price levels, targets, and
+    # stop-loss values remain inside Bullseye QA/rendering and are not sent to LLM.
+    ai_context = {
+        key: signal[key]
+        for key in ("region", "label", "direction", "ema20", "ema50", "rsi14", "language")
+        if key in signal
+    }
     try:
         raw = chat_completion(
             [
                 {"role": "system", "content": system},
-                {"role": "user", "content": json.dumps(signal, ensure_ascii=False)},
+                {"role": "user", "content": json.dumps(ai_context, ensure_ascii=False)},
             ],
             response_format={"type": "json_object"},
         )

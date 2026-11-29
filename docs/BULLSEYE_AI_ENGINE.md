@@ -2,73 +2,77 @@
 
 ## Status
 
-The integration is optional and disabled by default. The initial implementation
-uses mocked requests and does not require an API key, paid plan, or live API
-request. Muapi is supported through its OpenAI-compatible chat-completions
-interface; the adapter is provider-neutral.
+The integration is optional and disabled by default. The provider adapter
+supports OpenAI-compatible chat APIs, including the original Venice/Muapi
+configurations. The scheduled market workflow is configured for a free-only
+OpenRouter model and does not make requests unless explicitly enabled.
 
-## Zero-investment configuration
+## Zero-investment provider
 
-Keep AI disabled for normal operation:
+The scheduled market workflow is hard-wired to:
+- Provider: `https://openrouter.ai/api/v1`
+- Model: `google/gemma-4-26b-a4b-it:free`
+- Free-only guard: `LLM_FREE_ONLY=true`
+- Activation: `LLM_ENABLED` defaults to false.
 
-```env
-LLM_ENABLED=false
-```
+OpenRouter's official model listing currently shows this exact model variant
+at $0 input/output pricing and confirms JSON response-format support. Its free
+model variants are rate limited (currently 20 requests/minute and 50/day on
+the free plan). These limits and model availability can change:
+- https://openrouter.ai/google/gemma-4-26b-a4b-it:free/pricing
+- https://openrouter.ai/collections/free-models/
+- https://openrouter.ai/pricing
 
-The GitHub market workflow hard-codes `LLM_ENABLED=false`; adding an API key,
-model configuration, or repository variable cannot turn paid inference on. The
-deterministic analyst remains available.
+## Only required account setup
 
-The previous Venice provider remains the default for backward compatibility.
-To select Muapi in a separately approved, funded live test, configure all of
-the following server-side:
+A user-owned OpenRouter API key is required to use the remote free model. Do
+not paste the key into chat or commit it.
 
-```env
-LLM_ENABLED=true
-LLM_BASE=https://api.muapi.ai/v1
-LLM_API_KEY=your-server-side-secret
-LLM_MODEL=your-currently-supported-model-id
-LLM_TIMEOUT=20
-LLM_MAX_OUTPUT_TOKENS=350
-```
+1. Create an OpenRouter account and an API key.
+2. In GitHub repository Settings → Secrets and variables → Actions → Secrets,
+   add `OPENROUTER_API_KEY`.
+3. In Settings → Secrets and variables → Actions → Variables, set
+   `LLM_ENABLED` to `true` only when ready to use the free model.
 
-Muapi's model ID must be selected explicitly from its current text-model
-catalog. No provider is contacted if the feature is disabled, the key is absent,
-the selected provider has no configured model, or its URL is not HTTPS.
+Until both are configured, the scheduled workflow stays on the deterministic
+analyst and makes no LLM request. No card, credit top-up, or paid model is
+required for the listed `:free` model, subject to OpenRouter's current free
+tier policy.
 
-## Sandbox clarification
+## Hard cost guard
 
-Muapi documents sandbox test keys as returning mock responses for supported
-sandbox/generation workflows. Its OpenAI-compatible chat-completions API is
-documented separately; the public docs do not clearly guarantee that a sandbox
-test key returns mock completions on `/v1/chat/completions`. Therefore this
-project's CI uses mocked HTTP responses and does not claim a live Muapi chat
-sandbox test. See:
-- https://muapi.ai/docs/openai-compatible
-- https://muapi.ai/docs/api-reference
-- https://muapi.ai/docs/authentication
+When `LLM_FREE_ONLY=true`, the adapter rejects every provider except the exact
+OpenRouter API root and rejects every model except the allowlisted
+`google/gemma-4-26b-a4b-it:free`. Changing a repository variable to a paid
+provider or paid model cannot bypass this guard. The workflow keeps the free
+provider and model fixed in YAML.
 
-Do not add real credentials to source files, client-side code, screenshots, or
-logs. Verify current model availability, pricing, and account limits directly
-with the provider before any live use. No top-up or paid API call is part of
-this zero-investment implementation.
+The provider adapter also requires HTTPS, makes one bounded request without
+automatic retries, and sanitizes provider errors. CI uses mocked HTTP only.
 
-## Behaviour and safeguards
+## Data minimization and trading safety
 
-- The LLM is called only when `LLM_ENABLED=true`, a key is configured, and a
-  model is selected.
-- The default is disabled in both application configuration and the scheduled
-  GitHub workflow, even if a key happens to exist.
-- The adapter requires HTTPS and makes one bounded request without automatic
-  retries, avoiding duplicate billable calls.
-- Provider errors and malformed model output return the deterministic analyst
-  fallback.
-- Model output is limited to explanatory copy: `view`, `hook`, and `caveat`.
+- The LLM receives only region, instrument label, direction, EMA20, EMA50,
+  RSI(14), and language.
+- Entry, stop-loss, targets, raw OHLC, and other trade-level fields are not
+  sent to the model.
+- AI produces only explanatory copy: `view`, `hook`, and `caveat`.
 - AI does not calculate or modify prices, entry, stop-loss, targets, risk/reward,
   market data, or Bullseye Levels rules.
 - Existing QA, owner approval, Telegram publishing, and safety gates remain
   authoritative.
-- Do not pass student personal information or private credentials to the model.
+- Never pass student personal information or private credentials to the model.
+
+## Muapi compatibility
+
+Muapi remains supported as a configurable OpenAI-compatible provider for
+separately approved tests. Its sandbox keys are documented for supported
+sandbox/generation workflows; the public docs do not clearly guarantee that
+they return mock completions on `/v1/chat/completions`. Do not assume a
+free Muapi chat quota. See:
+- https://muapi.ai/docs/openai-compatible
+- https://muapi.ai/docs/api-reference
+- https://muapi.ai/docs/authentication
 
 ## Tests
 
@@ -78,5 +82,5 @@ Run locally or in CI:
 python -m unittest discover -s tests -v
 ```
 
-All provider tests mock HTTP. They do not call Muapi, Venice, or another
-external LLM provider.
+All provider tests mock HTTP. They do not call OpenRouter, Muapi, Venice, or
+another external LLM provider.

@@ -60,6 +60,42 @@ class LLMProviderTests(unittest.TestCase):
         post.assert_not_called()
 
     @patch("agents.llm_provider.requests.post")
+    def test_free_only_accepts_allowlisted_openrouter_model(self, post):
+        response = Mock()
+        response.json.return_value = {"choices": [{"message": {"content": '{"view":"Free response"}'}}]}
+        post.return_value = response
+        with self.settings(
+            LLM_FREE_ONLY="true",
+            LLM_BASE="https://openrouter.ai/api/v1",
+            LLM_MODEL="google/gemma-4-26b-a4b-it:free",
+        ):
+            result = chat_completion([{"role": "user", "content": "test"}])
+        self.assertEqual(result, '{"view":"Free response"}')
+        self.assertEqual(post.call_args.args[0], "https://openrouter.ai/api/v1/chat/completions")
+
+    @patch("agents.llm_provider.requests.post")
+    def test_free_only_rejects_paid_model_before_request(self, post):
+        with self.settings(
+            LLM_FREE_ONLY="true",
+            LLM_BASE="https://openrouter.ai/api/v1",
+            LLM_MODEL="google/gemma-4-26b-a4b-it",
+        ):
+            with self.assertRaisesRegex(LLMProviderError, "zero-price"):
+                chat_completion([{"role": "user", "content": "test"}])
+        post.assert_not_called()
+
+    @patch("agents.llm_provider.requests.post")
+    def test_free_only_rejects_other_provider_before_request(self, post):
+        with self.settings(
+            LLM_FREE_ONLY="true",
+            LLM_BASE="https://api.muapi.ai/v1",
+            LLM_MODEL="google/gemma-4-26b-a4b-it:free",
+        ):
+            with self.assertRaisesRegex(LLMProviderError, "OpenRouter"):
+                chat_completion([{"role": "user", "content": "test"}])
+        post.assert_not_called()
+
+    @patch("agents.llm_provider.requests.post")
     def test_http_failure_is_sanitized(self, post):
         import requests
         post.side_effect = requests.Timeout("private provider detail")
