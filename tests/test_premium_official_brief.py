@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 
 from scripts.premium_official_brief import parse_feed, build_context, select_candidates, FEEDS
 from urllib.parse import urlparse
+from unittest.mock import patch
 
 
 class PremiumOfficialBriefTests(unittest.TestCase):
@@ -115,6 +116,21 @@ class PremiumOfficialBriefTests(unittest.TestCase):
         first = parse_feed(xml, "NSE Announcements", {"nsearchives.nseindia.com"}, now)[0]
         second = parse_feed(xml, "NSE Financial Results", {"nsearchives.nseindia.com"}, now)[0]
         self.assertEqual(first["id"], second["id"])
+
+    def test_nse_feeds_are_not_fetched_without_written_permission_flag(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>SEBI market governance circular</title><link>https://www.sebi.gov.in/legal/circular.html</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        class Response:
+            content = xml
+            def raise_for_status(self):
+                return None
+        with patch.dict("os.environ", {"NSE_RSS_PREMIUM_REUSE_APPROVED": "false"}, clear=False):
+            with patch("scripts.premium_official_brief.requests.get", return_value=Response()) as get:
+                from scripts.premium_official_brief import fetch_items
+                items = fetch_items(now=now)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source"], "SEBI")
+        self.assertEqual(get.call_count, 2)
 
 
 if __name__ == "__main__":
