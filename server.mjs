@@ -141,6 +141,16 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
+    if (url.pathname === '/api/india/watchlist' || url.pathname === '/api/india/status') {
+      const registry = JSON.parse(await readFile(path.join(ROOT, 'config/india-watchlist.json'), 'utf8'));
+      return send(res, 200, {
+        ...registry,
+        providerStatus: 'DATA_SOURCE_NOT_CONFIGURED',
+        liveQuotesEnabled: false,
+        signalPublishingEnabled: false,
+        message: 'Indian live prices and signals remain disabled until an approved provider licence is configured.'
+      });
+    }
     const match = url.pathname.match(/^\/api\/indicator\/([^/]+)\/([^/]+)$/);
     if (match) {
       const result = await indicatorHandler(match[1].toUpperCase(), match[2]);
