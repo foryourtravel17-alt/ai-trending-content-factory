@@ -79,7 +79,7 @@ TOPICS = [
     },
 ]
 
-SLOT_CRON_UTC = {"morning": (4, 47), "afternoon": (8, 47), "evening": (12, 47)}
+SLOT_CRON_UTC = {"morning": (1, 45), "afternoon": (3, 30), "evening": (5, 0)}
 
 
 def resolve_slot(now: datetime, requested: str | None = None) -> str:
