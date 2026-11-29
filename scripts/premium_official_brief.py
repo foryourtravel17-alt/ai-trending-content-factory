@@ -149,7 +149,7 @@ def load_state() -> dict:
 def save_state(state: dict) -> None:
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp = STATE_PATH.with_suffix(".tmp")
-    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    tmp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(STATE_PATH)
 
 
@@ -207,11 +207,11 @@ def main() -> int:
     for item in selected:
         context = build_context(item)
         caption = (
-            f"🎯 BULLSEYE THEORY | INDIA MARKET BRIEF\\n"
-            f"{item['source']} • {item['published_label']}\\n\\n"
-            f"{item['title']}\\n\\n"
-            f"Bullseye Context: {context}\\n\\n"
-            f"Primary source: {item['url']}\\n"
+            f"🎯 BULLSEYE THEORY | INDIA MARKET BRIEF\n"
+            f"{item['source']} • {item['published_label']}\n\n"
+            f"{item['title']}\n\n"
+            f"Bullseye Context: {context}\n\n"
+            f"Primary source: {item['url']}\n"
             "Educational information only — not investment advice."
         )
         state["items"][item["id"]] = {
