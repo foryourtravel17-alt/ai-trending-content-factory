@@ -40,8 +40,8 @@ class LLMSettingsTests(unittest.TestCase):
 
     def test_market_workflow_defaults_llm_off(self):
         workflow = Path(".github/workflows/market_content.yml").read_text(encoding="utf-8")
-        self.assertIn("LLM_ENABLED: ${{ vars.LLM_ENABLED || 'false' }}", workflow)
-        self.assertNotIn("LLM_ENABLED: ${{ vars.LLM_ENABLED || 'true' }}", workflow)
+        self.assertIn('LLM_ENABLED: "false"', workflow)
+        self.assertNotIn("vars.LLM_ENABLED", workflow)
 
 
 if __name__ == "__main__":

@@ -15,8 +15,8 @@ Keep AI disabled for normal operation:
 LLM_ENABLED=false
 ```
 
-The GitHub market workflow also defaults `LLM_ENABLED` to `false`; merely
-adding an API key or model configuration cannot turn paid inference on. The
+The GitHub market workflow hard-codes `LLM_ENABLED=false`; adding an API key,
+model configuration, or repository variable cannot turn paid inference on. The
 deterministic analyst remains available.
 
 The previous Venice provider remains the default for backward compatibility.
