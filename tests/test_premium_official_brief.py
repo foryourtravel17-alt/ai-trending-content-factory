@@ -5,7 +5,7 @@ from PIL import Image
 from agents.premium_brief_card import render_official_brief
 from datetime import datetime, timezone, timedelta
 
-from scripts.premium_official_brief import parse_feed, build_context
+from scripts.premium_official_brief import parse_feed, build_context, select_candidates
 
 
 class PremiumOfficialBriefTests(unittest.TestCase):
@@ -61,6 +61,26 @@ class PremiumOfficialBriefTests(unittest.TestCase):
             path = render_official_brief(item, Path(tmp) / "brief.png")
             with Image.open(path) as image:
                 self.assertEqual(image.size, (1080, 1350))
+
+    def test_daily_cap_counts_ambiguous_delivery_and_limits_new_items(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        fresh = [{"id": str(i)} for i in range(5)]
+        state = {"items": {
+            "a": {"status": "published", "published_at_utc": now.isoformat()},
+            "b": {"status": "unknown", "started_at": now.isoformat()},
+            "c": {"status": "sending", "started_at": now.isoformat()},
+            "d": {"status": "failed", "started_at": now.isoformat()},
+        }}
+        # Three successful/ambiguous sends count toward the seven-alert daily ceiling.
+        self.assertEqual(len(select_candidates(fresh, state, now)), 2)
+
+    def test_daily_cap_stops_after_seven_official_alerts(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        state = {"items": {
+            str(i): {"status": "published", "published_at_utc": now.isoformat()}
+            for i in range(7)
+        }}
+        self.assertEqual(select_candidates([{"id": "new"}], state, now), [])
 
 
 if __name__ == "__main__":
