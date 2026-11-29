@@ -181,7 +181,7 @@ Open `http://localhost:3000`. The JSON endpoint is `/api/indicator/BTCUSDT/15m`;
 
 ### Optional Telegram signal delivery
 
-Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the server environment before starting it. The server posts a new latest-candle signal with entry, stop loss, 1:2 target, symbol, and timeframe. Do not commit credentials to the repository. Without both variables, the indicator still works and Telegram delivery is disabled.
+Telegram delivery is disabled by default. For a controlled test, configure `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `BULLSEYE_PUBLISH_TOKEN`, and set `BULLSEYE_TELEGRAM_PUBLISH_ENABLED=true` only after reviewing the data-source rights and destination. Trigger it through the authenticated server-only `POST /internal/publish/indicator` endpoint with a Bearer token and a JSON `{ "symbol": "BTCUSDT", "timeframe": "15m" }` body. Public chart refreshes never send messages. Never commit credentials. In-process duplicate sends are suppressed; durable exactly-once delivery across restarts is not yet implemented.
 
 ### Test the deterministic core
 
