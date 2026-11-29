@@ -46,7 +46,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/daily_approval_batches.json
+          if [[ -f output/daily_approval_batches.json ]]; then
+            git add output/daily_approval_batches.json
+          fi
           if git diff --cached --quiet; then
             echo "No daily approval batch state to commit."
           else
