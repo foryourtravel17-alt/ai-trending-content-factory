@@ -48,7 +48,7 @@ class PremiumOfficialBriefTests(unittest.TestCase):
     def test_atom_feed_supported(self):
         now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
         xml = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>SEBI circular on securities market</title><link href="https://www.sebi.gov.in/legal/circular.html"/><updated>2026-11-29T10:00:00Z</updated></entry></feed>"""
-        items = parse_feed(xml, "SEBI", {"sebi.gov.in"}, now)
+        items = parse_feed(xml, "SEBI", {"sebi.gov.in", "www.sebi.gov.in"}, now)
         self.assertEqual(len(items), 1)
 
     def test_original_card_dimensions(self):
