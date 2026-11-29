@@ -37,6 +37,8 @@ def chat_completion(
         raise LLMProviderError("LLM API key is not configured")
     if not settings["model"]:
         raise LLMProviderError("LLM model is not configured")
+    if not settings["base_url"].lower().startswith("https://"):
+        raise LLMProviderError("LLM provider URL must use HTTPS")
 
     payload: dict[str, Any] = {
         "model": settings["model"],
