@@ -27,6 +27,18 @@ Official references:
 - https://betanseapi.nseindia.com/static/market-data/nse-data-policy
 - https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List_of_Authoized_Vendors.pdf
 
+### 1A. TrueData API — authorised vendor, but paid-channel rights not included by default
+
+TrueData currently describes itself as an authorised NSE/BSE/MCX market-data vendor and advertises a free Workspace with 15-minute delayed data. That Workspace offer is not proof of programmatic API access or permission to republish the data in Bullseye. Its API terms state that data is for the subscriber's personal/proprietary use and must not be shared, transmitted, redistributed, displayed or made available to third parties. Public display, commercial use and redistribution require prior written approval and the relevant exchange permissions. TrueData's pricing page also says Velocity plans do not include API access; API access requires a separate application, compliance review and approval.
+
+Decision: TrueData is a vendor to approach for a written, product-specific permission matrix and quote, not an enabled or approved Bullseye source. The written response must explicitly cover automated API access, storage, derived chart/signal display, commercial use, the website audience and paid/private Telegram distribution. A free Workspace or trial is not sufficient. Do not connect it to Premium until the agreement and any exchange approvals are received and reviewed.
+
+Official references:
+- https://www.truedata.in/products/marketdataapi
+- https://www.truedata.in/market-data-apis
+- https://www.truedata.in/information/pricing
+- https://www.truedata.in/
+
 ### 2. BSE Information Products
 BSE's February 2025 tariff sheet describes real-time, intraday snapshot/delayed, EOD and historical products. It lists equity/index display products with substantial fees, including 15-minute delayed options. The tariff sheet contains a note that commodity derivatives are currently free of charge. However, BSE's current self-service data portal requires registration/KYC, selection of data plans, pricing/agreement steps and payment before access; it does not establish a no-cost paid-Telegram redistribution route. Treat commodity data as an enquiry candidate only, not as an available free feed. Obtain written confirmation of the exact medium, audience, delay, derived-chart and attribution conditions.
 
