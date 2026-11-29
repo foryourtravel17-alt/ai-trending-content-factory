@@ -6,14 +6,15 @@ The source repository remains private. No paid social scheduler, TradingView Pro
 
 ## Publishing policy
 
-**Every public market card and educational Reel requires an explicit owner approval in the private Telegram approval chat.** Automated formatting and safety checks do not count as owner approval.
+**Every public Free market card and educational Reel requires explicit owner approval in the private Telegram approval chat.** Educational Reels are presented in one daily approve-all/reject-all batch at 12:00 PM IST; Free market-signal cards retain their existing per-signal approval. Automated checks do not count as owner approval.
 
 1. GitHub Actions generates market cards or educational Reels.
-2. Market cards are sent as private Telegram photo drafts with APPROVE / REJECT buttons.
-3. Educational Reels are rendered, uploaded to the existing Supabase `REELS` media bucket, and sent to the owner's private Telegram approval chat.
-4. The Telegram approval poller checks for callback decisions every five minutes.
-5. Only the exact item with a persisted, authorized APPROVE decision can be sent to the `@bullseye_theory` Telegram channel.
-6. The system records Telegram message IDs and blocks duplicates or ambiguous delivery outcomes.
+2. Free market cards are sent as private Telegram photo drafts with per-signal APPROVE / REJECT buttons.
+3. Three original educational Reels are generated before noon, uploaded to the existing Supabase `REELS` media bucket and registered as pending.
+4. At 12:00 PM IST, one Telegram message lists eligible Reels with preview links and one APPROVE ALL / REJECT ALL decision.
+5. The Telegram approval poller checks callbacks every five minutes and applies one batch decision to the exact Reel IDs.
+6. Only Reels in the persisted, authorized, approved batch can be sent to the `@bullseye_theory` Telegram channel.
+7. Telegram message IDs and batch manifests block duplicates or ambiguous delivery outcomes.
 
 Rejected, stale, unapproved, failed-safety, or ambiguous items are not automatically published. No workflow is allowed to bypass the Telegram owner approval step.
 
@@ -22,7 +23,8 @@ Rejected, stale, unapproved, failed-safety, or ambiguous items are not automatic
 | Workflow | Schedule | Output |
 |---|---|---|
 | Autonomous Market Content Factory | Monday–Friday, 09:15, 11:15, 13:30, 15:45 | Market cards → private Telegram approval |
-| Bullseye Daily Educational Reel Draft | Daily, 10:17, 14:17, 18:17 | Reel MP4 → private Telegram approval |
+| Bullseye Daily Educational Reel Draft | Daily, 07:15, 09:00, 10:30 | Render and queue three Reel drafts; no per-Reel approval messages |
+| Bullseye Daily Free Reel Batch Approval | Daily, 12:00 | One combined private Telegram approval for eligible daily Reels |
 | Market Signal Approval Poller | Every 5 minutes | Process authorized Telegram APPROVE / REJECT callbacks |
 | Weekly P&L and Telegram report | Friday, 22:00 | Private Telegram scenario report |
 | Daily automation report / watchdogs | Existing configured schedules | Private Telegram status and failure notices |
@@ -57,7 +59,7 @@ Supabase is used only as durable media storage for educational Reel MP4s. The ex
 4. Review each draft and press APPROVE or REJECT. After APPROVE, the five-minute poller triggers Telegram channel delivery.
 5. Never use a public test-post workflow as a substitute for the private approval flow.
 
-Educational Reel drafts can also be run manually from **Actions → Bullseye Daily Educational Reel Draft**. A manual or scheduled draft still needs your Telegram approval before channel publishing.
+Educational Reel drafts can also be generated manually from **Actions → Bullseye Daily Educational Reel Draft**. The batch is sent at 12:00 PM IST; a manual batch send is available from **Actions → Bullseye Daily Free Reel Batch Approval** with explicit confirmation.
 
 ## Data and safety notes
 
@@ -73,7 +75,8 @@ Educational Reel drafts can also be run manually from **Actions → Bullseye Dai
 - `agents/scout.py`, `agents/analyst.py`, `agents/charts.py`, `agents/card.py`, `agents/copy.py`, `agents/qa.py`: market research, card rendering, Telegram copy, and QA.
 - `agents/publisher.py`: Telegram-only market draft/approval/channel delivery.
 - `src/orchestrator.py`: scheduled market-content generation and approved Telegram publishing.
-- `src/telegram_process.py`: authorized callback polling and durable approval-state updates.
+- `scripts/send_daily_educational_batch.py`: selects today's eligible Reels and sends one duplicate-safe approve-all/reject-all request.
+- `src/telegram_process.py`: authorized callback polling, all-or-none batch decisions and durable approval-state updates.
 - `src/telegram_reel_publish.py`: Telegram-only approved Reel delivery with media-integrity and duplicate checks.
 - `scripts/publish_approved_educational_reels.py`: exact approved Reel IDs handed from the callback poller to the Telegram publisher.
 - `scripts/upload_educational_reel.py`: uploads and verifies Reel MP4s in Supabase Storage.
