@@ -37,3 +37,21 @@ Every provider integration must supply:
 No provider configured or no sufficient rights means **DATA_SOURCE_NOT_CONFIGURED** / **NO_TRADE**. Synthetic fixtures are test-only and must never enter a live chart or Telegram publisher. A free endpoint, public webpage, MIT wrapper licence or personal-use broker API is not proof of paid redistribution rights.
 
 No vendor signup, licence purchase or paid subscription is authorized by this implementation.
+
+## Provider research (29 Nov 2026)
+
+- **NSE Data & Analytics** is the official source route for NSE market-data products. NSE lists real-time, historical, snapshot and delayed products, and points customers to authorized vendors for live feeds. Commercial use and redistribution are governed by the subscriber agreement; do not assume a public webpage or delayed file is free for republication.
+- **TrueData** is a practical authorized-vendor candidate for an API integration: its API page lists Node.js, REST/WebSocket connectivity and NSE EQ, NSE indices, NSE F&O, BSE and MCX segments. Its API intake explicitly asks applicants to contact sales for public display or redistribution use cases. A free sandbox/trial is not proof of production redistribution permission.
+- **Upstox broker API is not an acceptable data source for this product's end users**: its published policy prohibits third-party redistribution and educational/paper-trading platform display of its market data.
+
+### Decision
+
+TrueData is the first vendor to request a written quote and a written permission matrix from, while retaining NSE Data as the direct-source fallback. No account was created, no credentials were requested, no subscription was purchased, and no vendor was integrated. The product owner must approve any cost and the exact public website / paid Telegram / derived-signal use in writing before enabling the provider.
+
+### Server and Telegram safety
+
+- Binance is explicitly restricted to `config/crypto-watchlist.json`; NSE/BSE symbols are rejected by the Binance adapter.
+- `GET /api/indicator/:symbol/:timeframe` is read-only and never sends Telegram messages.
+- Publishing requires `POST /internal/publish/indicator`, a private `BULLSEYE_PUBLISH_TOKEN`, and `BULLSEYE_TELEGRAM_PUBLISH_ENABLED=true` plus Telegram credentials. The endpoint uses a constant-time bearer-token comparison and a 4 KB request-body cap.
+- Historical signals whose candle closed before the current process started are suppressed, preventing a routine server restart from replaying the last historical alert. In-process duplicate sends are suppressed. For exactly-once delivery across process restarts, add a durable idempotency store before production use.
+- Do not enable Telegram publishing until the data source and delivery rights for the intended audience are documented.
