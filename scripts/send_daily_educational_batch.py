@@ -9,10 +9,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from src.telegram_delivery import api_request, send_once
 
-ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output"
 STATE_FILE = ROOT / "data" / "state.json"
 BATCH_FILE = OUTPUT / "daily_approval_batches.json"
