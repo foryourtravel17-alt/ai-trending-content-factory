@@ -6,7 +6,11 @@ on:
     paths:
       - 'RULES.md'
       - 'lib/levels.mjs'
+      - 'lib/market-data.mjs'
       - 'tests/levels.test.mjs'
+      - 'tests/market-data.test.mjs'
+      - 'config/india-watchlist.json'
+      - 'docs/INDIA_MARKET_DATA_ADAPTER.md'
       - 'server.mjs'
       - 'package.json'
       - '.github/workflows/bullseye-levels-test.yml'
