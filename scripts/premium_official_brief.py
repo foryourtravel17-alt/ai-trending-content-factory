@@ -26,7 +26,7 @@ from agents.premium_brief_card import render_official_brief
 
 LOG = logging.getLogger("premium_official_brief")
 STATE_PATH = Path(os.getenv("PREMIUM_BRIEF_STATE", "data/premium_official_brief_state.json"))
-NSE_HOSTS = {"nsearchives.nseindia.com", "archives.nseindia.com"}
+NSE_HOSTS = {"nsearchives.nseindia.com", "archives.nseindia.com", "www.nseindia.com", "nseindia.com"}
 FEEDS = (
     ("SEBI", "https://www.sebi.gov.in/sebirss.xml", {"sebi.gov.in", "www.sebi.gov.in"}),
     ("RBI", "https://rbi.org.in/pressreleases_rss.xml", {"rbi.org.in", "www.rbi.org.in"}),
@@ -110,7 +110,7 @@ def parse_feed(xml_bytes: bytes, source: str, allowed_hosts: set[str],
             continue
         if source == "RBI" and not any(term in title.lower() for term in MARKET_TERMS):
             continue
-        key = hashlib.sha256(f"{source}|{link}".encode("utf-8")).hexdigest()
+        key = hashlib.sha256(link.encode("utf-8")).hexdigest()
         output.append({
             "id": key, "source": source, "title": re.sub(r"\s+", " ", title).strip()[:220],
             "url": link, "published_at": published.isoformat(),
