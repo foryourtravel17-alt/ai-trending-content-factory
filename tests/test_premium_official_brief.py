@@ -5,7 +5,8 @@ from PIL import Image
 from agents.premium_brief_card import render_official_brief
 from datetime import datetime, timezone, timedelta
 
-from scripts.premium_official_brief import parse_feed, build_context, select_candidates
+from scripts.premium_official_brief import parse_feed, build_context, select_candidates, FEEDS
+from urllib.parse import urlparse
 
 
 class PremiumOfficialBriefTests(unittest.TestCase):
@@ -81,6 +82,25 @@ class PremiumOfficialBriefTests(unittest.TestCase):
             for i in range(7)
         }}
         self.assertEqual(select_candidates([{"id": "new"}], state, now), [])
+
+    def test_nse_corporate_rss_item_is_accepted_from_official_archive_host(self):
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        xml = b"""<rss><channel><item><title>ABC Limited - Financial Results for quarter ended September 2026</title><link>https://nsearchives.nseindia.com/corporate/abc-results.pdf</link><pubDate>Sun, 29 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"""
+        items = parse_feed(xml, "NSE Financial Results", {"nsearchives.nseindia.com", "archives.nseindia.com"}, now)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["source"], "NSE Financial Results")
+
+    def test_nse_financial_results_context_is_not_a_recommendation(self):
+        context = build_context({"source": "NSE Financial Results", "title": "Quarterly results"})
+        self.assertIn("revenue", context)
+        self.assertIn("not a valuation", context)
+
+    def test_nse_rss_registry_uses_official_archive_hosts(self):
+        nse_feeds = [feed for feed in FEEDS if feed[0].startswith("NSE ")]
+        self.assertGreaterEqual(len(nse_feeds), 7)
+        for _, url, hosts in nse_feeds:
+            self.assertIn(urlparse(url).hostname, hosts)
+            self.assertTrue(url.startswith("https://"))
 
 
 if __name__ == "__main__":
