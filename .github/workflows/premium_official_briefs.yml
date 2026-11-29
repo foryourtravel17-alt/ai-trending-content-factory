@@ -31,6 +31,7 @@ jobs:
       PREMIUM_OFFICIAL_BRIEF_AUTOPUBLISH: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
+      REQUIRE_PRIVATE_PREMIUM_DESTINATION: "true"
       LOG_LEVEL: INFO
     steps:
       - name: Checkout
