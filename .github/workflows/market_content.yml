@@ -30,11 +30,12 @@ jobs:
       HUMAN_APPROVAL: "true"
       # Generate local card PNGs for Telegram-only delivery; no public image host is required.
       GENERATE_ONLY: "true"
-      # Hard-off zero-investment gate: credentials/variables cannot enable billable LLM calls.
-      LLM_ENABLED: "false"
-      LLM_BASE: ${{ vars.LLM_BASE || secrets.LLM_BASE || 'https://api.venice.ai/api/v1' }}
-      LLM_MODEL: ${{ vars.LLM_MODEL || secrets.LLM_MODEL || 'llama-3.3-70b' }}
-      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      # Default off. If deliberately enabled, the adapter hard-restricts this workflow to one free OpenRouter model.
+      LLM_ENABLED: ${{ vars.LLM_ENABLED || 'false' }}
+      LLM_FREE_ONLY: "true"
+      LLM_BASE: "https://openrouter.ai/api/v1"
+      LLM_MODEL: "google/gemma-4-26b-a4b-it:free"
+      LLM_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_APPROVER_USER_IDS: ${{ secrets.TELEGRAM_APPROVER_USER_IDS }}
