@@ -77,6 +77,24 @@ Official RSS directory:
 - https://www.nseindia.in/static/rss-feed
 - https://www.nse.in/static/nse-terms-of-use
 
+### 8. Community wrappers and broker APIs
+
+- **0xramm/Indian-Stock-Market-API:** its own project description says the service uses Yahoo Finance. The repository's MIT licence covers the wrapper code, not Yahoo Finance's underlying data rights. No documented permission was found for automated commercial use, paid Telegram display, derived charts or raw-data redistribution. Do not connect it to Premium.
+- **nsetools, nsepython and NseIndiaApi:** unofficial Python wrappers around NSE website pages/endpoints. A wrapper's open-source code licence does not grant NSE data rights. NSE Terms of Use prohibit systematic or automated data collection and restrict commercial reproduction/distribution without prior written permission. Do not schedule these wrappers or build cookie/header workarounds.
+- **Upstox API:** its current API usage policy expressly limits market data to private use and prohibits display to users of paid or educational platforms. Not eligible for Premium.
+- **NSE MCP:** the official page describes its access as informational and not for commercial purposes; it does not grant commercial exploitation rights.
+
+Decision: none of these is a qualifying free paid-Telegram market-data source.
+
+References:
+- https://github.com/0xramm/Indian-Stock-Market-API
+- https://github.com/vsjha18/nsetools
+- https://pypi.org/project/nsepython/
+- https://github.com/BennyThadikaran/NseIndiaApi
+- https://www.nse.in/static/nse-terms-of-use
+- https://upstox.com/developer/api-documentation/api-usage-policy/
+- https://www.nseindia.com/nse-mcp
+
 ## SEBI educational price-data rule — effective 1 July 2026
 
 SEBI Circular HO/47/17/12(11)2025-MRD-POD3/I/11107/2026 (8 May 2026) sets a 30-day lag for both sharing and using market price data for investor-education/awareness activities. The educational sharing route is conditioned on **no monetary incentive to participants**, an appropriate legal agreement between the market infrastructure institution/intermediary and the recipient, and due diligence/audit-trail provisions. A solely educational entity must not use price data from the preceding 30 days to identify/display a security in a way that indicates a future price, advice or recommendation. The narrow one-day exception is for NISM's simulation lab only.
