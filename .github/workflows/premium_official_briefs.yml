@@ -1,0 +1,80 @@
+name: Bullseye Premium Official Research Briefs
+
+on:
+  schedule:
+    # 09:30, 12:00, 14:30 and 17:30 IST, Monday to Friday.
+    - cron: "0 4 * * 1-5"
+    - cron: "30 6 * * 1-5"
+    - cron: "0 9 * * 1-5"
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview only; no Telegram post"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bullseye-premium-official-briefs
+  cancel-in-progress: false
+
+jobs:
+  official-briefs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || (inputs.dry_run && 'true' || 'false') }}
+      PREMIUM_OFFICIAL_BRIEF_AUTOPUBLISH: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
+      LOG_LEVEL: INFO
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Validate script and tests
+        run: |
+          python -m py_compile agents/premium_brief_card.py scripts/premium_official_brief.py
+          python -m unittest tests.test_premium_official_brief -v
+
+      - name: Verify Premium Telegram destination before scheduled publishing
+        if: env.DRY_RUN == 'false'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN"; exit 1; }
+          test -n "$PREMIUM_TELEGRAM_CHAT_ID" || { echo "::error::Missing PREMIUM_TELEGRAM_CHAT_ID"; exit 1; }
+          python scripts/telegram_destination_check.py
+
+      - name: Fetch official feeds, render original cards and publish eligible new briefs
+        run: python scripts/premium_official_brief.py
+
+      - name: Commit Premium-only deduplication and delivery state
+        if: always() && github.event_name == 'schedule'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/premium_official_brief_state.json
+          if git diff --cached --quiet; then
+            echo "No Premium brief state changes."
+          else
+            git commit -m "premium: record official research brief delivery state"
+            git pull --rebase origin main
+            git push
+          fi
