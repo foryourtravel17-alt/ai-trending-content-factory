@@ -24,7 +24,22 @@ int analysisStart = math.max(0, last_bar_index - 499)
 
 // Only the two contract timeframes are eligible.
 supportedTf = timeframe.period == "15" or timeframe.period == "60"
-atrValue = ta.atr(atrLength)
+// Reset Wilder ATR at the same 500-bar window boundary used by Node.js.
+var float atrValue = na
+var float atrSeedSum = 0.0
+var int atrSeedCount = 0
+float previousClose = bar_index > analysisStart ? close[1] : close
+float trueRange = math.max(high - low, math.max(math.abs(high - previousClose), math.abs(low - previousClose)))
+if bar_index >= analysisStart
+    if atrSeedCount < atrLength
+        atrSeedSum += trueRange
+        atrSeedCount += 1
+        if atrSeedCount == atrLength
+            atrValue := atrSeedSum / atrLength
+    else
+        atrValue := (atrValue * (atrLength - 1) + trueRange) / atrLength
+
+// The first eligible 20-bar SMA is wholly inside the analysis window.
 volumeAverage = ta.sma(volume, volumeLength)
 
 // Parallel arrays retain one seed-anchored cluster per pivot group.
