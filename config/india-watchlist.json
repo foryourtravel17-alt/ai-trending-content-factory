@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "PILOT_UNIVERSE_ONLY",
+  "description": "Initial liquid NSE cash-equity pilot list. This is not the complete Indian market universe and does not imply a live data source is enabled.",
+  "exchange": "NSE",
+  "segment": "CASH",
+  "timeframes": ["15m", "1h"],
+  "instruments": [
+    {"symbol":"RELIANCE","name":"Reliance Industries Limited"},
+    {"symbol":"TCS","name":"Tata Consultancy Services Limited"},
+    {"symbol":"HDFCBANK","name":"HDFC Bank Limited"},
+    {"symbol":"ICICIBANK","name":"ICICI Bank Limited"},
+    {"symbol":"INFY","name":"Infosys Limited"},
+    {"symbol":"SBIN","name":"State Bank of India"},
+    {"symbol":"ITC","name":"ITC Limited"},
+    {"symbol":"LT","name":"Larsen & Toubro Limited"},
+    {"symbol":"BHARTIARTL","name":"Bharti Airtel Limited"},
+    {"symbol":"TATAMOTORS","name":"Tata Motors Limited"}
+  ]
+}
