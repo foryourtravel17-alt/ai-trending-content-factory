@@ -15,7 +15,7 @@ button{cursor:pointer;background:var(--lime);color:#10180a;font-weight:800;borde
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .panelhead{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.chartwrap{height:540px;position:relative}#chart{position:absolute;inset:0}.zones{position:absolute;inset:0;pointer-events:none;overflow:hidden}.zone{position:absolute;border:1px solid;opacity:.18}.zone.supply{background:var(--red);border-color:var(--red)}.zone.demand{background:var(--green);border-color:var(--green)}
 .side{padding:15px}.state{font-size:12px;color:var(--muted);letter-spacing:.12em;font-weight:800}.status{font-size:23px;font-weight:900;margin:6px 0 14px}.status.no{color:var(--muted)}.status.long{color:var(--green)}.status.short{color:var(--red)}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:10px;background:#0b1423;border:1px solid var(--line);border-radius:8px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:16px;overflow-wrap:anywhere}.note{color:var(--muted);font-size:12px;margin-top:14px}.zoneslist{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}.chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted)}.foot{color:var(--muted);font-size:11px;margin:15px 2px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:10px;background:#0b1423;border:1px solid var(--line);border-radius:8px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{font-size:16px;overflow-wrap:anywhere}.note{color:var(--muted);font-size:12px;margin-top:14px}.zoneslist{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}.chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted)} .foot{color:var(--muted);font-size:11px;margin:15px 2px}.india-body{padding:14px 16px;color:var(--muted);font-size:12px}.india-symbols{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.india-symbol{border:1px solid var(--line);border-radius:20px;padding:5px 9px;font-size:11px;color:var(--text)}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.chartwrap{height:420px}.side{order:-1}.metrics{grid-template-columns:repeat(3,1fr)}header{padding:14px 16px}}
 @media(max-width:480px){.metrics{grid-template-columns:repeat(2,1fr)}.chartwrap{height:350px}.status{font-size:20px}}
 </style>
@@ -35,7 +35,14 @@ button{cursor:pointer;background:var(--lime);color:#10180a;font-weight:800;borde
 <div class="metric"><small>ENTRY</small><b id="entry">—</b></div><div class="metric"><small>STOP LOSS</small><b id="sl">—</b></div><div class="metric"><small>TARGET</small><b id="tp">—</b></div><div class="metric"><small>RISK / REWARD</small><b id="rr">—</b></div><div class="metric"><small>ZONE STRENGTH</small><b id="strength">—</b></div><div class="metric"><small>TIMEFRAME</small><b id="timeframe">15m</b></div>
 </div><p class="note" id="reason">Waiting for a confirmed breakout with the required volume expansion.</p></aside>
 </div>
-<p class="foot">Signals are rule-based educational scenarios, not financial advice or guaranteed outcomes. No broker connection or order execution. Data: Binance public market klines.</p>
+<section class="panel" style="margin-top:14px">
+  <div class="panelhead"><b>INDIA MARKET COVERAGE</b><span class="sub" id="indiaProviderState">Checking source status…</span></div>
+  <div class="india-body">
+    <div id="indiaProviderMessage">Indian equity symbols are listed for the pilot, but live quotes and signals remain disabled until a provider licence is configured.</div>
+    <div class="india-symbols" id="indiaSymbols"></div>
+  </div>
+</section>
+<p class="foot">Crypto chart data: Binance public Spot klines. Indian watchlist is a pilot registry only; no Indian live data is displayed until a properly licensed provider is configured. Signals are educational scenarios, not financial advice. No broker connection or order execution.</p>
 </main>
 <script>
 const {createChart,CandlestickSeries,createSeriesMarkers}=window.LightweightCharts;
@@ -73,6 +80,22 @@ async function refresh(){
 }
 document.getElementById('refresh').addEventListener('click',refresh);document.getElementById('symbol').addEventListener('change',refresh);document.getElementById('tf').addEventListener('change',refresh);
 chart.timeScale().subscribeVisibleTimeRangeChange(()=>{if(latest)drawZones(latest.zones)});new ResizeObserver(()=>{chart.applyOptions({width:host.clientWidth,height:host.clientHeight});if(latest)drawZones(latest.zones)}).observe(host);
-refresh();setInterval(refresh,15000);
+async function loadIndiaCoverage(){
+ try{
+  const response=await fetch('/api/india/status',{cache:'no-store'});
+  if(!response.ok)throw new Error('Status unavailable');
+  const data=await response.json();
+  document.getElementById('indiaProviderState').textContent=data.providerStatus==='DATA_SOURCE_NOT_CONFIGURED'?'DATA PROVIDER PENDING':'SOURCE STATUS';
+  document.getElementById('indiaProviderMessage').textContent=data.message||'Indian market data is not enabled.';
+  const target=document.getElementById('indiaSymbols');target.replaceChildren();
+  for(const instrument of (data.instruments||[])){
+   const chip=document.createElement('span');chip.className='india-symbol';chip.textContent=instrument.symbol;target.append(chip);
+  }
+ }catch(error){
+  document.getElementById('indiaProviderState').textContent='STATUS UNAVAILABLE';
+  document.getElementById('indiaProviderMessage').textContent='Could not verify Indian market-data source status. No Indian live data is being shown.';
+ }
+}
+refresh();loadIndiaCoverage();setInterval(refresh,15000);
 </script>
 </body></html>
