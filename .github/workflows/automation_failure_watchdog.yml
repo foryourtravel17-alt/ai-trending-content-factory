@@ -11,6 +11,7 @@ on:
       - "Bullseye Daily Educational Reel Draft"
       - "Bullseye Daily Free Reel Batch Approval"
       - "Bullseye Premium Daily Auto-Publish"
+      - "Bullseye Premium Official Research Briefs"
       - "Bullseye Daily Automation Report"
       - "Ritu Daily Content Pack"
     types: [completed]
