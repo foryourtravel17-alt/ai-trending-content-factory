@@ -9,6 +9,7 @@ Purpose: educational supply/demand zones and confirmed breakout scenarios. This 
 - Only the exact chart intervals **15m** and **1h** are supported. All other intervals must return an unsupported-timeframe/no-trade state and must not emit a signal.
 - Candles are chronological, oldest first, and contain finite `high`, `low`, `close`, and `volume` values. Each candle represents a completed exchange interval.
 - ATR is Wilder's ATR(14), calculated from true range. Volume SMA is the simple moving average of the current and preceding 19 completed candle volumes. A missing indicator value prevents a signal.
+- Both web and Pine implementations evaluate the same most recent 500 completed candles. The first six bars in that window cannot create a confirmed pivot because they lack the required in-window left/right history.
 - All comparisons and calculations use IEEE-754 numbers without display rounding. Round only when formatting labels/messages.
 
 ## 2. Confirmed swing pivots
