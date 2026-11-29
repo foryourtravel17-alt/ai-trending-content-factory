@@ -5,8 +5,9 @@
 | automation_failure_watchdog.yml | Schedule; workflow completion | No — alerting only. |
 | daily_automation_report.yml | Daily schedule; manual dispatch | No — private report only. |
 | deployment_readiness.yml | Push; manual dispatch | No — readiness checks only. |
-| educational_reel_draft.yml | Three daily schedules; manual dispatch | No — Reels require explicit Telegram owner approval before Telegram channel publishing. |
-| market_approval_poll.yml | Every 5 minutes; push; market workflow completion; manual dispatch | No — public publishing through this poller requires an existing owner approval state. |
+| educational_reel_draft.yml | Three daily schedules before noon; manual dispatch | No — queues eligible Reels for the daily approval batch; no per-Reel messages or public publishing. |
+| free_daily_batch_approval.yml | Daily at 12:00 IST; manual dispatch with confirm_send=true | No — sends one combined approve-all/reject-all request for eligible Free Reels; no public publishing. |
+| market_approval_poll.yml | Every 5 minutes; push; market workflow completion; manual dispatch | No — Free market-signal cards retain their existing per-signal approval. |
 | market_content.yml | Four weekday schedules; manual dispatch | No — market scenarios go to private Telegram for owner approval; only an explicit approval button can publish to the Telegram channel. Manual dispatch defaults to dry-run. |
 | market_content_tests.yml | Pull request/push/manual CI trigger | No — tests only. |
 | market_publish_retry.yml | Manual dispatch with exact RETRY confirmation | No new approval — retries one previously approved Telegram post after freshness/duplicate preflight. |
