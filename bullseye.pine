@@ -19,7 +19,7 @@ showZones = input.bool(true, "Show supply/demand zones")
 showLabels = input.bool(true, "Show LONG/SHORT labels")
 enableAlerts = input.bool(true, "Enable alert() messages")
 
-// Match the web engine's 500 most recent completed candles exactly.
+// Use the same nominal 500-bar lookback; only confirmed bars create pivots/signals.
 int analysisStart = math.max(0, last_bar_index - 499)
 
 // Only the two contract timeframes are eligible.
