@@ -28,10 +28,11 @@ Official references:
 - https://nsearchives.nseindia.com/web/sites/default/files/inline-files/List_of_Authoized_Vendors.pdf
 
 ### 2. BSE Information Products
-BSE's February 2025 tariff sheet describes real-time, intraday snapshot/delayed, EOD and historical products. It lists equity/index display products with substantial fees, including 15-minute delayed options. The sheet notes commodity derivatives are currently free of charge, but does not by itself confirm a paid Telegram channel's redistribution rights. Request written confirmation of the exact medium, audience, delay, derived-chart and attribution conditions.
+BSE's February 2025 tariff sheet describes real-time, intraday snapshot/delayed, EOD and historical products. It lists equity/index display products with substantial fees, including 15-minute delayed options. The tariff sheet contains a note that commodity derivatives are currently free of charge. However, BSE's current self-service data portal requires registration/KYC, selection of data plans, pricing/agreement steps and payment before access; it does not establish a no-cost paid-Telegram redistribution route. Treat commodity data as an enquiry candidate only, not as an available free feed. Obtain written confirmation of the exact medium, audience, delay, derived-chart and attribution conditions.
 
 Official reference:
 - https://www.bseindia.com/downloads1/Information_Products_Pricing_Sheet.pdf
+- https://marketdata.bseindia.com/
 
 ### 3. TejHQ
 Current terms (updated 26 November 2026) say personal use is free, commercial use requires Pro at ₹4,999/month, raw data redistribution is prohibited, and TejHQ has no NSE/BSE exchange data licence or written exchange clarification. It says derived research/charts that do not allow dataset reconstruction may be published under its terms, but exchange terms still apply. Therefore it is not a qualifying free Premium feed and is not approved without further written rights confirmation.
