@@ -2,7 +2,7 @@
 
 This repository runs the Bullseye Theory social-content pipeline with free GitHub Actions workflows. Telegram is the only social publishing destination. Facebook and Instagram are disconnected: no Meta Graph API calls, Instagram credentials, Instagram publishing, Facebook publishing, or Instagram health checks are part of this automation.
 
-The source repository remains private. No paid social scheduler, TradingView Pro plan, or paid image host is required.
+Before adding real customer or private operational data, restrict this repository to private visibility. No paid social scheduler, TradingView Pro plan, or paid image host is required.
 
 ## Publishing policy
 
