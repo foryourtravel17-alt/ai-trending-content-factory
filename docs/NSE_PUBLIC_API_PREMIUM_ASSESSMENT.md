@@ -35,6 +35,12 @@ Source: https://www.sebi.gov.in/sebi_data/attachdocs/may-2026/1778242522289.pdf
 
 A paid/private Premium membership should **not** assume it qualifies for this no-monetary-incentive educational route. Obtain written legal/compliance confirmation before using any such exception.
 
+## 2A. Community wrapper proposed by the owner: 0xramm/Indian-Stock-Market-API
+
+The repository describes itself as a free REST wrapper using Yahoo Finance. Its MIT licence applies to the wrapper code only; it does not grant rights in Yahoo Finance data or any upstream exchange data. The public README does not establish commercial/paid-channel redistribution permission, a supported 15m/1h OHLC contract for the intended instruments, or rights to create and publish derived charts to Premium members.
+
+Decision: do not connect this wrapper to scheduled Premium publishing. “No API key”, “free”, or “MIT” does not establish data redistribution rights. The same rule applies to unofficial wrappers such as nsetools, nsepython and NseIndiaApi.
+
 ## 3. Bullseye implementation decision
 
 - Do not add the NSE website endpoint to GitHub Actions, cron jobs, Render, Cloudflare Workers, or Telegram publishing.
