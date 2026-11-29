@@ -19,6 +19,9 @@ showZones = input.bool(true, "Show supply/demand zones")
 showLabels = input.bool(true, "Show LONG/SHORT labels")
 enableAlerts = input.bool(true, "Enable alert() messages")
 
+// Match the web engine's 500 most recent completed candles exactly.
+int analysisStart = math.max(0, last_bar_index - 499)
+
 // Only the two contract timeframes are eligible.
 supportedTf = timeframe.period == "15" or timeframe.period == "60"
 atrValue = ta.atr(atrLength)
@@ -77,8 +80,8 @@ f_addPivot(float price, float pAtr, int pivotBar, int kind) =>
 
 // Strict pivot comparisons match the Node.js implementation.
 // The candidate is rightBars candles ago; it is added only on this confirmed bar.
-bool pivotHigh = bar_index >= leftBars + rightBars
-bool pivotLow = bar_index >= leftBars + rightBars
+bool pivotHigh = bar_index >= analysisStart + leftBars + rightBars
+bool pivotLow = bar_index >= analysisStart + leftBars + rightBars
 if pivotHigh
     float candidateHigh = high[rightBars]
     for j = 0 to rightBars - 1
