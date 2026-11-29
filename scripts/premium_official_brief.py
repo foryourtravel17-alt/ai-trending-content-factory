@@ -138,7 +138,11 @@ def fetch_items(now: datetime | None = None) -> list[dict]:
     all_items: list[dict] = []
     headers = {"User-Agent": "BullseyeTheoryOfficialBrief/1.0 (+https://github.com/foryourtravel17-alt/ai-trending-content-factory)"}
     successful_feeds = 0
+    nse_permission = os.getenv("NSE_RSS_PREMIUM_REUSE_APPROVED", "false").strip().lower() in {"1", "true", "yes"}
     for source, url, hosts in FEEDS:
+        if source.startswith("NSE ") and not nse_permission:
+            LOG.info("Feed %s skipped: written NSE permission for automated/paid-channel use is not recorded", source)
+            continue
         try:
             response = requests.get(url, headers=headers, timeout=20)
             response.raise_for_status()
