@@ -2,19 +2,19 @@
 
 ## What is implemented
 
-The separate workflow `.github/workflows/premium_official_briefs.yml` checks nine official RSS feeds four times on Indian weekdays:
+The separate workflow `.github/workflows/premium_official_briefs.yml` checks SEBI and RBI official RSS feeds four times on Indian weekdays. Seven NSE corporate RSS categories are configured as future candidates but remain disabled until written permission is recorded:
 
 - SEBI: https://www.sebi.gov.in/sebirss.xml — press releases, circulars, orders and rulings.
 - RBI: https://rbi.org.in/pressreleases_rss.xml — RBI press releases.
-- NSE: corporate announcements, financial results, board meetings, corporate actions, circulars, shareholding patterns and annual reports via the RSS feeds listed in NSE's official RSS directory.
+- NSE (disabled): corporate announcements, financial results, board meetings, corporate actions, circulars, shareholding patterns and annual reports via the RSS feeds listed in NSE's official RSS directory.
 
 The RBI RSS landing page explicitly describes RSS as a mechanism for automatic updates and links to press releases, notifications and speeches. SEBI describes its feed as headlines, links and summaries for press releases, circulars and orders.
 
 Each run:
 1. Reads RSS entries only; it does not scrape the full exchange website or download price data.
-2. Accepts HTTPS links only from official SEBI, RBI and NSE archive host allowlists.
+2. Accepts HTTPS links only from official SEBI/RBI host allowlists. NSE feeds are not fetched unless `NSE_RSS_PREMIUM_REUSE_APPROVED=true` is set after written permission.
 3. Requires a timezone-aware publication date within the last 72 hours.
-4. Filters unrelated RBI headlines, prioritizes company results/corporate actions/circulars, and deduplicates by a SHA-256 key.
+4. Filters unrelated RBI headlines and deduplicates by a SHA-256 key. If later approved, NSE corporate feeds are prioritized by results/corporate actions/circulars.
 5. Produces an original 1080×1350 Bullseye Theory card with the source and timestamp.
 6. Adds a short, cautious context line based on the headline category, without claiming a price move or trading signal.
 7. Sends at most two new posts per run to `PREMIUM_TELEGRAM_CHAT_ID`.
@@ -27,7 +27,7 @@ Schedule: 09:30, 12:00, 14:30 and 17:30 IST, Monday–Friday. The four slots can
 - It is not an NIFTY/BANK NIFTY, NSE/BSE equity, F&O, commodity or currency price feed.
 - It does not produce 15m/1h OHLC charts, OI, PCR, max pain, FII/DII flow or live signals.
 - It does not fetch or republish full source articles or attachments. It uses the RSS headline, source URL and timestamp with original Bullseye framing.
-- NSE RSS is documented for headline syndication, but this is not an exchange market-data licence. If NSE's applicable terms or written clarification do not permit commercial headline alerts, disable those feeds; do not copy full filing text or PDFs.
+- NSE's RSS directory documents syndication, but NSE's Terms of Use also require prior written permission for commercial reproduction/distribution and prohibit systematic automated collection on the website. Therefore NSE feeds are configured but disabled by default. Do not enable them until NSE confirms the exact automated collection and paid Telegram headline/link use in writing.
 - It does not promise eight posts on quiet news days.
 - It does not use an LLM key or incur an AI/API subscription.
 - It does not change the Free channel approval system or use the Free chat ID.
