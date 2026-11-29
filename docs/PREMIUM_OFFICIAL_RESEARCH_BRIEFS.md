@@ -19,7 +19,7 @@ Each run:
 7. Sends at most two new posts per run to `PREMIUM_TELEGRAM_CHAT_ID`.
 8. Stores delivery state separately in `data/premium_official_brief_state.json`. Ambiguous Telegram delivery is marked unknown and never blindly retried.
 
-Schedule: 09:30, 12:00, 14:30 and 17:30 IST, Monday–Friday. The four slots can send up to eight source alerts/day when enough new eligible official items exist. The workflow deliberately sends nothing when there are no new qualifying items. The existing daily evergreen Premium lesson remains separate.
+Schedule: 09:30, 12:00, 14:30 and 17:30 IST, Monday–Friday. The four slots can send at most seven official-source alerts per IST day when enough new eligible items exist. Combined with the existing daily evergreen lesson, the system can deliver up to eight useful Premium posts/day. The workflow deliberately sends nothing when there are no new qualifying items. The existing daily evergreen Premium lesson remains separate.
 
 ## What this does not do
 
