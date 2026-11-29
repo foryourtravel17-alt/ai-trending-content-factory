@@ -5,6 +5,7 @@ on:
     branches: [feat/bullseye-levels-engine]
     paths:
       - 'RULES.md'
+      - 'bullseye.pine'
       - 'lib/levels.mjs'
       - 'lib/market-data.mjs'
       - 'tests/levels.test.mjs'
