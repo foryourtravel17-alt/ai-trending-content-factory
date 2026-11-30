@@ -18,6 +18,13 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urlparse
+
+# When executed as `python scripts/premium_official_brief.py`, Python places
+# the scripts/ directory (not the repository root) on sys.path. Add the repo
+# root so the sibling `agents` package is importable in GitHub Actions.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 import xml.etree.ElementTree as ET
 
 import requests
