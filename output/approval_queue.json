@@ -982,6 +982,11 @@
       "content_id": "draft_overtrading_afternoon_20261130_141454",
       "status": "pending_approval",
       "processed": false
+    },
+    {
+      "content_id": "draft_false-breakouts_evening_20261130_163128",
+      "status": "pending_approval",
+      "processed": false
     }
   ],
   "telegram_sent": [
