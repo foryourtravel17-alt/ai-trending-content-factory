@@ -22421,7 +22421,7 @@
           "message_id": 686
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "nsei-2026113009-long": {
       "signal": {
@@ -22482,7 +22482,7 @@
           "message_id": 687
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "infy-ns-2026113009-long": {
       "signal": {
@@ -22542,7 +22542,7 @@
           "message_id": 688
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "draft_false-breakouts_evening_20261130_163128": {
       "content_type": "educational_reel",
@@ -22872,7 +22872,7 @@
           "message_id": 696
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "spy-2026113020-long": {
       "signal": {
@@ -22926,8 +22926,13 @@
       "chart_path": "output/spy-2026113020-long.png",
       "card_path": "output/spy-2026113020-long_card.png",
       "created_at": "2026-11-30T23:22:16.206014+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 697
+        }
+      },
+      "status": "pending_approval"
     }
   },
   "runs": [
@@ -25100,6 +25105,36 @@
     {
       "at": "2026-11-30T20:51:45.846418+00:00",
       "signal_id": "ndx-2026113020-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T23:22:21.395849+00:00",
+      "signal_id": "nsebank-2026113009-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T23:22:21.424585+00:00",
+      "signal_id": "nsei-2026113009-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T23:22:21.453736+00:00",
+      "signal_id": "infy-ns-2026113009-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T23:22:21.481513+00:00",
+      "signal_id": "ndx-2026113020-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T23:22:23.215647+00:00",
+      "signal_id": "spy-2026113020-long",
       "status": "pending_approval",
       "dry_run": false
     }
