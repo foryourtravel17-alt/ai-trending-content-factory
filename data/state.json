@@ -22421,7 +22421,7 @@
           "message_id": 686
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "nsei-2026113009-long": {
       "signal": {
@@ -22482,7 +22482,7 @@
           "message_id": 687
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "infy-ns-2026113009-long": {
       "signal": {
@@ -22542,7 +22542,7 @@
           "message_id": 688
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "draft_false-breakouts_evening_20261130_163128": {
       "content_type": "educational_reel",
@@ -22823,25 +22823,25 @@
         "region": "GLOBAL",
         "language": "English",
         "direction": "LONG",
-        "entry": 27183.7265625,
-        "stop_loss": 26782.556954283642,
+        "entry": 27052.224609375,
+        "stop_loss": 26648.97534156043,
         "targets": [
-          27584.896170716358,
-          27785.48097482454,
-          27986.065778932716
+          27455.47387718957,
+          27657.098511096858,
+          27858.723145004144
         ],
-        "tp1": 27584.896170716358,
-        "tp2": 27785.48097482454,
-        "tp3": 27986.065778932716,
-        "rr_tp2": 1.5000000000000044,
-        "rsi14": 64.54760154371947,
-        "ema20": 26613.455677514805,
-        "ema50": 26598.470191491717,
-        "macd": 236.60980511966773,
-        "macd_signal": 111.45007048548115,
-        "macd_hist": 125.15973463418658,
-        "atr14": 267.44640547757206,
-        "vwap": 27024.202801763626,
+        "tp1": 27455.47387718957,
+        "tp2": 27657.098511096858,
+        "tp3": 27858.723145004144,
+        "rr_tp2": 1.5,
+        "rsi14": 62.386100303668,
+        "ema20": 26600.93168197909,
+        "ema50": 26593.31325215348,
+        "macd": 226.11962082479658,
+        "macd_signal": 109.35203362650691,
+        "macd_hist": 116.76758719828968,
+        "atr14": 268.83284520971495,
+        "vwap": 27026.986784029217,
         "support": 24978.30078125,
         "resistance": 27186.490234375,
         "as_of": "2026-11-30T20:30:00+00:00",
@@ -22849,12 +22849,12 @@
         "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
       },
       "analyst": {
-        "view": "I’m watching Nasdaq 100 through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 64.5. The scenario is invalid if structure fails.",
+        "view": "I’m watching Nasdaq 100 through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 62.4. The scenario is invalid if structure fails.",
         "hook": "Structure first. Risk always.",
         "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
       },
       "copy": {
-        "telegram_html": "<b>🎯 Bullseye Theory · Nasdaq 100</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Nasdaq 100 through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 64.5. The scenario is invalid if structure fails.\n\nNasdaq 100: EMA20 is above EMA50 and RSI(14) is 64.5. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> ^NDX · LONG\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Nasdaq #USMarkets #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "telegram_html": "<b>🎯 Bullseye Theory · Nasdaq 100</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Nasdaq 100 through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 62.4. The scenario is invalid if structure fails.\n\nNasdaq 100: EMA20 is above EMA50 and RSI(14) is 62.4. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> ^NDX · LONG\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Nasdaq #USMarkets #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
         "hook": "Structure first. Risk always.",
         "hashtags": [
           "#Nasdaq",
@@ -22872,7 +22872,62 @@
           "message_id": 696
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
+    },
+    "spy-2026113020-long": {
+      "signal": {
+        "signal_id": "spy-2026113020-long",
+        "slug": "spy-2026113020-long",
+        "symbol": "SPY",
+        "label": "S&P 500 ETF",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "LONG",
+        "entry": 732.0549926757812,
+        "stop_loss": 724.0150501810084,
+        "targets": [
+          740.0949351705541,
+          744.1149064179405,
+          748.1348776653268
+        ],
+        "tp1": 740.0949351705541,
+        "tp2": 744.1149064179405,
+        "tp3": 748.1348776653268,
+        "rr_tp2": 1.499999999999993,
+        "rsi14": 61.304782627172955,
+        "ema20": 725.0384636702854,
+        "ema50": 724.3748832452442,
+        "macd": 4.379307173422944,
+        "macd_signal": 2.7004655275084324,
+        "macd_hist": 1.678841645914512,
+        "atr14": 5.3599616631818625,
+        "vwap": 732.5712536226196,
+        "support": 695.469970703125,
+        "resistance": 735.27001953125,
+        "as_of": "2026-11-30T20:30:00+00:00",
+        "score": 60,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching S&P 500 ETF through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 61.3. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · S&amp;P 500 ETF</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching S&amp;P 500 ETF through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 61.3. The scenario is invalid if structure fails.\n\nS&amp;P 500 ETF: EMA20 is above EMA50 and RSI(14) is 61.3. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> SPY · LONG\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#SPY #USMarkets #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#SPY",
+          "#USMarkets",
+          "#TechnicalAnalysis",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/spy-2026113020-long.png",
+      "card_path": "output/spy-2026113020-long_card.png",
+      "created_at": "2026-11-30T23:22:16.206014+00:00",
+      "publishing": {},
+      "status": "generated"
     }
   },
   "runs": [
