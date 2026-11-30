@@ -22421,7 +22421,7 @@
           "message_id": 686
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "nsei-2026113009-long": {
       "signal": {
@@ -22482,7 +22482,7 @@
           "message_id": 687
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "infy-ns-2026113009-long": {
       "signal": {
@@ -22542,7 +22542,7 @@
           "message_id": 688
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "draft_false-breakouts_evening_20261130_163128": {
       "content_type": "educational_reel",
@@ -22746,8 +22746,13 @@
       "chart_path": "output/eth-usd-2026113020-short.png",
       "card_path": "output/eth-usd-2026113020-short_card.png",
       "created_at": "2026-11-30T20:51:33.689004+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 694
+        }
+      },
+      "status": "pending_approval"
     },
     "btc-usd-2026113020-short": {
       "signal": {
@@ -22801,8 +22806,13 @@
       "chart_path": "output/btc-usd-2026113020-short.png",
       "card_path": "output/btc-usd-2026113020-short_card.png",
       "created_at": "2026-11-30T20:51:34.158548+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 695
+        }
+      },
+      "status": "pending_approval"
     },
     "ndx-2026113020-long": {
       "signal": {
@@ -22856,8 +22866,13 @@
       "chart_path": "output/ndx-2026113020-long.png",
       "card_path": "output/ndx-2026113020-long_card.png",
       "created_at": "2026-11-30T20:51:34.634495+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 696
+        }
+      },
+      "status": "pending_approval"
     }
   },
   "runs": [
@@ -24994,6 +25009,42 @@
     {
       "at": "2026-11-30T17:26:24.304888+00:00",
       "signal_id": "eth-usd-2026113017-short",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T20:51:40.646574+00:00",
+      "signal_id": "nsebank-2026113009-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T20:51:40.680673+00:00",
+      "signal_id": "nsei-2026113009-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T20:51:40.714031+00:00",
+      "signal_id": "infy-ns-2026113009-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T20:51:42.431970+00:00",
+      "signal_id": "eth-usd-2026113020-short",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T20:51:44.139499+00:00",
+      "signal_id": "btc-usd-2026113020-short",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-11-30T20:51:45.846418+00:00",
+      "signal_id": "ndx-2026113020-long",
       "status": "pending_approval",
       "dry_run": false
     }
