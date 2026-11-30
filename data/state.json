@@ -22372,23 +22372,23 @@
         "language": "Hinglish",
         "direction": "LONG",
         "entry": 64091.6015625,
-        "stop_loss": 63603.32801716602,
+        "stop_loss": 63603.32801176646,
         "targets": [
-          64579.87510783398,
-          64824.01188050096,
-          65068.148653167955
+          64579.87511323354,
+          64824.011888600304,
+          65068.14866396707
         ],
-        "tp1": 64579.87510783398,
-        "tp2": 64824.01188050096,
-        "tp3": 65068.148653167955,
+        "tp1": 64579.87511323354,
+        "tp2": 64824.011888600304,
+        "tp3": 65068.14866396707,
         "rr_tp2": 1.4999999999999925,
-        "rsi14": 58.843036038286336,
-        "ema20": 63707.2653861089,
-        "ema50": 63224.20596672401,
-        "macd": 174.56190116659127,
-        "macd_signal": 118.45189289742336,
-        "macd_hist": 56.110008269167906,
-        "atr14": 325.5156968893177,
+        "rsi14": 58.84011676011226,
+        "ema20": 63707.26912086611,
+        "ema50": 63224.17466139967,
+        "macd": 174.58466635796503,
+        "macd_signal": 118.49115523324579,
+        "macd_hist": 56.09351112471924,
+        "atr14": 325.51570048902346,
         "vwap": null,
         "support": 62960.3515625,
         "resistance": 64228.05078125,
@@ -22421,7 +22421,7 @@
           "message_id": 686
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "nsei-2026113009-long": {
       "signal": {
@@ -22433,23 +22433,23 @@
         "language": "Hinglish",
         "direction": "LONG",
         "entry": 25971.55078125,
-        "stop_loss": 25832.115758885742,
+        "stop_loss": 25832.082145624645,
         "targets": [
-          26110.985803614258,
-          26180.70331479639,
-          26250.420825978515
+          26111.019416875355,
+          26180.75373468803,
+          26250.48805250071
         ],
-        "tp1": 26110.985803614258,
-        "tp2": 26180.70331479639,
-        "tp3": 26250.420825978515,
-        "rr_tp2": 1.500000000000013,
-        "rsi14": 62.402613969499086,
-        "ema20": 25819.32046639899,
-        "ema50": 25661.592544939398,
-        "macd": 68.94036167184822,
-        "macd_signal": 52.943368852239274,
-        "macd_hist": 15.996992819608948,
-        "atr14": 92.95668157617226,
+        "tp1": 26111.019416875355,
+        "tp2": 26180.75373468803,
+        "tp3": 26250.48805250071,
+        "rr_tp2": 1.499999999999987,
+        "rsi14": 62.414311124488684,
+        "ema20": 25819.318272847315,
+        "ema50": 25661.591339316026,
+        "macd": 68.94409695630748,
+        "macd_signal": 52.94606335166298,
+        "macd_hist": 15.998033604644498,
+        "atr14": 92.97909041690322,
         "vwap": null,
         "support": 25566.150390625,
         "resistance": 25986.5,
@@ -22482,7 +22482,7 @@
           "message_id": 687
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "infy-ns-2026113009-long": {
       "signal": {
@@ -22542,7 +22542,7 @@
           "message_id": 688
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "draft_false-breakouts_evening_20261130_163128": {
       "content_type": "educational_reel",
@@ -22573,6 +22573,116 @@
         ]
       },
       "publishing": {}
+    },
+    "btc-usd-2026113017-short": {
+      "signal": {
+        "signal_id": "btc-usd-2026113017-short",
+        "slug": "btc-usd-2026113017-short",
+        "symbol": "BTC-USD",
+        "label": "Bitcoin",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "SHORT",
+        "entry": 58915.0390625,
+        "stop_loss": 59738.33608160932,
+        "targets": [
+          58091.74204339068,
+          57680.09353383602,
+          57268.44502428136
+        ],
+        "tp1": 58091.74204339068,
+        "tp2": 57680.09353383602,
+        "tp3": 57268.44502428136,
+        "rr_tp2": 1.5,
+        "rsi14": 40.59383095162803,
+        "ema20": 59395.38421105923,
+        "ema50": 59566.56307296172,
+        "macd": -206.3158248938489,
+        "macd_signal": -93.38088369537175,
+        "macd_hist": -112.93494119847716,
+        "atr14": 548.8646794062137,
+        "vwap": 59330.849497389456,
+        "support": 58391.37890625,
+        "resistance": 60542.4609375,
+        "as_of": "2026-11-30T17:00:00+00:00",
+        "score": 100,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching Bitcoin through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 40.6. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Bitcoin</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Bitcoin through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 40.6. The scenario is invalid if structure fails.\n\nBitcoin: EMA20 is below EMA50 and RSI(14) is 40.6. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> BTC-USD · SHORT\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Bitcoin #CryptoTrading #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Bitcoin",
+          "#CryptoTrading",
+          "#TechnicalAnalysis",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/btc-usd-2026113017-short.png",
+      "card_path": "output/btc-usd-2026113017-short_card.png",
+      "created_at": "2026-11-30T17:26:14.552550+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "eth-usd-2026113017-short": {
+      "signal": {
+        "signal_id": "eth-usd-2026113017-short",
+        "slug": "eth-usd-2026113017-short",
+        "symbol": "ETH-USD",
+        "label": "Ethereum",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "SHORT",
+        "entry": 1638.9200439453125,
+        "stop_loss": 1665.2218391077465,
+        "targets": [
+          1612.6182487828785,
+          1599.4673512016614,
+          1586.3164536204442
+        ],
+        "tp1": 1612.6182487828785,
+        "tp2": 1599.4673512016614,
+        "tp3": 1586.3164536204442,
+        "rr_tp2": 1.5000000000000042,
+        "rsi14": 43.768007649618994,
+        "ema20": 1649.658085116515,
+        "ema50": 1653.7869591670385,
+        "macd": -4.392529251014821,
+        "macd_signal": -0.9531753324123123,
+        "macd_hist": -3.439353918602509,
+        "atr14": 17.534530108289417,
+        "vwap": 1646.9539428389023,
+        "support": 1618.5999755859375,
+        "resistance": 1688.780029296875,
+        "as_of": "2026-11-30T17:00:00+00:00",
+        "score": 100,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching Ethereum through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 43.8. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Ethereum</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Ethereum through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 43.8. The scenario is invalid if structure fails.\n\nEthereum: EMA20 is below EMA50 and RSI(14) is 43.8. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> ETH-USD · SHORT\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Ethereum #CryptoTrading #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Ethereum",
+          "#CryptoTrading",
+          "#TechnicalAnalysis",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/eth-usd-2026113017-short.png",
+      "card_path": "output/eth-usd-2026113017-short_card.png",
+      "created_at": "2026-11-30T17:26:14.926322+00:00",
+      "publishing": {},
+      "status": "generated"
     }
   },
   "runs": [
