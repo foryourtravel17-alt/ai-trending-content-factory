@@ -13,7 +13,7 @@ on:
         description: "Preview only; no Telegram post"
         type: boolean
         required: true
-        default: true
+        default: false
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 8
     env:
       DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || (inputs.dry_run && 'true' || 'false') }}
-      PREMIUM_OFFICIAL_BRIEF_AUTOPUBLISH: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+      PREMIUM_OFFICIAL_BRIEF_AUTOPUBLISH: ${{ github.event_name == 'schedule' && 'true' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run && 'true' || 'false') }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
       REQUIRE_PRIVATE_PREMIUM_DESTINATION: "true"
