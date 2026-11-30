@@ -21268,7 +21268,9 @@
           "message_id": 654
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-11-30T14:29:27.475171+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "eth-usd-2026112613-long": {
       "signal": {
@@ -21328,7 +21330,9 @@
           "message_id": 655
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-11-30T14:29:27.501706+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "eurusd-x-2026112613-long": {
       "signal": {
@@ -21762,7 +21766,7 @@
       "content_type": "educational_reel",
       "content_id": "draft_support-resistance_morning_20261127_142504",
       "metadata_path": "output/draft_support-resistance_morning_20261127_142504.json",
-      "status": "pending_approval",
+      "status": "expired",
       "approval_status": "pending",
       "approval_mode": "human_review",
       "safety_screened_at": "2026-11-27T14:26:31.660027+00:00",
@@ -21793,7 +21797,9 @@
           "message_id": 669,
           "sent_at": "2026-11-27T14:26:32.521962+00:00"
         }
-      }
+      },
+      "expired_at": "2026-11-30T14:29:27.527501+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "gc-f-2026112714-long": {
       "signal": {
@@ -21853,7 +21859,9 @@
           "message_id": 670
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-11-30T14:29:27.552929+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "gc-f-2026112717-long": {
       "signal": {
@@ -21913,13 +21921,15 @@
           "message_id": 672
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-11-30T14:29:27.578638+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_risk-per-trade_afternoon_20261127_182753": {
       "content_type": "educational_reel",
       "content_id": "draft_risk-per-trade_afternoon_20261127_182753",
       "metadata_path": "output/draft_risk-per-trade_afternoon_20261127_182753.json",
-      "status": "pending_approval",
+      "status": "expired",
       "approval_status": "pending",
       "approval_mode": "human_review",
       "safety_screened_at": "2026-11-27T18:29:10.683720+00:00",
@@ -21950,7 +21960,9 @@
           "message_id": 673,
           "sent_at": "2026-11-27T18:29:11.495441+00:00"
         }
-      }
+      },
+      "expired_at": "2026-11-30T14:29:27.604339+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "eth-usd-2026112719-short": {
       "signal": {
@@ -22010,13 +22022,15 @@
           "message_id": 674
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-11-30T14:29:27.629610+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_overtrading_evening_20261127_213821": {
       "content_type": "educational_reel",
       "content_id": "draft_overtrading_evening_20261127_213821",
       "metadata_path": "output/draft_overtrading_evening_20261127_213821.json",
-      "status": "pending_approval",
+      "status": "expired",
       "approval_status": "pending",
       "approval_mode": "human_review",
       "safety_screened_at": "2026-11-27T21:39:26.210160+00:00",
@@ -22047,13 +22061,15 @@
           "message_id": 676,
           "sent_at": "2026-11-27T21:39:27.061982+00:00"
         }
-      }
+      },
+      "expired_at": "2026-11-30T14:29:27.655216+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_false-breakouts_morning_20261128_134033": {
       "content_type": "educational_reel",
       "content_id": "draft_false-breakouts_morning_20261128_134033",
       "metadata_path": "output/draft_false-breakouts_morning_20261128_134033.json",
-      "status": "pending_approval",
+      "status": "expired",
       "approval_status": "pending",
       "approval_mode": "human_review",
       "safety_screened_at": "2026-11-28T13:41:55.904842+00:00",
@@ -22084,13 +22100,15 @@
           "message_id": 679,
           "sent_at": "2026-11-28T13:41:56.752353+00:00"
         }
-      }
+      },
+      "expired_at": "2026-11-30T14:29:27.681826+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_risk-reward_afternoon_20261128_171135": {
       "content_type": "educational_reel",
       "content_id": "draft_risk-reward_afternoon_20261128_171135",
       "metadata_path": "output/draft_risk-reward_afternoon_20261128_171135.json",
-      "status": "pending_approval",
+      "status": "expired",
       "approval_status": "pending",
       "approval_mode": "human_review",
       "safety_screened_at": "2026-11-28T17:12:16.055878+00:00",
@@ -22121,13 +22139,15 @@
           "message_id": 680,
           "sent_at": "2026-11-28T17:12:16.805637+00:00"
         }
-      }
+      },
+      "expired_at": "2026-11-30T14:29:27.707583+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_trading-journal_evening_20261128_203505": {
       "content_type": "educational_reel",
       "content_id": "draft_trading-journal_evening_20261128_203505",
       "metadata_path": "output/draft_trading-journal_evening_20261128_203505.json",
-      "status": "pending_approval",
+      "status": "expired",
       "approval_status": "pending",
       "approval_mode": "human_review",
       "safety_screened_at": "2026-11-28T20:35:50.157905+00:00",
@@ -22158,7 +22178,9 @@
           "message_id": 681,
           "sent_at": "2026-11-28T20:35:50.890006+00:00"
         }
-      }
+      },
+      "expired_at": "2026-11-30T14:29:27.733292+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_risk-per-trade_morning_20261130_103818": {
       "content_type": "educational_reel",
@@ -22219,6 +22241,283 @@
         ]
       },
       "publishing": {}
+    },
+    "btc-usd-2026113014-short": {
+      "signal": {
+        "signal_id": "btc-usd-2026113014-short",
+        "slug": "btc-usd-2026113014-short",
+        "symbol": "BTC-USD",
+        "label": "Bitcoin",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "SHORT",
+        "entry": 58938.80078125,
+        "stop_loss": 59696.93233592664,
+        "targets": [
+          58180.66922657336,
+          57801.603449235045,
+          57422.53767189672
+        ],
+        "tp1": 58180.66922657336,
+        "tp2": 57801.603449235045,
+        "tp3": 57422.53767189672,
+        "rr_tp2": 1.4999999999999905,
+        "rsi14": 40.22298570247035,
+        "ema20": 59570.46027047628,
+        "ema50": 59652.004703648454,
+        "macd": -122.68393742908665,
+        "macd_signal": -3.6410080000762157,
+        "macd_hist": -119.04292942901044,
+        "atr14": 505.42103645109216,
+        "vwap": 59703.3873992554,
+        "support": 58752.98828125,
+        "resistance": 60899.96875,
+        "as_of": "2026-11-30T14:00:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching Bitcoin through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 40.2. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Bitcoin</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Bitcoin through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 40.2. The scenario is invalid if structure fails.\n\nBitcoin: EMA20 is below EMA50 and RSI(14) is 40.2. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> BTC-USD · SHORT\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Bitcoin #CryptoTrading #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Bitcoin",
+          "#CryptoTrading",
+          "#TechnicalAnalysis",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/btc-usd-2026113014-short.png",
+      "card_path": "output/btc-usd-2026113014-short_card.png",
+      "created_at": "2026-11-30T14:29:31.045169+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "eth-usd-2026113014-short": {
+      "signal": {
+        "signal_id": "eth-usd-2026113014-short",
+        "slug": "eth-usd-2026113014-short",
+        "symbol": "ETH-USD",
+        "label": "Ethereum",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "SHORT",
+        "entry": 1635.5799560546875,
+        "stop_loss": 1659.7427956504669,
+        "targets": [
+          1611.4171164589081,
+          1599.3356966610183,
+          1587.2542768631286
+        ],
+        "tp1": 1611.4171164589081,
+        "tp2": 1599.3356966610183,
+        "tp3": 1587.2542768631286,
+        "rr_tp2": 1.5000000000000047,
+        "rsi14": 41.056508928596024,
+        "ema20": 1654.3806029254367,
+        "ema50": 1656.050619799677,
+        "macd": -1.6212299360129236,
+        "macd_signal": 1.762092173690834,
+        "macd_hist": -3.383322109703758,
+        "atr14": 16.108559730519616,
+        "vwap": 1659.9067398648826,
+        "support": 1620.06005859375,
+        "resistance": 1688.52001953125,
+        "as_of": "2026-11-30T14:00:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching Ethereum through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 41.1. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Ethereum</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Ethereum through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 41.1. The scenario is invalid if structure fails.\n\nEthereum: EMA20 is below EMA50 and RSI(14) is 41.1. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> ETH-USD · SHORT\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Ethereum #CryptoTrading #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Ethereum",
+          "#CryptoTrading",
+          "#TechnicalAnalysis",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/eth-usd-2026113014-short.png",
+      "card_path": "output/eth-usd-2026113014-short_card.png",
+      "created_at": "2026-11-30T14:29:31.431525+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "nsebank-2026113009-long": {
+      "signal": {
+        "signal_id": "nsebank-2026113009-long",
+        "slug": "nsebank-2026113009-long",
+        "symbol": "^NSEBANK",
+        "label": "Bank Nifty",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "LONG",
+        "entry": 64091.6015625,
+        "stop_loss": 63603.32801716602,
+        "targets": [
+          64579.87510783398,
+          64824.01188050096,
+          65068.148653167955
+        ],
+        "tp1": 64579.87510783398,
+        "tp2": 64824.01188050096,
+        "tp3": 65068.148653167955,
+        "rr_tp2": 1.4999999999999925,
+        "rsi14": 58.843036038286336,
+        "ema20": 63707.2653861089,
+        "ema50": 63224.20596672401,
+        "macd": 174.56190116659127,
+        "macd_signal": 118.45189289742336,
+        "macd_hist": 56.110008269167906,
+        "atr14": 325.5156968893177,
+        "vwap": null,
+        "support": 62960.3515625,
+        "resistance": 64228.05078125,
+        "as_of": "2026-11-30T09:45:00+00:00",
+        "score": 100,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main Bank Nifty par long scenario dekh raha hoon. EMA20 EMA50 ke upar hai; RSI(14) 58.8 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Bank Nifty</b>\n\n<b>Structure first. Risk always.</b>\n\nMain Bank Nifty par long scenario dekh raha hoon. EMA20 EMA50 ke upar hai; RSI(14) 58.8 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nBank Nifty: EMA20 EMA50 ke upar hai aur RSI(14) 58.8 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> ^NSEBANK · LONG\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#BankNifty #IndianMarkets #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#BankNifty",
+          "#IndianMarkets",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/nsebank-2026113009-long.png",
+      "card_path": "output/nsebank-2026113009-long_card.png",
+      "created_at": "2026-11-30T14:29:31.790533+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "nsei-2026113009-long": {
+      "signal": {
+        "signal_id": "nsei-2026113009-long",
+        "slug": "nsei-2026113009-long",
+        "symbol": "^NSEI",
+        "label": "Nifty 50",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "LONG",
+        "entry": 25971.55078125,
+        "stop_loss": 25832.115758885742,
+        "targets": [
+          26110.985803614258,
+          26180.70331479639,
+          26250.420825978515
+        ],
+        "tp1": 26110.985803614258,
+        "tp2": 26180.70331479639,
+        "tp3": 26250.420825978515,
+        "rr_tp2": 1.500000000000013,
+        "rsi14": 62.402613969499086,
+        "ema20": 25819.32046639899,
+        "ema50": 25661.592544939398,
+        "macd": 68.94036167184822,
+        "macd_signal": 52.943368852239274,
+        "macd_hist": 15.996992819608948,
+        "atr14": 92.95668157617226,
+        "vwap": null,
+        "support": 25566.150390625,
+        "resistance": 25986.5,
+        "as_of": "2026-11-30T09:45:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main Nifty 50 par long scenario dekh raha hoon. EMA20 EMA50 ke upar hai; RSI(14) 62.4 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Nifty 50</b>\n\n<b>Structure first. Risk always.</b>\n\nMain Nifty 50 par long scenario dekh raha hoon. EMA20 EMA50 ke upar hai; RSI(14) 62.4 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nNifty 50: EMA20 EMA50 ke upar hai aur RSI(14) 62.4 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> ^NSEI · LONG\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#Nifty #IndianMarkets #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Nifty",
+          "#IndianMarkets",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/nsei-2026113009-long.png",
+      "card_path": "output/nsei-2026113009-long_card.png",
+      "created_at": "2026-11-30T14:29:32.233809+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "infy-ns-2026113009-long": {
+      "signal": {
+        "signal_id": "infy-ns-2026113009-long",
+        "slug": "infy-ns-2026113009-long",
+        "symbol": "INFY.NS",
+        "label": "Infosys",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "LONG",
+        "entry": 1184.4000244140625,
+        "stop_loss": 1169.0593131872056,
+        "targets": [
+          1199.7407356409194,
+          1207.4110912543479,
+          1215.0814468677763
+        ],
+        "tp1": 1199.7407356409194,
+        "tp2": 1207.4110912543479,
+        "tp3": 1215.0814468677763,
+        "rr_tp2": 1.5,
+        "rsi14": 64.143789140868,
+        "ema20": 1165.9090814889666,
+        "ema50": 1148.2849488848929,
+        "macd": 13.098678164859848,
+        "macd_signal": 12.153096234567954,
+        "macd_hist": 0.945581930291894,
+        "atr14": 10.227140817904635,
+        "vwap": 1183.8403188738073,
+        "support": 1151.0,
+        "resistance": 1194.699951171875,
+        "as_of": "2026-11-30T09:45:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main Infosys par long scenario dekh raha hoon. EMA20 EMA50 ke upar hai; RSI(14) 64.1 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Infosys</b>\n\n<b>Structure first. Risk always.</b>\n\nMain Infosys par long scenario dekh raha hoon. EMA20 EMA50 ke upar hai; RSI(14) 64.1 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nInfosys: EMA20 EMA50 ke upar hai aur RSI(14) 64.1 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> INFY.NS · LONG\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#IndianStocks #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#IndianStocks",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/infy-ns-2026113009-long.png",
+      "card_path": "output/infy-ns-2026113009-long_card.png",
+      "created_at": "2026-11-30T14:29:32.656847+00:00",
+      "publishing": {},
+      "status": "generated"
     }
   },
   "runs": [
