@@ -29,10 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DRY_RUN: \${{ github.event_name == 'schedule' && '0' || (inputs.dry_run == true && '1' || '0') }}
-      TELEGRAM_BOT_TOKEN: \${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: \${{ secrets.TELEGRAM_CHAT_ID }}
-      TELEGRAM_APPROVER_USER_IDS: \${{ secrets.TELEGRAM_APPROVER_USER_IDS }}
+      DRY_RUN: ${{ github.event_name == 'schedule' && '0' || (inputs.dry_run == true && '1' || '0') }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_APPROVER_USER_IDS: ${{ secrets.TELEGRAM_APPROVER_USER_IDS }}
       LOG_LEVEL: INFO
     steps:
       - name: Checkout repository
