@@ -997,6 +997,11 @@
       "content_id": "draft_trading-journal_afternoon_20261201_215115",
       "status": "pending_approval",
       "processed": false
+    },
+    {
+      "content_id": "draft_moving-averages_evening_20261201_232545",
+      "status": "pending_approval",
+      "processed": false
     }
   ],
   "telegram_sent": [
