@@ -144,7 +144,7 @@ def format_signal(signal: dict, analyst: dict) -> str:
         f"{view}\n\n"
         "⚠️ Confidence is a rule-confluence label, not a measured win rate. "
         "Levels can fail; verify price before acting.\n\n"
-        "📚 Want these observations daily? Explore Bullseye Theory Premium — details in the pinned post."
+        "📚 Want to learn the method behind these observations? Join the Bullseye Theory course (₹999). Course details in the pinned post."
     )[:1000]
 
 
