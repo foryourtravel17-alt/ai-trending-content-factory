@@ -43,7 +43,8 @@ def _signal_is_fresh(signal: dict) -> bool:
         age_hours = (datetime.now(timezone.utc) - as_of.astimezone(timezone.utc)).total_seconds() / 3600
     except (KeyError, TypeError, ValueError):
         return False
-    max_age = 36 if signal.get("symbol") in {"BTC-USD", "ETH-USD"} else 20
+    timeframe = str(signal.get("timeframe", "")).lower()
+    max_age = 96 if timeframe in {"1d", "daily"} else (36 if signal.get("symbol") in {"BTC-USD", "ETH-USD"} else 20)
     return -0.0833 <= age_hours <= max_age
 
 
