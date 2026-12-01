@@ -1,6 +1,11 @@
 name: Bullseye Daily NIFTY and BANKNIFTY SMA Volume Observations
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/daily_index_observation.py"
+      - ".github/workflows/daily_index_observation.yml"
   schedule:
     # 08:00 IST, Monday-Friday. Uses the previous completed daily candle.
     - cron: "30 2 * * 1-5"
