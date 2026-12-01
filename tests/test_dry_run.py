@@ -43,6 +43,14 @@ class DryRunSmokeTest(unittest.TestCase):
             "symbol": "BTC-USD", "as_of": (now - timedelta(hours=50)).isoformat()
         }))
         self.assertFalse(orchestrator._signal_is_fresh({"symbol": "TEST"}))
+        self.assertTrue(orchestrator._signal_is_fresh({
+            "symbol": "^NSEI", "timeframe": "1d",
+            "as_of": (now - timedelta(hours=72)).isoformat()
+        }))
+        self.assertFalse(orchestrator._signal_is_fresh({
+            "symbol": "^NSEI", "timeframe": "1d",
+            "as_of": (now - timedelta(hours=100)).isoformat()
+        }))
 
     def test_stale_market_candle_is_a_safe_skip_not_a_pipeline_error(self):
         indicators, signal = synthetic_market()
