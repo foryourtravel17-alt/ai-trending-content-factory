@@ -13,6 +13,7 @@ class WatchdogWorkflowNameTests(unittest.TestCase):
     def test_every_scheduled_workflow_is_watched(self):
         watchdog = yaml.load(WATCHDOG.read_text(encoding="utf-8"), Loader=yaml.BaseLoader) or {}
         configured = set(watchdog.get("on", {}).get("workflow_run", {}).get("workflows", []))
+        self.assertIn("Bullseye Daily NIFTY and BANKNIFTY SMA Volume Observations", configured)
         unwatched = []
         for path in WORKFLOWS_DIR.glob("*.yml"):
             if path == WATCHDOG:

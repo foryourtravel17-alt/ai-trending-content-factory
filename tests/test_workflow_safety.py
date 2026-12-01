@@ -17,6 +17,16 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertNotIn("INSTAGRAM_ACCESS_TOKEN", workflow)
         self.assertNotIn("IG_ACCESS_TOKEN", workflow)
 
+    def test_daily_index_observation_is_scheduled_and_approval_gated(self):
+        workflow = Path(".github/workflows/daily_index_observation.yml").read_text(encoding="utf-8")
+        script = Path("scripts/daily_index_observation.py").read_text(encoding="utf-8")
+        self.assertIn('cron: "30 2 * * 1-5"', workflow)
+        self.assertIn("default: true", workflow)
+        self.assertIn("TELEGRAM_CHAT_ID", workflow)
+        self.assertIn("VOLUME_AVG20", script)
+        self.assertIn("PREVIOUS_20_HIGH", script)
+        self.assertIn('"human_approval_required": True', script)
+
     def test_market_approval_poller_is_five_minute_telegram_only(self):
         workflow = Path(".github/workflows/market_approval_poll.yml").read_text(encoding="utf-8")
         self.assertIn('cron: "2-57/5 * * * *"', workflow)

@@ -5,6 +5,7 @@ on:
     workflows:
       - "Telegram Approval (manual info only)"
       - "Autonomous Market Content Factory"
+      - "Bullseye Daily NIFTY and BANKNIFTY SMA Volume Observations"
       - "Market Signal Approval Poller"
       - "Bullseye Weekly Telegram Performance Summary"
       - "Market Factory Schedule Watchdog"

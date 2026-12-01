@@ -22,7 +22,8 @@ Rejected, stale, unapproved, failed-safety, or ambiguous items are not automatic
 
 | Workflow | Schedule | Output |
 |---|---|---|
-| Autonomous Market Content Factory | Monday–Friday, 09:15, 11:15, 13:30, 15:45 | Market cards → private Telegram approval |
+| Daily NIFTY / BANK NIFTY SMA20 + volume observation | Monday–Friday, 08:00 | Previous completed daily candle → private Telegram approval |
+| Autonomous Market Content Factory | Monday–Friday, 09:15, 11:15, 13:30, 15:45 | Intraday market cards → private Telegram approval |
 | Bullseye Daily Educational Reel Draft | Daily, 07:15, 09:00, 10:30 | Render and queue three Reel drafts; no per-Reel approval messages |
 | Bullseye Daily Free Reel Batch Approval | Daily, 12:00 | One combined private Telegram approval for eligible daily Reels |
 | Market Signal Approval Poller | Every 5 minutes | Process authorized Telegram APPROVE / REJECT callbacks |
@@ -72,7 +73,8 @@ Educational Reel drafts can also be generated manually from **Actions → Bullse
 
 ## Repository architecture
 
-- `agents/scout.py`, `agents/analyst.py`, `agents/charts.py`, `agents/card.py`, `agents/copy.py`, `agents/qa.py`: market research, card rendering, Telegram copy, and QA.
+- `agents/scout.py`, `agents/analyst.py`, `agents/charts.py`, `agents/card.py`, `agents/copy.py`, `agents/qa.py`: intraday market research, card rendering, Telegram copy, and QA.
+- `scripts/daily_index_observation.py`: NIFTY / BANK NIFTY daily SMA20, volume-spike, ATR-based levels and approval drafts.
 - `agents/publisher.py`: Telegram-only market draft/approval/channel delivery.
 - `src/orchestrator.py`: scheduled market-content generation and approved Telegram publishing.
 - `scripts/send_daily_educational_batch.py`: selects today's eligible Reels and sends one duplicate-safe approve-all/reject-all request.
@@ -83,3 +85,8 @@ Educational Reel drafts can also be generated manually from **Actions → Bullse
 - `docs/APPROVAL_MATRIX.md`: workflow-level publishing policy.
 
 Instagram/Facebook-related GitHub secrets, if they already exist, are unused by this Telegram-only version. They can be deleted separately from GitHub Settings, but their presence does not enable any publishing integration.
+
+
+## Daily NIFTY / BANK NIFTY observation
+
+The 08:00 IST weekday workflow fetches the last 50 completed Yahoo Finance daily candles for `^NSEI` and `^NSEBANK`. It requires Close above SMA20 and current volume at least 1.5x the previous 20-session average; it labels a 20-session high close as Breakout or an SMA20 reclaim as Reversal. ATR(14) defines illustrative 1R stop, 1R/2R/3R targets. Missing or zero index volume means no signal. The workflow sends drafts only to the private owner-approval chat; public channel delivery still requires the existing authorized Telegram approval callback. Manual runs default to dry-run. Daily signals are valid for up to 96 hours to account for weekends and market holidays.
