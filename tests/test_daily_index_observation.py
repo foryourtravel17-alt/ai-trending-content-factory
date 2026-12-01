@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 import pandas as pd
-from scripts.daily_index_observation import add_daily_indicators, make_daily_signal
+from scripts.daily_index_observation import add_daily_indicators, make_daily_signal, format_signal
 
 
 def breakout_frame(volume_last=2200.0):
@@ -31,6 +31,12 @@ class DailyIndexSignalTests(unittest.TestCase):
         self.assertAlmostEqual(signal["rr_tp2"], 2.0)
         self.assertLess(signal["stop_loss"], signal["entry"])
         self.assertGreater(signal["tp2"], signal["tp1"])
+
+    def test_signal_cta_prioritizes_course_not_unlaunched_premium_alerts(self):
+        signal = make_daily_signal("^NSEI", "NIFTY 50", breakout_frame())
+        message = format_signal(signal, {"view": "Illustrative trend observation"})
+        self.assertIn("Bullseye Theory course (₹999)", message)
+        self.assertNotIn("Explore Bullseye Theory Premium", message)
 
     def test_zero_volume_never_creates_a_signal(self):
         self.assertIsNone(make_daily_signal("^NSEBANK", "BANK NIFTY", breakout_frame(0)))
