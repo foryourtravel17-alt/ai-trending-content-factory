@@ -47,7 +47,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Generate daily index observations and cards
-        run: python scripts/daily_index_observation.py
+        run: python -m scripts.daily_index_observation
       - name: Commit generated state and chart assets before Telegram delivery
         run: |
           git config user.name "github-actions[bot]"
@@ -64,7 +64,7 @@ jobs:
       - name: Send drafts to private Telegram owner-approval chat
         env:
           PUBLISH_ONLY: "true"
-        run: python scripts/daily_index_observation.py
+        run: python -m scripts.daily_index_observation
       - name: Commit Telegram approval-request delivery state
         if: always()
         run: |
