@@ -23076,7 +23076,7 @@
           "message_id": 702
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "nsebank-2026120109-long": {
       "signal": {
@@ -25534,6 +25534,12 @@
     {
       "at": "2026-12-02T05:26:18.730891+00:00",
       "signal_id": "gc-f-2026120205-short",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-02T07:56:47.959063+00:00",
+      "signal_id": "spy-2026120120-long",
       "status": "pending_approval",
       "dry_run": false
     }
