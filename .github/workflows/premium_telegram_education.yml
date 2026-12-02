@@ -43,9 +43,9 @@ jobs:
       - name: Validate Python syntax
         run: python -m py_compile scripts/premium_telegram.py scripts/telegram_destination_check.py
       - name: Test visual post generation and safe publishing gates
-        run: python -m unittest tests.test_premium_telegram
+        run: python -m unittest discover -s tests -p 'test_premium_telegram.py' -v
       - name: Test read-only destination diagnostic
-        run: python -m unittest discover -s tests -p 'test_telegram_destination_check.py'
+        run: python -m unittest discover -s tests -p 'test_telegram_destination_check.py' -v
       - name: Check Telegram Premium destination (read-only, no messages sent)
         if: ${{ inputs.check_destination == true }}
         env:
