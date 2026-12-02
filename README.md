@@ -6,14 +6,14 @@ Before adding real customer or private operational data, restrict this repositor
 
 ## Publishing policy
 
-**Every public Free market card and educational Reel requires explicit owner approval in the private Telegram approval chat.** Educational Reels are presented in one daily approve-all/reject-all batch at 12:00 PM IST; Free market-signal cards retain their existing per-signal approval. Automated checks do not count as owner approval.
+**Free-channel daily learning posts are a separate, pre-authorized educational stream:** three evergreen lessons publish automatically each day to `@bullseye_theory` at 08:00, 13:00 and 19:00 IST. These posts contain no live market levels, buy/sell calls or personalized recommendations. Free market-signal cards and generated educational Reels remain behind the existing owner-approval process; automated checks do not count as owner approval. Premium chart lessons publish separately to the private Premium channel.
 
 1. GitHub Actions generates market cards or educational Reels.
 2. Free market cards are sent as private Telegram photo drafts with per-signal APPROVE / REJECT buttons.
 3. Three original educational Reels are generated before noon, uploaded to the existing Supabase `REELS` media bucket and registered as pending.
 4. At 12:00 PM IST, one Telegram message lists eligible Reels with preview links and one APPROVE ALL / REJECT ALL decision.
 5. The Telegram approval poller checks callbacks every five minutes and applies one batch decision to the exact Reel IDs.
-6. Only Reels in the persisted, authorized, approved batch can be sent to the `@bullseye_theory` Telegram channel.
+6. Only Reels in the persisted, authorized, approved batch can be sent to the `@bullseye_theory` Telegram channel. The separate evergreen Free learning workflow posts three short lessons daily without using the market-signal or Reel approval queues.
 7. Telegram message IDs and batch manifests block duplicates or ambiguous delivery outcomes.
 
 Rejected, stale, unapproved, failed-safety, or ambiguous items are not automatically published. No workflow is allowed to bypass the Telegram owner approval step.
@@ -25,7 +25,7 @@ Rejected, stale, unapproved, failed-safety, or ambiguous items are not automatic
 | Daily NIFTY / BANK NIFTY SMA20 + volume observation | Monday–Friday, 08:00 | Previous completed daily candle → private Telegram approval |
 | Autonomous Market Content Factory | Monday–Friday, 09:15, 11:15, 13:30, 15:45 | Intraday market cards → private Telegram approval |
 | Bullseye Daily Educational Reel Draft | Daily, 07:15, 09:00, 10:30 | Render and queue three Reel drafts; no per-Reel approval messages |
-| Bullseye Daily Free Reel Batch Approval | Daily, 12:00 | One combined private Telegram approval for eligible daily Reels |
+| Bullseye Free Channel — 3 Daily Lessons | Daily, 08:00, 13:00, 19:00 | Three evergreen educational lessons to `@bullseye_theory` |\n| Bullseye Daily Free Reel Batch Approval | Daily, 12:00 | One combined private Telegram approval for eligible daily Reels |
 | Market Signal Approval Poller | Every 5 minutes | Process authorized Telegram APPROVE / REJECT callbacks |
 | Weekly P&L and Telegram report | Friday, 22:00 | Private Telegram scenario report |
 | Daily automation report / watchdogs | Existing configured schedules | Private Telegram status and failure notices |
@@ -38,7 +38,7 @@ Open **Repository → Settings → Secrets and variables → Actions**.
 
 Required:
 - `TELEGRAM_BOT_TOKEN`
-- `TELEGRAM_CHAT_ID` — the owner's private Telegram chat for approvals and reports
+- `TELEGRAM_CHAT_ID` — the owner's private Telegram chat for approvals and reports\n- Free-channel destination is the public username `@bullseye_theory`; no extra channel-ID secret is required
 - `TELEGRAM_APPROVER_USER_IDS` — owner Telegram numeric user ID, recommended for an explicit allowlist
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
@@ -57,7 +57,7 @@ Supabase is used only as durable media storage for educational Reel MP4s. The ex
 1. Open **Actions → Autonomous Market Content Factory → Run workflow**.
 2. Keep `dry_run=true` for a no-publish generation test.
 3. For an intentional approval-queue test, dispatch with `dry_run=false`. This sends draft cards to the private approval chat; it does not publish to the channel.
-4. Review each draft and press APPROVE or REJECT. After APPROVE, the five-minute poller triggers Telegram channel delivery.
+4. Review each draft and press APPROVE or REJECT. After APPROVE, the five-minute poller triggers Telegram channel delivery. The separate daily Free learning posts are scheduled automatically and do not bypass the approval requirement for market cards or Reels.
 5. Never use a public test-post workflow as a substitute for the private approval flow.
 
 Educational Reel drafts can also be generated manually from **Actions → Bullseye Daily Educational Reel Draft**. The batch is sent at 12:00 PM IST; a manual batch send is available from **Actions → Bullseye Daily Free Reel Batch Approval** with explicit confirmation.
@@ -68,7 +68,7 @@ Educational Reel drafts can also be generated manually from **Actions → Bullse
 - Market cards are scenarios, not personalized investment advice or guaranteed outcomes.
 - Educational content uses the existing deterministic topic/script pipeline and automated safety/format checks. The checks do not independently prove factual correctness; owner review remains required.
 - Approved educational Reels have a 48-hour publishing window and a three-post daily cap.
-- Telegram message IDs and state markers are persisted so successful or ambiguous sends are not duplicated.
+- Telegram message IDs and state markers are persisted so successful or ambiguous sends are not duplicated. Free daily lessons use a per-date/per-slot duplicate guard and a read-only bot-admin permission preflight.
 - The project does not connect to a broker or execute trades.
 
 ## Repository architecture

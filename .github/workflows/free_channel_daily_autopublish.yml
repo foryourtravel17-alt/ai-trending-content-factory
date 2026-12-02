@@ -1,0 +1,79 @@
+name: Bullseye Free Channel — 3 Daily Lessons
+
+on:
+  schedule:
+    # 08:00, 13:00 and 19:00 Asia/Kolkata (02:30, 07:30, 13:30 UTC).
+    - cron: '30 2 * * *'
+    - cron: '30 7 * * *'
+    - cron: '30 13 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Which Free channel lesson to publish'
+        type: choice
+        required: true
+        default: morning
+        options:
+          - morning
+          - afternoon
+          - evening
+      confirm_publish:
+        description: 'Set true to publish one lesson now (otherwise no message is sent)'
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bullseye-free-channel-daily
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'schedule' || inputs.confirm_publish == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository and publish state
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate script and focused tests
+        run: |
+          python -m py_compile scripts/free_telegram_daily.py
+          python -m unittest discover -s tests -p 'test_free_telegram_daily.py' -v
+      - name: Verify bot token is configured without printing it
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN secret."; exit 1; }
+          echo "Telegram bot token is present (value hidden)."
+      - name: Publish one original Free channel lesson
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FREE_TELEGRAM_CHAT_ID: '@bullseye_theory'
+          POST_SLOT: ${{ github.event_name == 'schedule' && 'auto' || inputs.slot }}
+          DRY_RUN: 'false'
+        run: python scripts/free_telegram_daily.py
+      - name: Persist duplicate-safe delivery state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -f output/free_daily_publish_state.json ]]; then
+            git add output/free_daily_publish_state.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No Free channel delivery state to commit."
+          else
+            git commit -m "telegram: record Free channel daily delivery state"
+            git pull --rebase --autostash origin main
+            git push
+          fi
