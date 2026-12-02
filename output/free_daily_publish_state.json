@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "posts": {
+    "2026-12-03:morning": {
+      "date": "2026-12-03",
+      "slot": "morning",
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "started_at": "2026-12-02T19:20:26.347459+00:00",
+          "message_id": 185,
+          "sent_at": "2026-12-02T19:20:26.999059+00:00"
+        }
+      }
+    }
+  }
+}
