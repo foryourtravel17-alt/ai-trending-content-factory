@@ -14,6 +14,9 @@ on:
       - '.github/workflows/free_channel_daily_autopublish.yml'
       - '.github/workflows/premium_daily_autopublish.yml'
       - '.github/workflows/premium_telegram_education.yml'
+      - '.github/workflows/telegram_publisher_quality_gate.yml'
+  workflow_dispatch:
+
   push:
     branches: [main]
     paths:
@@ -27,6 +30,7 @@ on:
       - '.github/workflows/free_channel_daily_autopublish.yml'
       - '.github/workflows/premium_daily_autopublish.yml'
       - '.github/workflows/premium_telegram_education.yml'
+      - '.github/workflows/telegram_publisher_quality_gate.yml'
 
 permissions:
   contents: read
