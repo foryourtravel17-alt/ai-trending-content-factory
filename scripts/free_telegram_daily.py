@@ -106,7 +106,7 @@ def preflight_destination() -> None:
         base_url=base_url,
         timeout=20,
     )
-    if member.get("status") not in {"administrator", "creator"} or member.get("can_post_messages") is False:
+    if member.get("status") != "creator" and not (member.get("status") == "administrator" and member.get("can_post_messages") is True):
         raise RuntimeError("Bullseye bot is not confirmed as an administrator allowed to post in the Free channel.")
 
 def publish_daily_post(now: datetime | None = None, slot: str | None = None, dry_run: bool | None = None,
