@@ -128,8 +128,7 @@ def publish_daily_post(now: datetime | None = None, slot: str | None = None, dry
     if is_dry:
         print(f"DRY RUN — {post_key}\n{message}")
         return 0
-    if not TOKEN or not CHAT_ID:
-        raise RuntimeError("TELEGRAM_BOT_TOKEN and FREE_TELEGRAM_CHAT_ID are required.")
+    preflight_destination()
     result = send_once(
         record,
         lambda: api_request(
