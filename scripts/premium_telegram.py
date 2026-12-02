@@ -20,6 +20,8 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
+from src.telegram_delivery import send_once
+
 BRAND = "BULLSEYE THEORY"
 DISCLAIMER = (
     "EDUCATIONAL ONLY • SIMULATED CHART • NOT LIVE MARKET DATA • "
@@ -248,6 +250,26 @@ def telegram_photo_request(token: str, chat_id: str, caption: str, image_path: s
         raise RuntimeError(f"Telegram network error: {exc.reason}") from None
 
 
+STATE_PATH = Path(os.getenv("PREMIUM_PUBLISH_STATE_PATH", "output/premium_publish_state.json"))
+
+
+def load_publish_state(path: Path = STATE_PATH) -> dict[str, Any]:
+    try:
+        state = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        state = {"version": 1, "posts": {}}
+    if not isinstance(state, dict) or not isinstance(state.get("posts"), dict):
+        raise RuntimeError("Premium publish state is invalid; refusing to send.")
+    return state
+
+
+def save_publish_state(state: dict[str, Any], path: Path = STATE_PATH) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    temporary.replace(path)
+
+
 def main() -> int:
     dry_run = os.getenv("DRY_RUN", "true").strip().lower() not in {"0", "false", "no"}
     allow_publish = os.getenv("PREMIUM_TELEGRAM_AUTOPUBLISH", "false").strip().lower() in {"1", "true", "yes"}
@@ -279,9 +301,26 @@ def main() -> int:
         print("CONFIG ERROR: TELEGRAM_BOT_TOKEN and PREMIUM_TELEGRAM_CHAT_ID are required.", file=sys.stderr)
         return 2
     try:
-        result = telegram_photo_request(token, chat_id, post, chart_path)
-        message = result.get("result", {})
-        print(json.dumps({"published": True, "media_type": "photo", "message_id": message.get("message_id")}, indent=2))
+        state = load_publish_state()
+        publish_day = datetime.now(timezone.utc).date().isoformat()
+        record = state["posts"].setdefault(
+            publish_day,
+            {"date": publish_day, "lesson_index": lesson_index, "publishing": {}},
+        )
+
+        def send_photo_once() -> dict[str, Any]:
+            response = telegram_photo_request(token, chat_id, post, chart_path)
+            message = response.get("result", {}) if isinstance(response, dict) else {}
+            message_id = message.get("message_id") if isinstance(message, dict) else None
+            if message_id is None:
+                raise RuntimeError("Telegram sendPhoto response has no message_id; delivery cannot be verified.")
+            return {"message_id": message_id}
+
+        delivery = send_once(record, send_photo_once, lambda: save_publish_state(state))
+        if delivery is None:
+            print(f"DUPLICATE BLOCKED: a Premium post for {publish_day} is already sent or has an ambiguous delivery state.")
+            return 0
+        print(json.dumps({"published": True, "media_type": "photo", "message_id": delivery["message_id"]}, indent=2))
         return 0
     except Exception as exc:
         print(f"PUBLISH ERROR: {exc}", file=sys.stderr)
