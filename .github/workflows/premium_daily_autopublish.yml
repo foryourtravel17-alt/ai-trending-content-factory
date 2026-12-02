@@ -18,7 +18,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: bullseye-premium-daily-publish
@@ -62,6 +62,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
+          REQUIRE_PRIVATE_PREMIUM_DESTINATION: 'true'
         run: python scripts/telegram_destination_check.py
 
       - name: Select rotating educational research pillar
@@ -81,6 +82,25 @@ jobs:
           DRY_RUN: 'false'
           LESSON_INDEX: ${{ steps.lesson.outputs.index }}
           PREMIUM_TELEGRAM_AUTOPUBLISH: 'true'
+          PREMIUM_PUBLISH_STATE_PATH: output/premium_publish_state.json
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
         run: python scripts/premium_telegram.py
+
+      - name: Persist duplicate-safe Premium delivery state
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -f output/premium_publish_state.json ]]; then
+            git add output/premium_publish_state.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No Premium delivery state to commit."
+          else
+            git commit -m "telegram: record Premium visual delivery state"
+            git pull --rebase --autostash origin main
+            git push
+          fi
