@@ -248,8 +248,8 @@ def telegram_photo_request(token: str, chat_id: str, caption: str, image_path: s
         if exc.code >= 500:
             raise TelegramDeliveryUnknown(f"Telegram sendPhoto returned HTTP {exc.code}; automatic resend is blocked.") from None
         raise TelegramDeliveryRejected(f"Telegram sendPhoto rejected with HTTP {exc.code}; {detail}") from None
-    except urllib.error.URLError as exc:
-        raise TelegramDeliveryUnknown(f"Telegram sendPhoto network outcome is unknown ({type(exc.reason).__name__}); automatic resend is blocked.") from None
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        raise TelegramDeliveryUnknown(f"Telegram sendPhoto network outcome is unknown ({type(exc).__name__}); automatic resend is blocked.") from None
 
 
 STATE_PATH = Path(os.getenv("PREMIUM_PUBLISH_STATE_PATH", "output/premium_publish_state.json"))

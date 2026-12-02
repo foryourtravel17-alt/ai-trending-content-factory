@@ -27,7 +27,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bullseye-free-channel-daily
+  group: bullseye-telegram-delivery-state
   cancel-in-progress: false
 
 jobs:
