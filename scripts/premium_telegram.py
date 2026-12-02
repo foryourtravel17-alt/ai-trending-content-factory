@@ -20,7 +20,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from src.telegram_delivery import send_once
+from src.telegram_delivery import TelegramDeliveryRejected, TelegramDeliveryUnknown, send_once
 
 BRAND = "BULLSEYE THEORY"
 DISCLAIMER = (
@@ -238,16 +238,18 @@ def telegram_photo_request(token: str, chat_id: str, caption: str, image_path: s
             body = response.read().decode("utf-8", errors="replace")
             data = json.loads(body)
             if response.status >= 400 or not data.get("ok"):
-                raise RuntimeError(f"Telegram API HTTP {response.status}; {data.get('description', 'sendPhoto failed')}")
+                raise TelegramDeliveryRejected(f"Telegram sendPhoto rejected: {data.get('description', 'sendPhoto failed')}")
             return data
     except urllib.error.HTTPError as exc:
         try:
             detail = json.loads(exc.read().decode("utf-8", errors="replace")).get("description", "HTTP error")
         except Exception:
             detail = "HTTP error"
-        raise RuntimeError(f"Telegram API HTTP {exc.code}; {detail}") from None
+        if exc.code >= 500:
+            raise TelegramDeliveryUnknown(f"Telegram sendPhoto returned HTTP {exc.code}; automatic resend is blocked.") from None
+        raise TelegramDeliveryRejected(f"Telegram sendPhoto rejected with HTTP {exc.code}; {detail}") from None
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Telegram network error: {exc.reason}") from None
+        raise TelegramDeliveryUnknown(f"Telegram sendPhoto network outcome is unknown ({type(exc.reason).__name__}); automatic resend is blocked.") from None
 
 
 STATE_PATH = Path(os.getenv("PREMIUM_PUBLISH_STATE_PATH", "output/premium_publish_state.json"))
@@ -313,7 +315,7 @@ def main() -> int:
             message = response.get("result", {}) if isinstance(response, dict) else {}
             message_id = message.get("message_id") if isinstance(message, dict) else None
             if message_id is None:
-                raise RuntimeError("Telegram sendPhoto response has no message_id; delivery cannot be verified.")
+                raise TelegramDeliveryUnknown("Telegram sendPhoto response has no message_id; automatic resend is blocked.")
             return {"message_id": message_id}
 
         delivery = send_once(record, send_photo_once, lambda: save_publish_state(state))
