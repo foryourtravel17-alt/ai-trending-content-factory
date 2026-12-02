@@ -3,10 +3,12 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+
+from PIL import Image
 from unittest.mock import patch
 
 from src.telegram_delivery import TelegramDeliveryUnknown
-from scripts.premium_telegram import DISCLAIMER, LESSONS, build_post, main
+from scripts.premium_telegram import DISCLAIMER, LESSONS, build_chart, build_post, main
 
 
 class PremiumTelegramTests(unittest.TestCase):
@@ -16,6 +18,14 @@ class PremiumTelegramTests(unittest.TestCase):
         self.assertIn(LESSONS[0]["title"], post)
         self.assertIn(DISCLAIMER, post)
         self.assertLessEqual(len(post), 1024)
+
+    def test_chart_renders_branded_1080x1350_image(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            image_path = Path(tmp) / "chart.png"
+            self.assertEqual(build_chart(0, str(image_path)), str(image_path))
+            with Image.open(image_path) as image:
+                self.assertEqual(image.size, (1080, 1350))
+                self.assertEqual(image.format, "PNG")
 
     def test_lesson_index_cycles(self):
         self.assertIn(LESSONS[0]["title"], build_post(len(LESSONS)))
