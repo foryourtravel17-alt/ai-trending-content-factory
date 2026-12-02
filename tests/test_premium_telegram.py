@@ -8,7 +8,7 @@ from PIL import Image
 from unittest.mock import patch
 
 from src.telegram_delivery import TelegramDeliveryUnknown
-from scripts.premium_telegram import DISCLAIMER, LESSONS, build_chart, build_post, main
+from scripts.premium_telegram import DISCLAIMER, LESSONS, build_chart, build_post, load_publish_state, main, save_publish_state
 
 
 class PremiumTelegramTests(unittest.TestCase):
@@ -64,6 +64,18 @@ class PremiumTelegramTests(unittest.TestCase):
             record = next(iter(saved["posts"].values()))
             self.assertEqual(record["publishing"]["telegram_dm"]["status"], "sent")
             self.assertEqual(record["publishing"]["telegram_dm"]["message_id"], 987)
+
+
+    def test_publish_state_json_round_trip_and_real_newline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "premium-state.json"
+            state = {"posts": {"2026-12-03:10:00": {"status": "sent"}}}
+            save_publish_state(state, state_path)
+            raw = state_path.read_bytes()
+            self.assertTrue(raw.endswith(b"\\n"))
+            self.assertFalse(raw.endswith(b"\\\\n"))
+            self.assertEqual(json.loads(raw.decode("utf-8")), state)
+            self.assertEqual(load_publish_state(state_path), state)
 
     def test_ambiguous_delivery_is_persisted_and_not_retried(self):
         with tempfile.TemporaryDirectory() as tmp:
