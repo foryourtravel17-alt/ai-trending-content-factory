@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from src.telegram_delivery import TelegramDeliveryUnknown
 from scripts.premium_telegram import DISCLAIMER, LESSONS, build_post, main
 
 
@@ -66,13 +67,13 @@ class PremiumTelegramTests(unittest.TestCase):
             }
             with patch.dict(os.environ, env, clear=False):
                 with patch("scripts.premium_telegram.build_chart", return_value="/tmp/preview.png"):
-                    with patch("scripts.premium_telegram.telegram_photo_request", side_effect=RuntimeError("network outcome unknown")) as send:
+                    with patch("scripts.premium_telegram.telegram_photo_request", side_effect=TelegramDeliveryUnknown("network outcome unknown")) as send:
                         self.assertEqual(main(), 1)
                         self.assertEqual(main(), 0)
                         self.assertEqual(send.call_count, 1)
             saved = json.loads(Path(state_path).read_text(encoding="utf-8"))
             record = next(iter(saved["posts"].values()))
-            self.assertEqual(record["publishing"]["telegram_dm"]["status"], "sending")
+            self.assertEqual(record["publishing"]["telegram_dm"]["status"], "unknown")
 
 
 if __name__ == "__main__":
