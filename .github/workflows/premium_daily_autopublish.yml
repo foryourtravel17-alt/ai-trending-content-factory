@@ -2,8 +2,9 @@ name: Bullseye Premium Daily Auto-Publish
 
 # Evergreen educational chart studies only. The visual chart is synthetic and
 # explicitly labelled; no live/recent market-price data or current-news feed.
-# This scheduled workflow publishes one branded visual lesson to the configured
-# private Premium Telegram destination after a read-only bot-permission preflight.
+# This is an explicit exception to the normal owner-approval publishing gate:
+# one evergreen educational visual lesson is pre-authorized for the private
+# Premium Telegram destination after a read-only bot-permission preflight.
 
 on:
   schedule:
