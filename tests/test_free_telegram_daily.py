@@ -30,12 +30,17 @@ class FreeTelegramDailyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "state.json"
             with patch("scripts.free_telegram_daily.TOKEN", "token"), patch("scripts.free_telegram_daily.CHAT_ID", "@bullseye_theory"), patch(
-                "scripts.free_telegram_daily.api_request", return_value={"message_id": 123}
+                "scripts.free_telegram_daily.api_request", side_effect=[
+                {"id": 7},
+                {"type": "channel"},
+                {"status": "administrator", "can_post_messages": True},
+                {"message_id": 123},
+            ]
             ) as send:
                 now = datetime(2026,12,3,2,30,tzinfo=timezone.utc)
                 self.assertEqual(publish_daily_post(now, "morning", False, path), 0)
                 self.assertEqual(publish_daily_post(now, "morning", False, path), 0)
-                self.assertEqual(send.call_count, 1)
+                self.assertEqual(send.call_count, 4)
 
 if __name__ == "__main__":
     unittest.main()
