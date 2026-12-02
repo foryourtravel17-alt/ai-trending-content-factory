@@ -1,0 +1,59 @@
+name: Bullseye Telegram Publisher Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/free_telegram_daily.py'
+      - 'scripts/premium_telegram.py'
+      - 'scripts/telegram_destination_check.py'
+      - 'src/telegram_delivery.py'
+      - 'tests/test_free_telegram_daily.py'
+      - 'tests/test_premium_telegram.py'
+      - 'tests/test_telegram_destination_check.py'
+      - '.github/workflows/free_channel_daily_autopublish.yml'
+      - '.github/workflows/premium_daily_autopublish.yml'
+      - '.github/workflows/premium_telegram_education.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/free_telegram_daily.py'
+      - 'scripts/premium_telegram.py'
+      - 'scripts/telegram_destination_check.py'
+      - 'src/telegram_delivery.py'
+      - 'tests/test_free_telegram_daily.py'
+      - 'tests/test_premium_telegram.py'
+      - 'tests/test_telegram_destination_check.py'
+      - '.github/workflows/free_channel_daily_autopublish.yml'
+      - '.github/workflows/premium_daily_autopublish.yml'
+      - '.github/workflows/premium_telegram_education.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bullseye-telegram-quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publisher-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install chart renderer
+        run: python -m pip install --disable-pip-version-check pillow
+      - name: Compile publisher and delivery modules
+        run: |
+          python -m py_compile scripts/free_telegram_daily.py scripts/premium_telegram.py scripts/telegram_destination_check.py src/telegram_delivery.py
+      - name: Test Free channel publisher and duplicate guard
+        run: python -m unittest discover -s tests -p 'test_free_telegram_daily.py' -v
+      - name: Test Premium visual publisher, gates and duplicate guard
+        run: python -m unittest discover -s tests -p 'test_premium_telegram.py' -v
+      - name: Test Telegram destination diagnostic
+        run: python -m unittest discover -s tests -p 'test_telegram_destination_check.py' -v
