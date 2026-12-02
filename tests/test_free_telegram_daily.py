@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.free_telegram_daily import build_post, publish_daily_post, resolve_slot
+from scripts.free_telegram_daily import build_post, preflight_destination, publish_daily_post, resolve_slot
 
 class FreeTelegramDailyTests(unittest.TestCase):
     def test_three_slots_have_distinct_learning_posts(self):
@@ -25,6 +25,20 @@ class FreeTelegramDailyTests(unittest.TestCase):
                 self.assertEqual(publish_daily_post(datetime(2026,12,3,2,30,tzinfo=timezone.utc), "morning", True, path), 0)
                 send.assert_not_called()
                 self.assertFalse(path.exists())
+
+    def test_preflight_rejects_admin_without_explicit_post_permission(self):
+        with patch("scripts.free_telegram_daily.TOKEN", "token"), patch(
+            "scripts.free_telegram_daily.CHAT_ID", "@bullseye_theory"
+        ), patch(
+            "scripts.free_telegram_daily.api_request",
+            side_effect=[
+                {"id": 7},
+                {"type": "channel"},
+                {"status": "administrator"},
+            ],
+        ):
+            with self.assertRaises(RuntimeError):
+                preflight_destination()
 
     def test_duplicate_slot_is_blocked_after_success(self):
         with tempfile.TemporaryDirectory() as tmp:
