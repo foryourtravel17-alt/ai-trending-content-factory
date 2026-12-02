@@ -72,8 +72,8 @@ class PremiumTelegramTests(unittest.TestCase):
             state = {"posts": {"2026-12-03:10:00": {"status": "sent"}}}
             save_publish_state(state, state_path)
             raw = state_path.read_bytes()
-            self.assertTrue(raw.endswith(b"\\n"))
-            self.assertFalse(raw.endswith(b"\\\\n"))
+            self.assertTrue(raw.endswith(b"\n"))
+            self.assertFalse(raw.endswith(b"\\n"))
             self.assertEqual(json.loads(raw.decode("utf-8")), state)
             self.assertEqual(load_publish_state(state_path), state)
 
