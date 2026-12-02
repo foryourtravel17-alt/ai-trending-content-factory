@@ -51,6 +51,8 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           PREMIUM_TELEGRAM_CHAT_ID: ${{ secrets.PREMIUM_TELEGRAM_CHAT_ID }}
+        env:
+          REQUIRE_PRIVATE_PREMIUM_DESTINATION: 'true'
         run: python scripts/telegram_destination_check.py
       - name: Generate branded educational chart preview (no network calls)
         env:
