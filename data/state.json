@@ -23076,7 +23076,7 @@
           "message_id": 702
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "nsebank-2026120109-long": {
       "signal": {
@@ -23137,7 +23137,9 @@
           "message_id": 703
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-12-02T07:56:42.496631+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_moving-averages_evening_20261201_232545": {
       "content_type": "educational_reel",
