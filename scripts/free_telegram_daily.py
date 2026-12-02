@@ -91,6 +91,24 @@ def build_post(now: datetime, slot: str) -> str:
         "📚 Structured learning: Bullseye Theory Course — ₹999. Details: DM @bullseyetheory"
     )
 
+def preflight_destination() -> None:
+    """Verify the configured destination is a channel and this bot can post there."""
+    if not TOKEN or not CHAT_ID:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN and FREE_TELEGRAM_CHAT_ID are required.")
+    base_url = f"https://api.telegram.org/bot{TOKEN}"
+    bot = api_request("getMe", {}, base_url=base_url, timeout=20)
+    chat = api_request("getChat", {"chat_id": CHAT_ID}, base_url=base_url, timeout=20)
+    if chat.get("type") != "channel":
+        raise RuntimeError("Configured Free destination is not a Telegram channel.")
+    member = api_request(
+        "getChatMember",
+        {"chat_id": CHAT_ID, "user_id": bot.get("id")},
+        base_url=base_url,
+        timeout=20,
+    )
+    if member.get("status") not in {"administrator", "creator"} or member.get("can_post_messages") is False:
+        raise RuntimeError("Bullseye bot is not confirmed as an administrator allowed to post in the Free channel.")
+
 def publish_daily_post(now: datetime | None = None, slot: str | None = None, dry_run: bool | None = None,
                        state_path: Path = STATE_PATH) -> int:
     now = now or datetime.now(timezone.utc)
