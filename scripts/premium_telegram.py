@@ -303,7 +303,8 @@ def main() -> int:
         print("CONFIG ERROR: TELEGRAM_BOT_TOKEN and PREMIUM_TELEGRAM_CHAT_ID are required.", file=sys.stderr)
         return 2
     try:
-        state = load_publish_state()
+        state_path = Path(os.getenv("PREMIUM_PUBLISH_STATE_PATH", str(STATE_PATH)))
+        state = load_publish_state(state_path)
         publish_day = datetime.now(timezone.utc).date().isoformat()
         record = state["posts"].setdefault(
             publish_day,
@@ -318,7 +319,7 @@ def main() -> int:
                 raise TelegramDeliveryUnknown("Telegram sendPhoto response has no message_id; automatic resend is blocked.")
             return {"message_id": message_id}
 
-        delivery = send_once(record, send_photo_once, lambda: save_publish_state(state))
+        delivery = send_once(record, send_photo_once, lambda: save_publish_state(state, state_path))
         if delivery is None:
             print(f"DUPLICATE BLOCKED: a Premium post for {publish_day} is already sent or has an ambiguous delivery state.")
             return 0
