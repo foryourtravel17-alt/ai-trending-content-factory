@@ -1,5 +1,8 @@
+import json
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts.premium_telegram import DISCLAIMER, LESSONS, build_post, main
@@ -8,24 +11,68 @@ from scripts.premium_telegram import DISCLAIMER, LESSONS, build_post, main
 class PremiumTelegramTests(unittest.TestCase):
     def test_build_post_contains_brand_lesson_and_disclaimer(self):
         post = build_post(0)
-        self.assertIn("Bullseye Theory Premium", post)
+        self.assertIn("BULLSEYE THEORY | PREMIUM RESEARCH NOTE", post)
         self.assertIn(LESSONS[0]["title"], post)
         self.assertIn(DISCLAIMER, post)
+        self.assertLessEqual(len(post), 1024)
 
     def test_lesson_index_cycles(self):
         self.assertIn(LESSONS[0]["title"], build_post(len(LESSONS)))
 
     def test_dry_run_does_not_send(self):
         with patch.dict(os.environ, {"DRY_RUN": "true", "PREMIUM_TELEGRAM_AUTOPUBLISH": "true"}, clear=False):
-            with patch("scripts.premium_telegram.telegram_request") as send:
-                self.assertEqual(main(), 0)
-                send.assert_not_called()
+            with patch("scripts.premium_telegram.build_chart", return_value="/tmp/preview.png"):
+                with patch("scripts.premium_telegram.telegram_photo_request") as send:
+                    self.assertEqual(main(), 0)
+                    send.assert_not_called()
 
     def test_publish_gate_blocks_when_autopublish_disabled(self):
         with patch.dict(os.environ, {"DRY_RUN": "false", "PREMIUM_TELEGRAM_AUTOPUBLISH": "false"}, clear=False):
-            with patch("scripts.premium_telegram.telegram_request") as send:
-                self.assertEqual(main(), 3)
-                send.assert_not_called()
+            with patch("scripts.premium_telegram.build_chart", return_value="/tmp/preview.png"):
+                with patch("scripts.premium_telegram.telegram_photo_request") as send:
+                    self.assertEqual(main(), 3)
+                    send.assert_not_called()
+
+    def test_success_is_persisted_and_duplicate_is_blocked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = str(Path(tmp) / "premium-state.json")
+            env = {
+                "DRY_RUN": "false",
+                "PREMIUM_TELEGRAM_AUTOPUBLISH": "true",
+                "TELEGRAM_BOT_TOKEN": "test-token",
+                "PREMIUM_TELEGRAM_CHAT_ID": "-1001234567890",
+                "PREMIUM_PUBLISH_STATE_PATH": state_path,
+            }
+            with patch.dict(os.environ, env, clear=False):
+                with patch("scripts.premium_telegram.build_chart", return_value="/tmp/preview.png"):
+                    with patch("scripts.premium_telegram.telegram_photo_request", return_value={"ok": True, "result": {"message_id": 987}}) as send:
+                        self.assertEqual(main(), 0)
+                        self.assertEqual(main(), 0)
+                        self.assertEqual(send.call_count, 1)
+            saved = json.loads(Path(state_path).read_text(encoding="utf-8"))
+            record = next(iter(saved["posts"].values()))
+            self.assertEqual(record["publishing"]["telegram_dm"]["status"], "sent")
+            self.assertEqual(record["publishing"]["telegram_dm"]["message_id"], 987)
+
+    def test_ambiguous_delivery_is_persisted_and_not_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = str(Path(tmp) / "premium-state.json")
+            env = {
+                "DRY_RUN": "false",
+                "PREMIUM_TELEGRAM_AUTOPUBLISH": "true",
+                "TELEGRAM_BOT_TOKEN": "test-token",
+                "PREMIUM_TELEGRAM_CHAT_ID": "-1001234567890",
+                "PREMIUM_PUBLISH_STATE_PATH": state_path,
+            }
+            with patch.dict(os.environ, env, clear=False):
+                with patch("scripts.premium_telegram.build_chart", return_value="/tmp/preview.png"):
+                    with patch("scripts.premium_telegram.telegram_photo_request", side_effect=RuntimeError("network outcome unknown")) as send:
+                        self.assertEqual(main(), 1)
+                        self.assertEqual(main(), 0)
+                        self.assertEqual(send.call_count, 1)
+            saved = json.loads(Path(state_path).read_text(encoding="utf-8"))
+            record = next(iter(saved["posts"].values()))
+            self.assertEqual(record["publishing"]["telegram_dm"]["status"], "sending")
 
 
 if __name__ == "__main__":
