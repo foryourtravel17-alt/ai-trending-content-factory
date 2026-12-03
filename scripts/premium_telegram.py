@@ -20,6 +20,13 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
+# When invoked as `python scripts/premium_telegram.py`, Python puts only the
+# scripts/ directory at sys.path[0]. Add the repository root so the shared
+# src.telegram_delivery package resolves the same way as it does in tests.
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
 from src.telegram_delivery import TelegramDeliveryRejected, TelegramDeliveryUnknown, send_once
 
 BRAND = "BULLSEYE THEORY"
