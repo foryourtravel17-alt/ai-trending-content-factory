@@ -23816,9 +23816,26 @@
         "telegram_dm": {
           "status": "sent",
           "message_id": 718
+        },
+        "telegram": {
+          "status": "published",
+          "message_id": 186
         }
       },
-      "status": "pending_approval"
+      "status": "published",
+      "approval_status": "approved",
+      "approved_at": "2026-12-03T09:52:04Z",
+      "reviewed_at": "2026-12-03T09:52:04Z",
+      "reviewed_by": "@bullseyetheory",
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "mode": "human_review",
+        "decided_at": "2026-12-03T09:52:04Z",
+        "reviewed_at": "2026-12-03T09:52:04Z",
+        "reviewed_by": "@bullseyetheory"
+      },
+      "published_at": "2026-12-03T09:52:22.534866+00:00"
     },
     "reliance-ns-2026120309-short": {
       "signal": {
@@ -23936,9 +23953,26 @@
         "telegram_dm": {
           "status": "sent",
           "message_id": 720
+        },
+        "telegram": {
+          "status": "published",
+          "message_id": 187
         }
       },
-      "status": "pending_approval"
+      "status": "published",
+      "approval_status": "approved",
+      "approved_at": "2026-12-03T09:52:05Z",
+      "reviewed_at": "2026-12-03T09:52:05Z",
+      "reviewed_by": "@bullseyetheory",
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "mode": "human_review",
+        "decided_at": "2026-12-03T09:52:05Z",
+        "reviewed_at": "2026-12-03T09:52:05Z",
+        "reviewed_by": "@bullseyetheory"
+      },
+      "published_at": "2026-12-03T09:52:24.394989+00:00"
     }
   },
   "runs": [
@@ -26244,6 +26278,18 @@
       "at": "2026-12-03T09:51:41.131294+00:00",
       "signal_id": "sbin-ns-2026120309-short",
       "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-03T09:52:22.535015+00:00",
+      "signal_id": "nsei-2026120309-short",
+      "status": "published",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-03T09:52:24.395144+00:00",
+      "signal_id": "sbin-ns-2026120309-short",
+      "status": "published",
       "dry_run": false
     }
   ],
