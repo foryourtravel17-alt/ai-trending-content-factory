@@ -59,7 +59,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FREE_TELEGRAM_CHAT_ID: '@bullseye_theory'
-          POST_SLOT: ${{ github.event_name == 'schedule' && 'auto' || inputs.slot }}
+          POST_SLOT: ${{ github.event_name == 'schedule' && github.event.schedule == '30 2 * * *' && 'morning' || github.event_name == 'schedule' && github.event.schedule == '30 7 * * *' && 'afternoon' || github.event_name == 'schedule' && github.event.schedule == '30 13 * * *' && 'evening' || inputs.slot || 'auto' }}
           DRY_RUN: 'false'
         run: python scripts/free_telegram_daily.py
       - name: Persist duplicate-safe delivery state
