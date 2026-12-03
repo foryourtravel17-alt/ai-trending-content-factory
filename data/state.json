@@ -23419,8 +23419,13 @@
       "chart_path": "output/btc-usd-2026120303-short.png",
       "card_path": "output/btc-usd-2026120303-short_card.png",
       "created_at": "2026-12-03T03:10:06.486302+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 709
+        }
+      },
+      "status": "pending_approval"
     },
     "gc-f-2026120303-long": {
       "signal": {
@@ -23474,8 +23479,13 @@
       "chart_path": "output/gc-f-2026120303-long.png",
       "card_path": "output/gc-f-2026120303-long_card.png",
       "created_at": "2026-12-03T03:10:06.849346+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 710
+        }
+      },
+      "status": "pending_approval"
     },
     "eth-usd-2026120303-short": {
       "signal": {
@@ -23529,8 +23539,13 @@
       "chart_path": "output/eth-usd-2026120303-short.png",
       "card_path": "output/eth-usd-2026120303-short_card.png",
       "created_at": "2026-12-03T03:10:07.206724+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 711
+        }
+      },
+      "status": "pending_approval"
     },
     "reliance-ns-2026120209-short": {
       "signal": {
@@ -23584,8 +23599,13 @@
       "chart_path": "output/reliance-ns-2026120209-short.png",
       "card_path": "output/reliance-ns-2026120209-short_card.png",
       "created_at": "2026-12-03T03:10:07.575398+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 712
+        }
+      },
+      "status": "pending_approval"
     }
   },
   "runs": [
@@ -25836,6 +25856,30 @@
     {
       "at": "2026-12-02T07:56:47.959063+00:00",
       "signal_id": "spy-2026120120-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-03T03:10:12.994041+00:00",
+      "signal_id": "btc-usd-2026120303-short",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-03T03:10:14.482314+00:00",
+      "signal_id": "gc-f-2026120303-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-03T03:10:15.568594+00:00",
+      "signal_id": "eth-usd-2026120303-short",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-03T03:10:16.614898+00:00",
+      "signal_id": "reliance-ns-2026120209-short",
       "status": "pending_approval",
       "dry_run": false
     }
