@@ -23973,6 +23973,61 @@
         "reviewed_by": "@bullseyetheory"
       },
       "published_at": "2026-12-03T09:52:24.394989+00:00"
+    },
+    "tcs-ns-2026120309-short": {
+      "signal": {
+        "signal_id": "tcs-ns-2026120309-short",
+        "slug": "tcs-ns-2026120309-short",
+        "symbol": "TCS.NS",
+        "label": "TCS",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "SHORT",
+        "entry": 2500.0,
+        "stop_loss": 2528.235633406633,
+        "targets": [
+          2471.764366593367,
+          2457.64654989005,
+          2443.528733186734
+        ],
+        "tp1": 2471.764366593367,
+        "tp2": 2457.64654989005,
+        "tp3": 2443.528733186734,
+        "rr_tp2": 1.500000000000008,
+        "rsi14": 37.83552198173825,
+        "ema20": 2528.260400671605,
+        "ema50": 2528.3006824872564,
+        "macd": -17.09670728376068,
+        "macd_signal": -11.905798454776457,
+        "macd_hist": -5.190908828984222,
+        "atr14": 18.82375560442204,
+        "vwap": 2501.070513267427,
+        "support": 2486.199951171875,
+        "resistance": 2627.0,
+        "as_of": "2026-12-03T09:45:00+00:00",
+        "score": 60,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main TCS par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 37.8 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · TCS</b>\n\n<b>Structure first. Risk always.</b>\n\nMain TCS par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 37.8 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nTCS: EMA20 EMA50 ke neeche hai aur RSI(14) 37.8 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> TCS.NS · SHORT\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#IndianStocks #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#IndianStocks",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/tcs-ns-2026120309-short.png",
+      "card_path": "output/tcs-ns-2026120309-short_card.png",
+      "created_at": "2026-12-03T12:33:02.410016+00:00",
+      "publishing": {},
+      "status": "generated"
     }
   },
   "runs": [
