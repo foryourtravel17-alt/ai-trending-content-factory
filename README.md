@@ -25,7 +25,9 @@ Rejected, stale, unapproved, failed-safety, or ambiguous items are not automatic
 | Daily NIFTY / BANK NIFTY SMA20 + volume observation | Monday–Friday, 08:00 | Previous completed daily candle → private Telegram approval |
 | Autonomous Market Content Factory | Monday–Friday, 09:15, 11:15, 13:30, 15:45 | Intraday market cards → private Telegram approval |
 | Bullseye Daily Educational Reel Draft | Daily, 07:15, 09:00, 10:30 | Render and queue three Reel drafts; no per-Reel approval messages |
-| Bullseye Free Channel — 3 Daily Lessons | Daily, 08:00, 13:00, 19:00 | Three evergreen educational lessons to `@bullseye_theory` |\n| Bullseye Daily Free Reel Batch Approval | Daily, 12:00 | One combined private Telegram approval for eligible daily Reels |
+| Bullseye Free Channel — 3 Daily Lessons | Daily, 08:00, 13:00, 19:00 | Three evergreen educational lessons to `@bullseye_theory` |
+| Bullseye Free Channel Delivery Recovery | Daily, 09:15, 14:15, 20:15 | Duplicate-safe recovery only when a scheduled slot has no delivery receipt |
+| Bullseye Daily Free Reel Batch Approval | Daily, 12:00 | One combined private Telegram approval for eligible daily Reels |
 | Market Signal Approval Poller | Every 5 minutes | Process authorized Telegram APPROVE / REJECT callbacks |
 | Weekly P&L and Telegram report | Friday, 22:00 | Private Telegram scenario report |
 | Daily automation report / watchdogs | Existing configured schedules | Private Telegram status and failure notices |
@@ -38,7 +40,8 @@ Open **Repository → Settings → Secrets and variables → Actions**.
 
 Required:
 - `TELEGRAM_BOT_TOKEN`
-- `TELEGRAM_CHAT_ID` — the owner's private Telegram chat for approvals and reports\n- Free-channel destination is the public username `@bullseye_theory`; no extra channel-ID secret is required
+- `TELEGRAM_CHAT_ID` — the owner's private Telegram chat for approvals and reports
+- Free-channel destination is the public username `@bullseye_theory`; no extra channel-ID secret is required
 - `TELEGRAM_APPROVER_USER_IDS` — owner Telegram numeric user ID, recommended for an explicit allowlist
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
