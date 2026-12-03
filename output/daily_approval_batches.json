@@ -36,6 +36,42 @@
       },
       "message_id": 706,
       "sent_at": "2026-12-02T03:20:19.681067+00:00"
+    },
+    "20261203": {
+      "batch_id": "20261203",
+      "local_date": "2026-12-03",
+      "status": "sent",
+      "content_ids": [
+        "draft_false-breakouts_afternoon_20261203_025709",
+        "draft_risk-reward_evening_20261203_043353"
+      ],
+      "items": [
+        {
+          "content_id": "draft_false-breakouts_afternoon_20261203_025709",
+          "title": "False Breakouts: Read the Reaction, Not Just the Wick",
+          "hook": "A candle poking beyond a level does not prove a breakout will hold.",
+          "video_url": "https://kjhdcpjztuzpysdauqdz.supabase.co/storage/v1/object/public/REELS/reels/draft_false-breakouts_afternoon_20261203_025709.mp4",
+          "created_at": "2026-12-03T02:57:09.295858+00:00"
+        },
+        {
+          "content_id": "draft_risk-reward_evening_20261203_043353",
+          "title": "Risk-to-Reward Is a Planning Tool, Not a Win-Rate Promise",
+          "hook": "A two-to-one reward-to-risk ratio does not guarantee a profitable strategy.",
+          "video_url": "https://kjhdcpjztuzpysdauqdz.supabase.co/storage/v1/object/public/REELS/reels/draft_risk-reward_evening_20261203_043353.mp4",
+          "created_at": "2026-12-03T04:33:53.851817+00:00"
+        }
+      ],
+      "created_at": "2026-12-03T08:02:34.923341+00:00",
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "started_at": "2026-12-03T08:02:34.939735+00:00",
+          "message_id": 717,
+          "sent_at": "2026-12-03T08:02:35.674682+00:00"
+        }
+      },
+      "message_id": 717,
+      "sent_at": "2026-12-03T08:02:35.675253+00:00"
     }
   }
 }
