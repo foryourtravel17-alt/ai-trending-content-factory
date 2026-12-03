@@ -1,5 +1,7 @@
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,27 @@ from scripts.premium_telegram import DISCLAIMER, LESSONS, build_chart, build_pos
 
 
 class PremiumTelegramTests(unittest.TestCase):
+    def test_cli_entrypoint_resolves_shared_src_package(self):
+        repository_root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            environment = os.environ.copy()
+            environment.pop("PYTHONPATH", None)
+            environment.update({
+                "DRY_RUN": "true",
+                "PREMIUM_TELEGRAM_AUTOPUBLISH": "false",
+                "PREMIUM_CHART_PATH": str(Path(tmp) / "entrypoint-chart.png"),
+            })
+            completed = subprocess.run(
+                [sys.executable, str(repository_root / "scripts" / "premium_telegram.py")],
+                cwd=repository_root,
+                env=environment,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+        self.assertEqual(completed.returncode, 0, msg=completed.stderr)
+        self.assertIn("DRY RUN: no Telegram API request made.", completed.stdout)
+
     def test_build_post_contains_brand_lesson_and_disclaimer(self):
         post = build_post(0)
         self.assertIn("BULLSEYE THEORY | PREMIUM RESEARCH NOTE", post)
