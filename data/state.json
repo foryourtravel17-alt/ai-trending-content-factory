@@ -23605,7 +23605,9 @@
           "message_id": 712
         }
       },
-      "status": "pending_approval"
+      "status": "expired",
+      "expired_at": "2026-12-03T09:51:28.634601+00:00",
+      "last_error": "Signal expired before publishing; a fresh market candle is required."
     },
     "draft_risk-reward_evening_20261203_043353": {
       "content_type": "educational_reel",
@@ -23756,6 +23758,172 @@
         }
       },
       "status": "pending_approval"
+    },
+    "nsei-2026120309-short": {
+      "signal": {
+        "signal_id": "nsei-2026120309-short",
+        "slug": "nsei-2026120309-short",
+        "symbol": "^NSEI",
+        "label": "Nifty 50",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "SHORT",
+        "entry": 25613.650390625,
+        "stop_loss": 25760.70694168633,
+        "targets": [
+          25466.59383956367,
+          25393.065564033008,
+          25319.537288502343
+        ],
+        "tp1": 25466.59383956367,
+        "tp2": 25393.065564033008,
+        "tp3": 25319.537288502343,
+        "rr_tp2": 1.4999999999999754,
+        "rsi14": 44.370196310689074,
+        "ema20": 25669.933066003254,
+        "ema50": 25674.283961420435,
+        "macd": -55.04010642323556,
+        "macd_signal": -46.647398603975866,
+        "macd_hist": -8.392707819259691,
+        "atr14": 98.03770070755283,
+        "vwap": null,
+        "support": 25480.80078125,
+        "resistance": 26076.75,
+        "as_of": "2026-12-03T09:45:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main Nifty 50 par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 44.4 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Nifty 50</b>\n\n<b>Structure first. Risk always.</b>\n\nMain Nifty 50 par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 44.4 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nNifty 50: EMA20 EMA50 ke neeche hai aur RSI(14) 44.4 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> ^NSEI · SHORT\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#Nifty #IndianMarkets #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Nifty",
+          "#IndianMarkets",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/nsei-2026120309-short.png",
+      "card_path": "output/nsei-2026120309-short_card.png",
+      "created_at": "2026-12-03T09:51:31.849172+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "reliance-ns-2026120309-short": {
+      "signal": {
+        "signal_id": "reliance-ns-2026120309-short",
+        "slug": "reliance-ns-2026120309-short",
+        "symbol": "RELIANCE.NS",
+        "label": "Reliance",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "SHORT",
+        "entry": 1337.9000244140625,
+        "stop_loss": 1350.2883867709106,
+        "targets": [
+          1325.5116620572144,
+          1319.3174808787903,
+          1313.1232997003665
+        ],
+        "tp1": 1325.5116620572144,
+        "tp2": 1319.3174808787903,
+        "tp3": 1313.1232997003665,
+        "rr_tp2": 1.5,
+        "rsi14": 33.08033614491946,
+        "ema20": 1349.9261298112401,
+        "ema50": 1359.25531100494,
+        "macd": -9.862707364971357,
+        "macd_signal": -9.0670122101111,
+        "macd_hist": -0.7956951548602564,
+        "atr14": 8.258908237898702,
+        "vwap": 1339.1365390104934,
+        "support": 1330.5999755859375,
+        "resistance": 1388.0,
+        "as_of": "2026-12-03T09:45:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main Reliance par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 33.1 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Reliance</b>\n\n<b>Structure first. Risk always.</b>\n\nMain Reliance par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 33.1 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nReliance: EMA20 EMA50 ke neeche hai aur RSI(14) 33.1 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> RELIANCE.NS · SHORT\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#IndianStocks #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#IndianStocks",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/reliance-ns-2026120309-short.png",
+      "card_path": "output/reliance-ns-2026120309-short_card.png",
+      "created_at": "2026-12-03T09:51:32.251683+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "sbin-ns-2026120309-short": {
+      "signal": {
+        "signal_id": "sbin-ns-2026120309-short",
+        "slug": "sbin-ns-2026120309-short",
+        "symbol": "SBIN.NS",
+        "label": "State Bank of India",
+        "region": "INDIA",
+        "language": "Hinglish",
+        "direction": "SHORT",
+        "entry": 1115.699951171875,
+        "stop_loss": 1127.012671636945,
+        "targets": [
+          1104.387230706805,
+          1098.73087047427,
+          1093.0745102417347
+        ],
+        "tp1": 1104.387230706805,
+        "tp2": 1098.73087047427,
+        "tp3": 1093.0745102417347,
+        "rr_tp2": 1.5,
+        "rsi14": 38.8726596693961,
+        "ema20": 1125.8123103404855,
+        "ema50": 1129.0454862347433,
+        "macd": -5.509812717284149,
+        "macd_signal": -4.126222712527459,
+        "macd_hist": -1.38359000475669,
+        "atr14": 7.541813643380059,
+        "vwap": 1119.9360648424845,
+        "support": 1113.0,
+        "resistance": 1148.0,
+        "as_of": "2026-12-03T09:45:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "Main State Bank of India par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 38.9 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · State Bank of India</b>\n\n<b>Structure first. Risk always.</b>\n\nMain State Bank of India par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 38.9 hai. Structure hold nahi hua toh setup invalid ho sakta hai.\n\nState Bank of India: EMA20 EMA50 ke neeche hai aur RSI(14) 38.9 hai. Ye rule-based scenario hai, prediction nahi.\n\n<b>Scenario:</b> SBIN.NS · SHORT\n\nSetup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.\n\n#IndianStocks #PriceAction #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#IndianStocks",
+          "#PriceAction",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/sbin-ns-2026120309-short.png",
+      "card_path": "output/sbin-ns-2026120309-short_card.png",
+      "created_at": "2026-12-03T09:51:32.584573+00:00",
+      "publishing": {},
+      "status": "generated"
     }
   },
   "runs": [
