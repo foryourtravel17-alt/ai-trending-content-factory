@@ -28,6 +28,8 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled' }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Checkout watchdog alert policy
+        uses: actions/checkout@v4
       - name: Alert Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -42,8 +44,9 @@ jobs:
           set -euo pipefail
           api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/${WORKFLOW_ID}/runs?per_page=20&branch=main"
           previous=$(curl -sS --fail -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" "$api" | jq -r --argjson current "$CURRENT_RUN_ID" '.workflow_runs[] | select(.id != $current) | .conclusion' | head -n 1)
-          if [ "$previous" = "failure" ]; then
-            echo "Previous run of ${WORKFLOW_NAME} also failed; suppressing duplicate Telegram alert."
+          source scripts/watchdog_alert_policy.sh
+          if ! should_send_watchdog_alert "$WORKFLOW_STATUS" "$previous"; then
+            echo "Previous run of ${WORKFLOW_NAME} had the same outcome; suppressing duplicate Telegram alert."
             exit 0
           fi
           message="$(printf '⚠️ Bullseye Theory automation alert\n\nWorkflow: %s\nStatus: %s\n\nOpen run: %s' "$WORKFLOW_NAME" "$WORKFLOW_STATUS" "$RUN_URL")"
