@@ -8,6 +8,7 @@
 | educational_reel_draft.yml | Three daily schedules before noon; manual dispatch | No — queues eligible Reels for the daily approval batch; no per-Reel messages or public publishing. |
 | free_daily_batch_approval.yml | Daily at 12:00 IST; manual dispatch with confirm_send=true | No — sends one combined approve-all/reject-all request for eligible Free Reels; no public publishing. |
 | free_channel_daily_autopublish.yml | Daily at 08:00, 13:00 and 19:00 IST; manual dispatch with confirm_publish=true | Yes — pre-authorized evergreen educational lessons only; no live market levels, buy/sell calls or personalized recommendations. |
+| free_channel_delivery_recovery.yml | Daily recovery at 09:15, 14:15 and 20:15 IST | Yes — same pre-authorized evergreen slot only when the primary delivery receipt is absent; shared duplicate-safe state and concurrency; no market cards or Reels. |
 | daily_index_observation.yml | Weekdays at 08:00 IST; manual dispatch defaults to dry-run | No — daily index observations go to the private owner-approval chat; public posting still requires an authorized approval callback. |
 | market_approval_poll.yml | Every 5 minutes; push; market workflow completion; manual dispatch | No — Free market-signal cards retain their existing per-signal approval. |
 | market_content.yml | Four weekday schedules; manual dispatch | No — market scenarios go to private Telegram for owner approval; only an explicit approval button can publish to the Telegram channel. Manual dispatch defaults to dry-run. |
