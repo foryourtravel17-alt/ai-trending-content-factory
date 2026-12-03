@@ -1007,6 +1007,11 @@
       "content_id": "draft_market-structure_morning_20261202_232408",
       "status": "pending_approval",
       "processed": false
+    },
+    {
+      "content_id": "draft_false-breakouts_afternoon_20261203_025709",
+      "status": "pending_approval",
+      "processed": false
     }
   ],
   "telegram_sent": [
