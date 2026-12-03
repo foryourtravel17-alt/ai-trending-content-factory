@@ -1,0 +1,71 @@
+name: Bullseye Free Channel Delivery Recovery
+
+# Recovery-only slots, 75 minutes after the primary 08:00 / 13:00 / 19:00 IST
+# schedule. The same persisted state and concurrency group make this idempotent:
+# an already-sent slot is skipped; a late primary run sees the recovery receipt.
+on:
+  schedule:
+    - cron: '45 3 * * *'   # 09:15 Asia/Kolkata — morning recovery
+    - cron: '45 8 * * *'   # 14:15 Asia/Kolkata — afternoon recovery
+    - cron: '45 14 * * *'  # 20:15 Asia/Kolkata — evening recovery
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bullseye-telegram-delivery-state
+  cancel-in-progress: false
+
+jobs:
+  recover-missed-slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository and persisted delivery state
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Free publisher and duplicate-safety tests
+        run: |
+          python -m py_compile scripts/free_telegram_daily.py
+          python -m unittest discover -s tests -p 'test_free_telegram_daily.py' -v
+
+      - name: Verify Telegram token is configured without printing it
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$TELEGRAM_BOT_TOKEN" || { echo "::error::Missing TELEGRAM_BOT_TOKEN secret."; exit 1; }
+          echo "Telegram bot token is present (value hidden)."
+
+      - name: Recover only the slot assigned to this cron
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FREE_TELEGRAM_CHAT_ID: '@bullseye_theory'
+          POST_SLOT: ${{ github.event.schedule == '45 3 * * *' && 'morning' || github.event.schedule == '45 8 * * *' && 'afternoon' || 'evening' }}
+          DRY_RUN: 'false'
+        run: python scripts/free_telegram_daily.py
+
+      - name: Persist duplicate-safe delivery receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -f output/free_daily_publish_state.json ]]; then
+            git add output/free_daily_publish_state.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No Free delivery state changes."
+          else
+            git commit -m "telegram: persist Free delivery recovery state"
+            git pull --rebase --autostash origin main
+            git push
+          fi
