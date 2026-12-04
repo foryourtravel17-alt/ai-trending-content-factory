@@ -115,8 +115,19 @@ def build_post(index: int = 0) -> str:
         f"Prepared: {day}\n"
         f"#BullseyeTheory #TradingEducation #ChartStudy"
     )
+    # Telegram photo captions are limited to 1024 characters. Keep the
+    # complete disclaimer and hashtags; compact spacing first, then shorten
+    # only the final drill text if a lesson still exceeds the platform limit.
     if len(post) > 1024:
-        raise ValueError(f"Telegram photo caption exceeds 1024 characters: {len(post)}")
+        post = post.replace("\n\n", "\n")
+    if len(post) > 1024:
+        footer = f"\n{DISCLAIMER}\n#BullseyeTheory #TradingEducation #ChartStudy"
+        body = post.split(f"\n{DISCLAIMER}\n", 1)[0]
+        budget = 1024 - len(footer)
+        body = body[:budget].rsplit(" ", 1)[0].rstrip()
+        post = body + footer
+    if len(post) > 1024:
+        raise ValueError(f"Telegram photo caption exceeds 1024 characters after safe compaction: {len(post)}")
     return post
 
 

@@ -42,6 +42,14 @@ class PremiumTelegramTests(unittest.TestCase):
         self.assertIn(DISCLAIMER, post)
         self.assertLessEqual(len(post), 1024)
 
+    def test_all_rotating_lessons_fit_telegram_caption_limit_and_keep_disclaimer(self):
+        for index in range(len(LESSONS)):
+            with self.subTest(index=index):
+                post = build_post(index)
+                self.assertLessEqual(len(post), 1024)
+                self.assertIn(DISCLAIMER, post)
+                self.assertIn("#BullseyeTheory", post)
+
     def test_chart_renders_branded_1080x1350_image(self):
         with tempfile.TemporaryDirectory() as tmp:
             image_path = Path(tmp) / "chart.png"
