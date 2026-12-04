@@ -24684,7 +24684,7 @@
           "message_id": 734
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "infy-ns-2026120409-long": {
       "signal": {
@@ -24744,7 +24744,7 @@
           "message_id": 735
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "tcs-ns-2026120409-long": {
       "signal": {
@@ -24804,7 +24804,7 @@
           "message_id": 736
         }
       },
-      "status": "generated"
+      "status": "pending_approval"
     },
     "gc-f-2026120418-long": {
       "signal": {
@@ -24858,8 +24858,13 @@
       "chart_path": "output/gc-f-2026120418-long.png",
       "card_path": "output/gc-f-2026120418-long_card.png",
       "created_at": "2026-12-04T19:00:32.994436+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 737
+        }
+      },
+      "status": "pending_approval"
     },
     "eth-usd-2026120419-short": {
       "signal": {
@@ -24913,8 +24918,13 @@
       "chart_path": "output/eth-usd-2026120419-short.png",
       "card_path": "output/eth-usd-2026120419-short_card.png",
       "created_at": "2026-12-04T19:00:33.534908+00:00",
-      "publishing": {},
-      "status": "generated"
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "message_id": 738
+        }
+      },
+      "status": "pending_approval"
     }
   },
   "runs": [
@@ -27303,6 +27313,36 @@
     {
       "at": "2026-12-04T16:39:58.932304+00:00",
       "signal_id": "tcs-ns-2026120409-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-04T19:00:39.777210+00:00",
+      "signal_id": "nsebank-2026120409-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-04T19:00:39.814268+00:00",
+      "signal_id": "infy-ns-2026120409-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-04T19:00:39.850837+00:00",
+      "signal_id": "tcs-ns-2026120409-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-04T19:00:41.672532+00:00",
+      "signal_id": "gc-f-2026120418-long",
+      "status": "pending_approval",
+      "dry_run": false
+    },
+    {
+      "at": "2026-12-04T19:00:43.000978+00:00",
+      "signal_id": "eth-usd-2026120419-short",
       "status": "pending_approval",
       "dry_run": false
     }
