@@ -116,6 +116,14 @@ def publish_daily_post(now: datetime | None = None, slot: str | None = None, dry
         now = now.replace(tzinfo=timezone.utc)
     local = now.astimezone(IST)
     selected = resolve_slot(local, slot or os.environ.get("POST_SLOT", "auto"))
+    window_start, window_end = SLOT_HOURS[selected]
+    if not (window_start <= local.hour <= window_end):
+        print(
+            f"Skipping stale Free lesson: scheduled slot {selected} is outside "
+            f"its Asia/Kolkata delivery window ({window_start:02d}:00–{window_end:02d}:59); "
+            f"current local time is {local.strftime('%H:%M')}."
+        )
+        return 0
     day_key = local.date().isoformat()
     post_key = f"{day_key}:{selected}"
     state = load_state(state_path)
