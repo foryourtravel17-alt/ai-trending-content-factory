@@ -37,9 +37,9 @@
         }
       }
     },
-    "2026-12-04:evening": {
+    "2026-12-04:out_of_slot:evening": {
       "date": "2026-12-04",
-      "slot": "evening",
+      "slot": "out_of_slot_evening",
       "publishing": {
         "telegram_dm": {
           "status": "sent",
@@ -47,7 +47,9 @@
           "message_id": 190,
           "sent_at": "2026-12-04T08:21:27.227490+00:00"
         }
-      }
+      },
+      "scheduled_slot": "evening",
+      "note": "Preserved real Telegram receipt; actual send was 13:51 IST, not the configured 19:00 IST slot. Reconciled so the guarded 19:00 schedule can still publish its own lesson."
     }
   }
 }
