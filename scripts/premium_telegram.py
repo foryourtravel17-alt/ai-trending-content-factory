@@ -119,10 +119,10 @@ def build_post(index: int = 0) -> str:
     # complete disclaimer and hashtags; compact spacing first, then shorten
     # only the final drill text if a lesson still exceeds the platform limit.
     if len(post) > 1024:
-        post = post.replace("\\n\\n", "\\n")
+        post = post.replace("\n\n", "\n")
     if len(post) > 1024:
-        footer = f"\\n{DISCLAIMER}\\n#BullseyeTheory #TradingEducation #ChartStudy"
-        body = post.split(f"\\n{DISCLAIMER}\\n", 1)[0]
+        footer = f"\n{DISCLAIMER}\n#BullseyeTheory #TradingEducation #ChartStudy"
+        body = post.split(f"\n{DISCLAIMER}\n", 1)[0]
         budget = 1024 - len(footer)
         body = body[:budget].rsplit(" ", 1)[0].rstrip()
         post = body + footer
