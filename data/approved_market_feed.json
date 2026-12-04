@@ -1,30 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T09:52:24.714020+00:00",
+  "generatedAt": "2026-12-04T04:49:59.537368+00:00",
   "source": "Bullseye Theory educational market factory",
   "dataStatus": "human_approved_observations",
   "maxObservationAgeHours": 8,
   "disclaimer": "Educational structure observations only. Not a forecast or a recommendation to buy, sell, or hold. Conditions can change; scenarios can fail.",
-  "records": [
-    {
-      "id": "nsei-2026120309-short",
-      "symbol": "^NSEI",
-      "label": "Nifty 50",
-      "direction": "SHORT",
-      "as_of": "2026-12-03T09:45:00+00:00",
-      "view": "Main Nifty 50 par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 44.4 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
-      "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.",
-      "approvalStatus": "approved"
-    },
-    {
-      "id": "sbin-ns-2026120309-short",
-      "symbol": "SBIN.NS",
-      "label": "State Bank of India",
-      "direction": "SHORT",
-      "as_of": "2026-12-03T09:45:00+00:00",
-      "view": "Main State Bank of India par short scenario dekh raha hoon. EMA20 EMA50 ke neeche hai; RSI(14) 38.9 hai. Structure hold nahi hua toh setup invalid ho sakta hai.",
-      "caveat": "Setup fail ho sakta hai; levels guarantee nahi hain. Yeh education hai, financial advice nahi.",
-      "approvalStatus": "approved"
-    }
-  ]
+  "records": []
 }
