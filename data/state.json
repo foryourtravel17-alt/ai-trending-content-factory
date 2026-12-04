@@ -24635,23 +24635,23 @@
         "language": "Hinglish",
         "direction": "LONG",
         "entry": 64118.75,
-        "stop_loss": 63593.495583844044,
+        "stop_loss": 63593.49558316611,
         "targets": [
-          64644.004416155956,
-          64906.63162423394,
-          65169.25883231191
+          64644.00441683389,
+          64906.63162525084,
+          65169.25883366778
         ],
-        "tp1": 64644.004416155956,
-        "tp2": 64906.63162423394,
-        "tp3": 65169.25883231191,
-        "rr_tp2": 1.5000000000000069,
-        "rsi14": 56.66156908213549,
-        "ema20": 63809.45939088397,
-        "ema50": 63597.76034499875,
-        "macd": 118.49978063459275,
-        "macd_signal": 25.391696304613298,
-        "macd_hist": 93.10808432997945,
-        "atr14": 350.1696107706385,
+        "tp1": 64644.00441683389,
+        "tp2": 64906.63162525084,
+        "tp3": 65169.25883366778,
+        "rr_tp2": 1.5,
+        "rsi14": 56.661295720329356,
+        "ema20": 63809.45961746468,
+        "ema50": 63597.75013222973,
+        "macd": 118.50092122801288,
+        "macd_signal": 25.393612216767707,
+        "macd_hist": 93.10730901124518,
+        "atr14": 350.16961122259414,
         "vwap": null,
         "support": 62618.44921875,
         "resistance": 64374.19921875,
@@ -24684,7 +24684,7 @@
           "message_id": 734
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "infy-ns-2026120409-long": {
       "signal": {
@@ -24744,7 +24744,7 @@
           "message_id": 735
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
     },
     "tcs-ns-2026120409-long": {
       "signal": {
@@ -24756,23 +24756,23 @@
         "language": "Hinglish",
         "direction": "LONG",
         "entry": 2546.0,
-        "stop_loss": 2516.5041631950976,
+        "stop_loss": 2516.504163292424,
         "targets": [
-          2575.4958368049024,
-          2590.2437552073534,
-          2604.991673609805
+          2575.495836707576,
+          2590.2437550613645,
+          2604.9916734151525
         ],
-        "tp1": 2575.4958368049024,
-        "tp2": 2590.2437552073534,
-        "tp3": 2604.991673609805,
-        "rr_tp2": 1.4999999999999922,
+        "tp1": 2575.495836707576,
+        "tp2": 2590.2437550613645,
+        "tp3": 2604.9916734151525,
+        "rr_tp2": 1.5000000000000153,
         "rsi14": 52.800818550994485,
         "ema20": 2536.7018210275446,
         "ema50": 2532.279967227256,
         "macd": -1.5836028895246272,
         "macd_signal": -6.806204085873801,
         "macd_hist": 5.222601196349173,
-        "atr14": 19.663891203268243,
+        "atr14": 19.663891138384116,
         "vwap": 2545.1180061281916,
         "support": 2486.199951171875,
         "resistance": 2595.5,
@@ -24804,7 +24804,117 @@
           "message_id": 736
         }
       },
-      "status": "pending_approval"
+      "status": "generated"
+    },
+    "gc-f-2026120418-long": {
+      "signal": {
+        "signal_id": "gc-f-2026120418-long",
+        "slug": "gc-f-2026120418-long",
+        "symbol": "GC=F",
+        "label": "Gold",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "LONG",
+        "entry": 3790.199951171875,
+        "stop_loss": 3754.185311197676,
+        "targets": [
+          3826.214591146074,
+          3844.2219111331733,
+          3862.2292311202727
+        ],
+        "tp1": 3826.214591146074,
+        "tp2": 3844.2219111331733,
+        "tp3": 3862.2292311202727,
+        "rr_tp2": 1.5,
+        "rsi14": 67.02836348643092,
+        "ema20": 3732.3597489298154,
+        "ema50": 3715.3088230142157,
+        "macd": 13.656615821890682,
+        "macd_signal": 1.4583812372766873,
+        "macd_hist": 12.198234584613996,
+        "atr14": 24.00975998279932,
+        "vwap": 3723.6712242624726,
+        "support": 3653.89990234375,
+        "resistance": 3797.5,
+        "as_of": "2026-12-04T18:00:00+00:00",
+        "score": 80,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching Gold through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 67.0. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Gold</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Gold through structure, momentum, and defined risk. EMA20 is above EMA50, while RSI(14) is 67.0. The scenario is invalid if structure fails.\n\nGold: EMA20 is above EMA50 and RSI(14) is 67.0. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> GC=F · LONG\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#GoldTrading #TechnicalAnalysis #RiskManagement #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#GoldTrading",
+          "#TechnicalAnalysis",
+          "#RiskManagement",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/gc-f-2026120418-long.png",
+      "card_path": "output/gc-f-2026120418-long_card.png",
+      "created_at": "2026-12-04T19:00:32.994436+00:00",
+      "publishing": {},
+      "status": "generated"
+    },
+    "eth-usd-2026120419-short": {
+      "signal": {
+        "signal_id": "eth-usd-2026120419-short",
+        "slug": "eth-usd-2026120419-short",
+        "symbol": "ETH-USD",
+        "label": "Ethereum",
+        "region": "GLOBAL",
+        "language": "English",
+        "direction": "SHORT",
+        "entry": 1542.030029296875,
+        "stop_loss": 1577.6020991847477,
+        "targets": [
+          1506.4579594090023,
+          1488.671924465066,
+          1470.8858895211295
+        ],
+        "tp1": 1506.4579594090023,
+        "tp2": 1488.671924465066,
+        "tp3": 1470.8858895211295,
+        "rr_tp2": 1.5,
+        "rsi14": 39.3721984727443,
+        "ema20": 1563.4468539605273,
+        "ema50": 1588.317615769285,
+        "macd": -12.431391383159962,
+        "macd_signal": -11.568397220387038,
+        "macd_hist": -0.8629941627729245,
+        "atr14": 23.714713258581817,
+        "vwap": 1555.6846141012022,
+        "support": 1530.0699462890625,
+        "resistance": 1630.9100341796875,
+        "as_of": "2026-12-04T19:00:00+00:00",
+        "score": 60,
+        "disclaimer": "Educational market scenario only; not financial advice. Levels can fail."
+      },
+      "analyst": {
+        "view": "I’m watching Ethereum through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 39.4. The scenario is invalid if structure fails.",
+        "hook": "Structure first. Risk always.",
+        "caveat": "This rule-based screen is not a prediction; price can invalidate the scenario."
+      },
+      "copy": {
+        "telegram_html": "<b>🎯 Bullseye Theory · Ethereum</b>\n\n<b>Structure first. Risk always.</b>\n\nI’m watching Ethereum through structure, momentum, and defined risk. EMA20 is below EMA50, while RSI(14) is 39.4. The scenario is invalid if structure fails.\n\nEthereum: EMA20 is below EMA50 and RSI(14) is 39.4. This is a rule-based scenario, not a prediction.\n\n<b>Scenario:</b> ETH-USD · SHORT\n\nThis rule-based screen is not a prediction; price can invalidate the scenario.\n\n#Ethereum #CryptoTrading #TechnicalAnalysis #BullseyeTheory\n\n<i>Educational scenario only. Not financial advice; levels can fail.</i>",
+        "hook": "Structure first. Risk always.",
+        "hashtags": [
+          "#Ethereum",
+          "#CryptoTrading",
+          "#TechnicalAnalysis",
+          "#BullseyeTheory"
+        ]
+      },
+      "chart_path": "output/eth-usd-2026120419-short.png",
+      "card_path": "output/eth-usd-2026120419-short_card.png",
+      "created_at": "2026-12-04T19:00:33.534908+00:00",
+      "publishing": {},
+      "status": "generated"
     }
   },
   "runs": [
