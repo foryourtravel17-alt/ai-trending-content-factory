@@ -18,6 +18,19 @@ class FreeTelegramDailyTests(unittest.TestCase):
         self.assertEqual(resolve_slot(datetime(2026, 12, 3, 7, 30, tzinfo=timezone.utc)), "afternoon")
         self.assertEqual(resolve_slot(datetime(2026, 12, 3, 13, 30, tzinfo=timezone.utc)), "evening")
 
+    def test_delayed_scheduled_slot_outside_window_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json"
+            # 17:25 UTC is 22:55 Asia/Kolkata: too late for an afternoon
+            # recovery event, even if GitHub starts the queued job hours late.
+            delayed = datetime(2026, 12, 4, 17, 25, tzinfo=timezone.utc)
+            with patch("scripts.free_telegram_daily.TOKEN", "token"), patch(
+                "scripts.free_telegram_daily.api_request"
+            ) as request:
+                self.assertEqual(publish_daily_post(delayed, "afternoon", False, path), 0)
+                request.assert_not_called()
+                self.assertFalse(path.exists())
+
     def test_dry_run_does_not_send_or_mark_published(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "state.json"
