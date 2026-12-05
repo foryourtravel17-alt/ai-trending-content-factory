@@ -24955,6 +24955,36 @@
         ]
       },
       "publishing": {}
+    },
+    "draft_risk-per-trade_afternoon_20261205_122828": {
+      "content_type": "educational_reel",
+      "content_id": "draft_risk-per-trade_afternoon_20261205_122828",
+      "metadata_path": "output/draft_risk-per-trade_afternoon_20261205_122828.json",
+      "status": "pending_approval",
+      "approval_status": "pending",
+      "approval_mode": "human_review",
+      "safety_screened_at": "2026-12-05T12:29:37.253687+00:00",
+      "created_at": "2026-12-05T12:28:28.257193+00:00",
+      "human_approval_required": true,
+      "signal": {
+        "signal_id": "draft_risk-per-trade_afternoon_20261205_122828",
+        "symbol": "EDUCATIONAL_REEL",
+        "as_of": "2026-12-05T12:28:28.257193+00:00",
+        "title": "Position Sizing Starts With Risk, Not the Lot Button"
+      },
+      "copy": {
+        "telegram_html": "Your lot size should not be the first decision you make.\n\nPosition sizing connects the distance to your invalidation point with the amount you can afford to risk. A larger position can magnify losses just as it can magnify gains. Understand the instrument, account currency, contract rules, and possible slippage before calculating size. If those inputs are unclear, do not guess.\n\nEducational content only; not financial advice.\n\n#BullseyeTheory #TradingEducation #TechnicalAnalysis #RiskManagement"
+      },
+      "card_path": "output/media/draft_risk-per-trade_afternoon_20261205_122828.mp4",
+      "fact_check": {
+        "status": "needs_human_review",
+        "safety_screened_at": "2026-12-05T12:29:37.253687+00:00",
+        "notes": [
+          "Automated safety/format screen passed; this is not a fact-check or publishing approval.",
+          "Owner must review the exact script, caption, hashtags and matching video before publication."
+        ]
+      },
+      "publishing": {}
     }
   },
   "runs": [
