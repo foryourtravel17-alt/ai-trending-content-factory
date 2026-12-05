@@ -125,18 +125,8 @@ jobs:
             git push
           fi
 
-      - name: Archive generated Reel and approval record
-        if: steps.draft.outputs.skip != 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: bullseye-educational-reel-draft
-          path: |
-            output/media/draft_*.mp4
-            output/media/draft_*.publish.json
-            output/draft_*.json
-          if-no-files-found: error
-          retention-days: 7
-
+      # Rendered media and private review references remain in private Supabase
+      # storage; never expose them through public-repository Actions artifacts.
       - name: No-op when this slot already has a draft
         if: steps.draft.outputs.skip == 'true'
         run: echo "This UTC date/slot already has a persisted draft. Skipped rendering and publishing to prevent duplicate posts."
