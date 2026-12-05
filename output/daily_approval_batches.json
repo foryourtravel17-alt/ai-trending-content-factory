@@ -72,6 +72,56 @@
       },
       "message_id": 717,
       "sent_at": "2026-12-03T08:02:35.675253+00:00"
+    },
+    "20261205": {
+      "batch_id": "20261205",
+      "local_date": "2026-12-05",
+      "status": "sent",
+      "content_ids": [
+        "draft_support-resistance_morning_20261205_094831",
+        "draft_risk-per-trade_afternoon_20261205_122828",
+        "draft_overtrading_evening_20261205_135831"
+      ],
+      "items": [
+        {
+          "content_id": "draft_support-resistance_morning_20261205_094831",
+          "title": "Support and Resistance Are Zones, Not Magic Lines",
+          "hook": "If you expect price to respect one perfect line every time, rethink the chart.",
+          "video_bucket": "REELS_REVIEW",
+          "video_object_path": "reels/draft_support-resistance_morning_20261205_094831.mp4",
+          "video_sha256": "2a97eb943c6e1c851cf70759b54d9fb40f4cc72a1cc384c31c69ae66b222adef",
+          "created_at": "2026-12-05T09:48:31.563949+00:00"
+        },
+        {
+          "content_id": "draft_risk-per-trade_afternoon_20261205_122828",
+          "title": "Position Sizing Starts With Risk, Not the Lot Button",
+          "hook": "Your lot size should not be the first decision you make.",
+          "video_bucket": "REELS_REVIEW",
+          "video_object_path": "reels/draft_risk-per-trade_afternoon_20261205_122828.mp4",
+          "video_sha256": "c24722c9f51f751b35d3af81dd4fae58bd55cb092fdc0356c45a390a0cd91cf5",
+          "created_at": "2026-12-05T12:28:28.257193+00:00"
+        },
+        {
+          "content_id": "draft_overtrading_evening_20261205_135831",
+          "title": "Overtrading Can Turn Small Decisions Into Big Problems",
+          "hook": "More trades do not automatically mean more progress.",
+          "video_bucket": "REELS_REVIEW",
+          "video_object_path": "reels/draft_overtrading_evening_20261205_135831.mp4",
+          "video_sha256": "b4724ae127509dd0982fcf1514131b232caf906f1184c2467a4a33e68199b677",
+          "created_at": "2026-12-05T13:58:31.545029+00:00"
+        }
+      ],
+      "created_at": "2026-12-05T15:52:33.853279+00:00",
+      "publishing": {
+        "telegram_dm": {
+          "status": "sent",
+          "started_at": "2026-12-05T15:52:36.065564+00:00",
+          "message_id": 742,
+          "sent_at": "2026-12-05T15:52:36.747842+00:00"
+        }
+      },
+      "message_id": 742,
+      "sent_at": "2026-12-05T15:52:36.748485+00:00"
     }
   }
 }
