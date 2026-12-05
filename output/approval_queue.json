@@ -1042,6 +1042,11 @@
       "content_id": "draft_risk-per-trade_afternoon_20261205_122828",
       "status": "pending_approval",
       "processed": false
+    },
+    {
+      "content_id": "draft_overtrading_evening_20261205_135831",
+      "status": "pending_approval",
+      "processed": false
     }
   ],
   "telegram_sent": [
