@@ -1057,6 +1057,11 @@
       "content_id": "draft_risk-reward_afternoon_20261206_122526",
       "status": "pending_approval",
       "processed": false
+    },
+    {
+      "content_id": "draft_trading-journal_evening_20261206_140904",
+      "status": "pending_approval",
+      "processed": false
     }
   ],
   "telegram_sent": [
